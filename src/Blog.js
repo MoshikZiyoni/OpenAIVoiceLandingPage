@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Mail, Phone, Linkedin, Share2, Check, Copy, MessageCircle } from 'lucide-react';
 import updatedLogo from './updated_logo.png?url';
 
-// נתוני המאמרים
-const articles = [
+// נתוני 9 המאמרים המלאים של הבלוג תחת הדומיין bot-10.com
+export const articles = [
   {
     id: 1,
+    slug: 'ai-voice-agent-revolution',
     title: 'מהפכת הניהול החכם: איך סוכני קול AI משנים את עולם השיחות העסקיות',
     summary: 'גלו כיצד בינה מלאכותית שיחתית, עם דגש על בינה מלאכותית יוצרת (Generative AI), יכולה לייעל את העסק שלכם, לשפר באופן דרמטי את חווית הלקוח ולמקסם את היעילות.',
+    date: '2026-10-15',
+    readTime: '6 דקות קריאה',
+    category: 'טכנולוגיה וחדשנות',
     content: (
       <>
         <section style={{ borderColor: '#e0e7ff' }}>
@@ -29,7 +33,7 @@ const articles = [
             <span className="green-text">חווית לקוח היפר-מותאמת אישית</span>: מעבר לציפיות
           </h2>
           <p>
-            אחת המגמות החזקות ביותר ב-2025 היא הדרישה ל<span className="semibold">היפר-התאמה אישית</span>. <span className="semibold">סוכני קול AI</span> מאפשרים זאת על ידי ניתוח נתוני לקוח בזמן אמת, זיהוי העדפות ומתן מענה <span className="semibold">פרואקטיבי</span>. הם מספקים מענה מיידי 24/7, מבטלים זמני המתנה ומונעים תסכול. היכולת לטפל ב<span className="semibold">עומסי שיחות</span> ביעילות היא יתרון עצום, במיוחד בשעות שיא ובאירועים מיוחדים.
+            אחת המגמות החזקות ביותר ב-2026 היא הדרישה ל<span className="semibold">היפר-התאמה אישית</span>. <span className="semibold">סוכני קול AI</span> מאפשרים זאת על ידי ניתוח נתוני לקוח בזמן אמת, זיהוי העדפות ומתן מענה <span className="semibold">פרואקטיבי</span>. הם מספקים מענה מיידי 24/7, מבטלים זמני המתנה ומונעים תסכול. היכולת לטפל ב<span className="semibold">עומסי שיחות</span> ביעילות היא יתרון עצום, במיוחד בשעות שיא ובאירועים מיוחדים.
           </p>
           <ul>
             <li>
@@ -59,27 +63,7 @@ const articles = [
               <span className="semibold">ניהול עומסי שיחות:</span> היכולת לטפל ב<span className="semibold">עומסי שיחות</span> ביעילות היא יתרון עצום, במיוחד בשעות שיא ובאירועים מיוחדים, ללא צורך בהגדלת כוח אדם.
             </li>
             <li>
-              <span className="semibold">נתונים וניתוחים (AI Insights):</span> כל אינטראקציה מספקת <span className="semibold">נתונים יקרי ערך</span>. סוכני AI יכולים לנתח דפוסים, לזהות מגמות ולספק <span className="semibold">תובנות עסקיות</span> המאפשרות קבלת החלטות מושכלות ושיפור מתמיד של השירות. זה כולל <span className="semibold">ניתוח דיבור בזמן אמת</span> ו<span className="semibold">אוטומציה של בקרת איכות</span>.
-            </li>
-          </ul>
-        </section>
-
-        <section style={{ borderColor: '#e0e7ff' }}>
-          <h2 className="indigo">
-            <span className="green-text">מעבר ליעילות</span>: AI קולי במרכזיות ובסביבת העבודה
-          </h2>
-          <p>
-            השפעת סוכני הקול AI חורגת מעבר למענה ללקוחות. הם משנים גם את אופן העבודה בתוך הארגון:
-          </p>
-          <ul>
-            <li>
-              <span className="semibold">סיוע לנציגים אנושיים (Agent Assist):</span> סוכני AI יכולים לשמש כ"עוזרים" לנציגים אנושיים, לספק להם מידע רלוונטי בזמן אמת, להציע תגובות מומלצות ואף לסכם שיחות, ובכך לשפר את <span className="semibold">פרודוקטיביות העובדים</span>.
-            </li>
-            <li>
-              <span className="semibold">אוטומציה של משימות פנימיות:</span> <span className="semibold">AI במקום העבודה</span> יכול לטפל במשימות שגרתיות כמו <span className="semibold">תזמון פגישות</span>, <span className="semibold">תמלול שיחות</span>, <span className="semibold">סיכום מסמכים ארוכים</span>, ואף לסייע ב<span className="semibold">אוטומציה של HR ו-IT</span>, ובכך לפנות זמן לעובדים להתמקד בעבודה אסטרטגית ויצירתית.
-            </li>
-            <li>
-              <span className="semibold">בקרת איכות אוטומטית:</span> מערכות AI יכולות לנטר שיחות, לנתח ביצועים ולספק משוב לנציגים, מה שמבטיח <span className="semibold">שירות עקבי ואיכותי</span>.
+              <span className="semibold">נתונים וניתוחים (AI Insights):</span> כל אינטראקציה מספקת <span className="semibold">נתונים יקרי ערך</span>. סוכני AI יכולים לנתח דפוסים, לזהות מגמות ולספק <span className="semibold">תובנות עסקיות</span> המאפשרות קבלת החלטות מושכלות ושיפור מתמיד של השירות.
             </li>
           </ul>
         </section>
@@ -89,52 +73,20 @@ const articles = [
             העתיד כבר כאן: <span className="green-text">בינה מלאכותית יוצרת (Generative AI)</span> בסוכני קול
           </h2>
           <p>
-            ההתקדמות ב<span className="semibold">בינה מלאכותית יוצרת</span>, כמו זו המניעה את Gemini ו-ChatGPT, מביאה את סוכני הקול AI לרמה חדשה לגמרי. במקום תגובות מתוכנתות מראש, סוכנים אלו יכולים כעת:
-          </p>
-          <ul>
-            <li>
-              <span className="semibold">לייצר תגובות דינמיות ומותאמות הקשר:</span> הם יכולים ליצור תשובות חדשות לגמרי בזמן אמת, בהתבסס על ההקשר המלא של השיחה ועל הידע הרחב שלהם.
-            </li>
-            <li>
-              <span className="semibold">לנהל שיחות מורכבות:</span> היכולת ללמוד ולהשתפר מכל אינטראקציה מאפשרת להם להתמודד עם שאילתות מורכבות יותר ולספק פתרונות יצירתיים.
-            </li>
-            <li>
-              <span className="semibold">לספק חוויה אנושית יותר:</span> קולות סינתטיים שנשמעים טבעיים יותר, יחד עם הבנה עמוקה יותר של ניואנסים, הופכים את האינטראקציה למשכנעת וקרובה יותר לאינטראקציה אנושית.
-            </li>
-          </ul>
-        </section>
-
-        <section style={{ borderColor: '#dcfce7' }}>
-          <h2 className="green">
-            <span className="green-text">אבטחה ופרטיות</span>: עמוד תווך חיוני
-          </h2>
-          <p>
-            ככל שסוכני קול AI הופכים לחלק אינטגרלי מהעסק, כך גוברת החשיבות של <span className="semibold">אבטחת מידע ופרטיות</span>. מגמה בולטת היא <span className="semibold">עיבוד קולי על המכשיר (On-device voice processing)</span>, המאפשר עיבוד נתונים מקומי ומפחית את הצורך לשלוח מידע רגיש לענן. בנוסף, חברות מתמקדות ב<span className="semibold">אבטחה ברמת אנטרפרייז</span>, <span className="semibold">ממשל נתונים</span> ו<span className="semibold">הצפנת מידע אישי מזהה (PII)</span> כדי להבטיח עמידה בתקנים כמו GDPR ו-HIPAA.
+            ההתקדמות ב<span className="semibold">בינה מלאכותית יוצרת</span> מביאה את סוכני הקול AI לרמה חדשה לגמרי. במקום תגובות מתוכנתות מראש, סוכנים אלו יכולים כעת לייצר תגובות דינמיות ומותאמות הקשר, לנהל שיחות מורכבות ולספק חוויה אנושית וחמה.
           </p>
         </section>
-        
-        <div style={{ textAlign: 'center', margin: '40px 0' }}>
-          <p style={{ fontSize: '1.1rem', marginBottom: '16px', color: '#818cf8', fontWeight: 600 }}>
-            צפו בדוגמה לסוכן קול AI מתקדם בפעולה:
-          </p>
-          <iframe
-            width="360"
-            height="640"
-            src="https://www.youtube.com/embed/Z4ZL7rmwUCA"
-            title="YouTube video player"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            style={{ maxWidth: '100%', borderRadius: '16px', boxShadow: '0 10px 24px rgba(76,81,191,0.12)' }}
-          ></iframe>
-        </div>
       </>
     )
   },
   {
     id: 2,
+    slug: 'missed-calls-cost-calculator',
     title: 'מחשבון ההפסד השנתי: האם אתם זורקים 30% מההכנסות שלכם על אי-מענה לטלפון?',
     summary: 'גלו כמה כסף העסק שלכם מפסיד מדי יום על שיחות שלא נענו. המדריך המלא לחישוב עלויות נסתרות ואיך נציג וירטואלי יכול להפוך כל שיחה אבודה לרווח נקי.',
+    date: '2026-10-18',
+    readTime: '5 דקות קריאה',
+    category: 'ROI וחיסכון',
     content: (
       <>
         <section style={{ borderColor: '#e0e7ff' }}>
@@ -143,120 +95,293 @@ const articles = [
             הטלפון מצלצל. אתם בדיוק בפגישה, בנהיגה, או סתם מטפלים בלקוח אחר. השיחה מתנתקת. מבחינתכם, זה רק פספוס קטן. "אני אחזור אליו אחר כך", אתם אומרים לעצמכם. אבל הסטטיסטיקה מספרת סיפור אחר וכואב הרבה יותר: ב-85% מהמקרים, הלקוח הזה לא יחכה לכם. הוא כבר עבר לתוצאה הבאה בגוגל - למתחרה שלכם.
           </p>
           <p>
-            בעולם העסקי של 2025, שיחה שלא נענתה היא לא סתם חוסר נימוס - היא כסף על השולחן שנשרף. רוב בעלי העסקים מחשבים הפסד רק כ"אובדן העסקה". אבל בור ההפסדים עמוק הרבה יותר. כשאתם לא עונים, אתם משלמים "קנס משולש":
+            בעולם העסקי של 2026, שיחה שלא נענתה היא לא סתם חוסר נימוס - היא כסף על השולחן שנשרף. רוב בעלי העסקים מחשבים הפסד רק כ"אובדן העסקה". אבל כשאתם לא עונים, אתם משלמים "קנס משולש": עלות הליד הפרסומית שנשרפה, אובדן ערך הלקוח המצטבר (LTV), והנזק התדמיתי. בדקו עכשיו ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון השיחות שלא נענו של Bot 10</Link> כמה אתם מפסידים מדי חודש.
           </p>
-          <ul>
-            <li><span className="semibold">עלות הליד (PPC/Marketing):</span> שילמתם לפייסבוק או גוגל כדי שהלקוח הזה יתקשר. אם לא עניתם, זרקתם את תקציב השיווק לפח.</li>
-            <li><span className="semibold">אובדן העסקה (LTV):</span> לא הפסדתם רק מכירה חד-פעמית, אלא את כל ערך חיי הלקוח (שיכול היה לחזור שוב ושוב).</li>
-            <li><span className="semibold">נזק תדמיתי:</span> לקוח שלא מקבל מענה תופס את העסק כפחות אמין או שירותי.</li>
-          </ul>
         </section>
 
         <section style={{ borderColor: '#ede9fe' }}>
           <h2 className="purple">למה "לחזור אחר כך" כבר לא עובד היום?</h2>
           <p>
-            הלקוח המודרני חסר סבלנות. הוא רוצה פתרון "כאן ועכשיו". בעבר, הפתרון היה לשכור שירותי מוקד הודעות חיצוניים או להעסיק עוד מזכירה. אבל לפתרונות האלו יש חסרונות בולטים:
+            הלקוח המודרני חסר סבלנות. הוא רוצה פתרון "כאן ועכשיו". בעבר, הפתרון היה לשכור שירותי מוקד הודעות חיצוניים או להעסיק עוד מזכירה. אבל למענה אנושי יש זמינות מוגבלת, צוואר בקבוק של שיחה אחת בכל פעם, ועלויות כוח אדם גבוהות מאוד.
           </p>
-          <ul>
-            <li><span className="semibold">זמינות מוגבלת:</span> מזכירה (אנושית) עובדת 9 שעות ביום. מה קורה ב-20:00 בערב כשהלקוח מחפש שירות?</li>
-            <li><span className="semibold">צוואר בקבוק:</span> מענה אנושי מוגבל בכמות השיחות במקביל. בשיחה השלישית, הלקוח כבר יקבל צליל תפוס.</li>
-            <li><span className="semibold">עלויות:</span> כוח אדם הוא המשאב היקר ביותר בעסק.</li>
-          </ul>
         </section>
 
         <section style={{ borderColor: '#dcfce7' }}>
           <h2 className="green">הפתרון הטכנולוגי: איך סוכן מכירות AI סותם את החור בכיס</h2>
           <p>
-            הדור החדש של הפתרונות הוא לא סתם "תא קולי משוכלל", אלא בוט קולי חכם שמבוסס על בינה מלאכותית. זהו נציג וירטואלי שמסוגל לנהל שיחה טבעית, להבין את הלקוח, ולבצע פעולות בזמן אמת.
+            הדור החדש של הפתרונות הוא לא סתם "תא קולי משוכלל", אלא בוט קולי חכם שמבוסס על בינה מלאכותית. זהו נציג וירטואלי שמסוגל לנהל שיחה טבעית, להבין את הלקוח, ולבצע פעולות בזמן אמת כמו תיאום פגישה ביומן ושליחת סיכום לוואטסאפ.
           </p>
-          <p><span className="semibold">היתרונות של בוט לשיחות נכנסות / יוצאות:</span></p>
-          <ul>
-            <li><span className="semibold">מענה קולי 24/7:</span> הבוט לא ישן, לא יוצא להפסקת צהריים ולא חולה.</li>
-            <li><span className="semibold">סקייל אינסופי:</span> הבוט יכול לדבר עם מספר לקוחות במקביל באותה רמת שירות בדיוק.</li>
-            <li><span className="semibold">סינון חכם:</span> הבוט יודע לזהות לקוחות בשלים לרכישה ולהעביר אותם לטיפול מיידי.</li>
-            <li><span className="semibold">חיסכון בכוח אדם:</span> במקום להחזיק מוקד שלם, מערכת אחת עושה עבודה של חמישה נציגים.</li>
-          </ul>
-        </section>
-
-        <section style={{ borderColor: '#e0e7ff' }}>
-          <h2 className="indigo">דוגמאות מהשטח: מי חייב את זה אתמול?</h2>
-          
-          <h3>בוט קולי לנדל"ן / מתווכים</h3>
-          <p>מתווך מוציא נכס לשוק ומקבל 50 שיחות ביום. במקום לענות לכולם "זה עדיין רלוונטי", הבוט מסנן את המתעניינים, בודק תקציב ומתאם פגישה ביומן רק עם הרלוונטיים.</p>
-
-          <h3>בוט קולי לסוכנויות ביטוח - אימות וזיהוי לקוחות</h3>
-          <p>סוכני ביטוח ושירות לקוחות מבזבזים דקות יקרות על נוהל זיהוי. בוט חכם מבצע את תהליך האימות המקדים באופן אוטומטי ומאובטח, ומעביר לשיחה רק לקוח מאומת.</p>
-        </section>
-
-        <section style={{ borderColor: '#ede9fe' }}>
-          <h2 className="purple">כמה זה עולה לי? (ROI והשורה התחתונה)</h2>
-          <p>
-            כשבוחנים מחיר בוט קולי לעומת עלות העסקה של עובד נוסף (שכר, סוציאלי, ימי מחלה, הכשרות), המשוואה ברורה. אבל הנתון החשוב יותר הוא ה-ROI (החזר השקעה). מספיק שהבוט הציל לכם 2-3 עסקאות בחודש שמוגדרות כ"אבודות", והוא כבר שילם את עצמו פי כמה!
-          </p>
-        </section>
-
-        <section style={{ borderColor: '#dcfce7' }}>
-           <h2 className="green">לסיכום: תנו ל-AI לענות</h2>
-           <p>
-             העסק שלכם לא יכול להרשות לעצמו להמשיך לפספס שיחות. כל צלצול שלא נענה הוא הזדמנות שנתתם למתחרים. הטמעת סוכן קולי היא פשוטה, מהירה ומשתלמת יותר מאי פעם.
-           </p>
         </section>
       </>
     )
   },
   {
     id: 3,
+    slug: 'ivr-vs-ai-voice-bot',
     title: 'הלקוח שמע "הקש 1" וניתק: למה ה-IVR הורג את המכירות שלכם? ומה התחליף?',
     summary: 'נמאס ללקוחות שלכם להקיש מספרים ולהמתין? גלו למה נתב שיחות (IVR) כבר לא רלוונטי, וכיצד בוט קולי מבוסס בינה מלאכותית מגדיל מכירות.',
+    date: '2026-10-22',
+    readTime: '4 דקות קריאה',
+    category: 'חווית לקוח ומכירות',
     content: (
       <>
         <section style={{ borderColor: '#e0e7ff' }}>
           <h2 className="indigo">למה ה-IVR הוא האויב של המכירות?</h2>
           <p>
-            כולנו מכירים את הרגע המתסכל הזה: אנחנו מתקשרים לעסק, מלאים במוטיבציה, ואז זה קורה - הקול הרובוטי עונה: "שלום, הגעתם לחברה, למכירות הקישו 1...". ברגע הזה, רמת הקשב של הלקוח צונחת. הלקוח נאלץ לנווט ב"מבוך" כדי להגיע למטרה, במקום לקבל שירות.
-          </p>
-          <p>
-            הסטטיסטיקה מראה שאחוז גבוה מהלקוחות פשוט מנתקים לפני שהגיעו לנציג. עבור העסק, זו קטסטרופה כפולה: גם שילמתם על הבאת הליד, וגם הפסדתם אותו בגלל חווית שירות טכנית.
+            כולנו מכירים את הרגע המתסכל הזה: אנחנו מתקשרים לעסק, מלאים במוטיבציה, ואז זה קורה - הקול הרובוטי עונה: "שלום, הגעתם לחברה, למכירות הקישו 1...". ברגע הזה, רמת הקשב של הלקוח צונחת. הלקוח נאלץ לנווט ב"מבוך" כדי להגיע למטרה, במקום לקבל שירות. הסטטיסטיקה מראה שמעל 60% מהלקוחות מנתקים לפני שהגיעו לנציג.
           </p>
         </section>
 
         <section style={{ borderColor: '#ede9fe' }}>
-          <h2 className="purple">ההבדל התהומי: נתב קולי (IVR) מול נציג וירטואלי (AI)</h2>
+          <h2 className="purple">ההבדל התהומי: נתב קולי (IVR) מול סוכן קולי AI</h2>
           <p>
-            רבים מתבלבלים וחושבים שבוט הוא פשוט גרסה משוכללת של נתב. זו טעות. ההבדל הוא בין מערכת שמסננת לקוחות לבין מערכת שמוכרת להם.
+            רבים מתבלבלים וחושבים שבוט קולי הוא פשוט גרסה משוכללת של נתב. זו טעות. ההבדל הוא בין מערכת שמסננת לקוחות לבין מערכת שמוכרת להם:
           </p>
           <ul>
-            <li><span className="semibold">אינטראקציה:</span> IVR הוא חד-צדדי ("תקשיב ותלחץ"), בעוד בוט קולי הוא דו-צדדי ("דבר איתי").</li>
-            <li><span className="semibold">זמינות:</span> IVR מעביר להמתנה או לתא קולי, בוט קולי נותן מענה 24/7 וסוגר מעגל.</li>
-            <li><span className="semibold">אינטליגנציה:</span> IVR עיוור לכוונת הלקוח, בוט קולי מזהה לקוחות בשלים לרכישה.</li>
+            <li><span className="semibold">אינטראקציה:</span> IVR הוא חד-צדדי ("תקשיב ותלחץ"), בעוד בוט קולי הוא דו-צדדי ("דבר איתי בחופשיות").</li>
+            <li><span className="semibold">זמינות:</span> IVR מעביר להמתנה או לתא קולי, בוט קולי נותן מענה 24/7 וסוגר פגישה ביומן.</li>
+            <li><span className="semibold">אינטליגנציה:</span> IVR עיוור לכוונת הלקוח, בוט קולי מזהה לידים חמים ודחיפות בזמן אמת.</li>
           </ul>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 4,
+    slug: 'voice-bot-hebrew-business-guide',
+    title: 'בוט קולי בעברית לעסקים: המדריך המלא לבחירה, הטמעה וחיסכון בעלויות',
+    summary: 'מחפשים בוט קולי או מענה קולי מבוסס בינה מלאכותית? המדריך המקיף לשנת 2026: איך עובד סוכן קולי בעברית, כמה זה עולה לעסק וכיצד לחסוך עד 70% בהוצאות מוקד שירות.',
+    date: '2026-11-19',
+    readTime: '7 דקות קריאה',
+    category: 'מדריכים מעשיים',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">מהו בוט קולי (Voice Bot) וכיצד הוא עובד בעברית?</h2>
           <p>
-            בעוד שהנתב הוא בסך הכל שוטר תנועה, סוכן מכירות AI הוא איש צוות לכל דבר, שיודע לנהל משא ומתן ראשוני, להבין סלנג ולתת תחושת שירות אישית.
+            <span className="semibold">בוט קולי מבוסס AI</span> (או סוכן קולי) הוא תוכנה מתקדמת המשלבת טכנולוגיות זיהוי דיבור אוטומטי (Speech-to-Text), מודל שפה מבוסס בינה מלאכותית (LLM) ומנוע דיבור אנושי (Text-to-Speech). בניגוד למערכות IVR של פעם שמאלצות ללחוץ על מספרים, בוט קולי מאפשר ללקוח לדבר בחופשיות בעברית שוטפת, ומנהל שיחה טבעית בדיוק כמו נציג אנושי מיומן.
           </p>
+          <p>
+            האתגר הגדול בישראל תמיד היה השפה העברית – מורכבות התחביר, מילות סלנג, מבטאים וקיצורים. המערכות המתקדמות של Bot 10 פותחו ואומנו במיוחד עבור השוק הישראלי, ומספקות הבנה מושלמת של הדיאלוג המקומי בזמן אמת עם תגובה תוך פחות משנייה.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">5 יתרונות שהופכים בוט שיחות לכלי חובה לכל עסק</h2>
+          <ul>
+            <li>
+              <span className="semibold">מענה טלפוני אוטומטי 24/7:</span> הבוט אינו מוגבל לשעות פעילות. שיחות שמגיעות ב-21:00 בערב או ביום שישי בצהריים מקבלות מענה חם ומקצועי ולא נשלחות לתא קולי מתסכל.
+            </li>
+            <li>
+              <span className="semibold">סינון לידים וטיוב פניות:</span> הבוט שואל את שאלות האפיון החשובות (תקציב, צורך, זמנים), מנפה פניות סרק, ומעביר לצוות המכירות רק לידים מבושלים ומוכנים לרכישה.
+            </li>
+            <li>
+              <span className="semibold">תיאום פגישות אוטומטי ביומן:</span> סנכרון ישיר ל-Google Calendar ו-Outlook. הבוט בודק חלונות פנויים בזמן אמת וקובע את הפגישה ישירות עם הלקוח בזמן השיחה.
+            </li>
+            <li>
+              <span className="semibold">שכפול קול אישי (Voice Cloning):</span> אפשרות ייחודית שבה הבוט משוחח בקולו האמיתי של בעל העסק או הפרזנטור, מה שמחזק את האמון והחיבור האישי של הלקוח.
+            </li>
+            <li>
+              <span className="semibold">סנכרון מלא ל-CRM:</span> כל שיחה מתומללת, מסוכמת ונשלחת ישירות לוואטסאפ שלכם ולמערכת ה-CRM (כגון HubSpot, Monday, Fireberry, Salesforce).
+            </li>
+          </ul>
         </section>
 
         <section style={{ borderColor: '#dcfce7' }}>
-          <h2 className="green">המהפכה של Bot-10: לדבר עם הלקוח, לא להקיש עליו</h2>
+          <h2 className="green">כמה עולה בוט קולי לעסק מול מענה אנושי?</h2>
           <p>
-            הפתרון של Bot-10 מציע תחליף למוקד טלפוני מיושן. במקום שירותי מוקד הודעות שרק לוקחים שם וטלפון, הבוט מנהל דיאלוג. הלקוח אומר: "אני רוצה לברר מחיר", והבוט מבין מיד, עונה לעניין, ואפילו יכול לקדם את המכירה. התוצאה? הלקוח מרגיש שמקשיבים לו, והעסק מקבל ליד חם.
+            העסקת מזכירה או נציג שירות במשרה מלאה בישראל עולה לעסק בין ₪7,000 ל-₪12,000 בחודש (כולל שכר, סוציאליות, ימי חופש והכשרות). מוקדי הודעות חיצוניים גובים לפי דקה ולרוב מספקים שירות שטחי ללא הבנה בתחום העסק.
+          </p>
+          <p>
+            ב-Bot 10, עלות סוכן קולי מתחילה מ-₪33 ליום בלבד (החל מ-₪990 לחודש), ללא התחייבות דרקונית. העסק מקבל מענה ללא הגבלה 24/7, אפס החמצת שיחות, וחיסכון כספי ישיר של עשרות אלפי שקלים בשנה.
           </p>
         </section>
-
+      </>
+    )
+  },
+  {
+    id: 5,
+    slug: 'ai-sales-bot-outbound-leads',
+    title: 'בוט מכירות AI ושיחות יוצאות: איך להפוך לידים קרים לפגישות ביומן תוך 5 שניות',
+    summary: 'גלו כיצד בוט מכירות AI ושיחות יוצאות (Outbound Voice Bot) מתקשר ללידים תוך 5 שניות, מסנן מתעניינים וקובע פגישות ישירות ביומן לצוות המכירות.',
+    date: '2026-11-19',
+    readTime: '6 דקות קריאה',
+    category: 'מכירות וצמיחה',
+    content: (
+      <>
         <section style={{ borderColor: '#e0e7ff' }}>
-          <h2 className="indigo">תרחישי שימוש: איפה ה-AI מביס את הלחצנים?</h2>
-          
-          <h3>בוט קולי לעורכי דין - ביטול דוחות תעבורה</h3>
-          <p>לקוח שקיבל דוח תנועה רוצה פתרון מידי. במקום להמתין, הבוט מזהה את מטרת השיחה, מבצע תשאול משפטי ראשוני, מסנן פניות לא רלוונטיות ומעביר לעורך הדין רק תיקים עם היתכנות משפטית, כולל קביעת פגישה.</p>
-
-          <h3>בוט קולי למרפאות / זימון תורים</h3>
-          <p>במקום "לזימון תורים הקישו 2" והמתנה, הבוט מזהה את המטופל, מוצא חלון זמן פנוי וקובע את התור - הכל בשיחה טבעית. חיסכון אדיר בכוח אדם למזכירות.</p>
+          <h2 className="indigo">מהירות מענה (Speed to Lead): הסוד שקובע אם תסגרו עסקה</h2>
+          <p>
+            מחקרים עולמיים בתחום המכירות מוכיחים נתון חד-משמעי: התקשרות לליד חדש בתוך <span className="semibold">5 דקות</span> מרגע השארת הפרטים מעלה את סיכויי הסגירה פי 21 לעומת חזרה לאחר 30 דקות. אחרי שעתיים, הסיכוי לתפוס את הלקוח צונח ב-80%.
+          </p>
+          <p>
+            אך במציאות העסקית, נציגי מכירות עסוקים בפגישות, שיחות קודמות או משימות שוטפות. כאן נכנס לפעולה <Link to="/outbound-sales" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>בוט מכירות AI לשיחות יוצאות (Outbound Voice Bot)</Link>.
+          </p>
         </section>
 
         <section style={{ borderColor: '#ede9fe' }}>
-          <h2 className="purple">סיכום: נתקו את ה-IVR, חברו את ה-AI</h2>
+          <h2 className="purple">איך עובד מנוע שיחות יוצאות חכם של Bot 10?</h2>
+          <ul>
+            <li>
+              <span className="semibold">חיוג מיידי תוך 5 שניות:</span> ברגע שלקוח השאיר פרטים באתר, בדף נחיתה או בקמפיין פייסבוק/גוגל, המערכת מחייגת אליו באופן מיידי בזמן שהוא הכי חם ומעוניין.
+            </li>
+            <li>
+              <span className="semibold">שיחת מכירה ואפיון טבעית:</span> הבוט מציג את עצמו, מאמת את הצורך של הלקוח, עונה על שאלות נפוצות ומנטרל התנגדויות ראשוניות.
+            </li>
+            <li>
+              <span className="semibold">סגירת פגישה ביומן:</span> אם הלקוח מתאים, הבוט קובע איתו פגישת מכירה בזמן אמת ביומן של איש המכירות ושולח זימון מסודר.
+            </li>
+            <li>
+              <span className="semibold">טיוב לידים ישנים (Database Reactivation):</span> יש לכם אלפי לידים ישנים מהשנה האחרונה שיושבים ב-CRM בלי טיפול? בוט המכירות יכול לחייג למאות לידים ביום, לחמם אותם מחדש ולזהות מי מהם בשל כעת לעסקה.
+            </li>
+          </ul>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 6,
+    slug: 'virtual-secretary-ai-guide',
+    title: 'מזכירה וירטואלית AI לעסקים: תחליף חכם לשירותי מזכירות יקרים ומוקדי הודעות',
+    summary: 'מחפשים מזכירה וירטואלית או מענה טלפוני לעסק? גלו איך סוכן AI קולי חוסך מעל 70% בהוצאות מזכירות, מנהל שיחות מלאות ומתאם פגישות ביומן 24/7.',
+    date: '2026-11-19',
+    readTime: '6 דקות קריאה',
+    category: 'ניהול עסק ומזכירות',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">האם העסק שלך עדיין משלם ₪8,000 בחודש על מזכירה מסורתית?</h2>
           <p>
-            הלקוחות שלכם כבר לא מוכנים להקיש 1. הם רוצים לדבר, לקבל תשובות ולהתקדם. אל תתנו לטכנולוגיה של שנות ה-90 לנהל לכם את העסק ב-2025.
+            בעולם העסקים של 2026, הזמינות הטלפונית היא שובר השוויון הגדול ביותר. לקוח שמתקשר לעסק בשעות הערב, בהפסקת הצהריים או בסוף השבוע ולא מקבל מענה – לא משאיר הודעה בתא הקולי. הוא פשוט עובר לתוצאה הבאה בגוגל.
           </p>
+          <p>
+            שירותי מוקד הודעות מסורתיים פועלים כיום בשיטות מיושנות: נציג אנושי שלוקח שם וטלפון מבלי להבין דבר בעסק, שולח מייל, ומקווה שמישהו יחזור אל הלקוח. עד שחוזרים אליו, הלקוח כבר סגר עם מתחרה.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">המהפכה של מזכירה וירטואלית AI מבית Bot 10</h2>
+          <p>
+            <Link to="/virtual-secretary" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מזכירה וירטואלית AI</Link> מציעה שירות ברמה אחרת לגמרי. מדובר בסוכן קולי חכם המופעל באמצעות בינה מלאכותית, אשר מסוגל:
+          </p>
+          <ul>
+            <li>לנהל שיחה קולית טבעית לחלוטין בעברית חמה ומקצועית.</li>
+            <li>להבין את צרכי הלקוח ולסנן פניות סרק, פניות ספקים והצעות מחיר לא רלוונטיות.</li>
+            <li>לבדוק חלונות זמן פנויים ולתאם פגישה ישירות ביומן Google Calendar או Outlook.</li>
+            <li>לשלוח סיכום שיחה מפורט ישירות לוואטסאפ של בעל העסק תוך 10 שניות מסיום השיחה.</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">חיסכון של מעל 70% בהוצאות העסק</h2>
+          <p>
+            במקום לשלם אלפי שקלים בחודש לשכר מזכירה, תנאים סוציאליים ודמי ניהול מוקד חיצוני – שירות המזכירה הווירטואלית של Bot 10 מתחיל מ-₪33 ליום בלבד, ללא התחייבות.
+          </p>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 7,
+    slug: 'customer-service-voice-bot',
+    title: 'מוקד שירות לקוחות מבוסס AI: איך לקצר זמני המתנה לאפס ולשפר את שביעות הרצון',
+    summary: 'נמאס ללקוחות שלכם להמתין על הקו? גלו כיצד מוקד שירות לקוחות AI בעברית מטפל במאות שיחות במקביל, מספק תשובות מיידיות ומפחית עומסי שיחות ב-80%.',
+    date: '2026-11-19',
+    readTime: '5 דקות קריאה',
+    category: 'שירות לקוחות',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">מחיר ההמתנה על הקו: לקוחות כועסים ונטישה המונית</h2>
+          <p>
+            זמן המתנה ארוך במוקד הטלפוני הוא הגורם מספר 1 לנטישת לקוחות ולפגיעה במוניטין של העסק. כאשר מתקשר ממתין 10 או 15 דקות למוקדן, השיחה מתחילה בטון עצבני ומקשה מאוד על הנציג להעניק שירות איכותי.
+          </p>
+          <p>
+            בנוסף, עבור הנהלת העסק מדובר בעלויות כוח אדם אדירות: העסקת עשרות מוקדנים, מנהלי משמרת, הדרכות תכופות ותחלופת עובדים גבוהה.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">כיצד נציג וירטואלי AI פותר את עומס השיחות?</h2>
+          <ul>
+            <li>
+              <span className="semibold">טיפול במאות שיחות במקביל (Infinite Scaling):</span> אין צליל תפוס, אין תור המתנה. כל לקוח שמתקשר נענה בשנייה הראשונה.
+            </li>
+            <li>
+              <span className="semibold">מענה על 80% מהשאלות הנפוצות:</span> שעות פתיחה, סטטוס הזמנה, בירור יתרות, אימות מסמכים ומידע כללי מטופלים באופן מלא על ידי ה-AI.
+            </li>
+            <li>
+              <span className="semibold">העברה חכמה לנציג אנושי:</span> כאשר נדרש טיפול מורכב או רגיש, הבוט מעביר את השיחה בצורה חלקה לנציג אנושי יחד עם תקציר מלא של השיחה, כך שהלקוח אינו צריך לחזור על עצמו.
+            </li>
+          </ul>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 8,
+    slug: 'real-estate-voice-bot-case-study',
+    title: 'איך מתווכי נדל״ן ויזמים בישראל משתמשים בבוט קולי לסינון תקציב ותיאום סיורים בנכסים',
+    summary: 'מקרה בוחן: כיצד משרדי תיווך ומשווקי פרויקטים חוסכים 20 שעות שבועיות של שיחות סרק, מסננים לקוחות לפי הון עצמי ומתאמים פגישות בנכס אוטומטית.',
+    date: '2026-11-19',
+    readTime: '6 דקות קריאה',
+    category: 'נדל״ן ותיווך',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">האתגר של סוכן הנדל״ן: ים של שיחות, מעט עסקאות</h2>
+          <p>
+            כשנכס חדש עולה לפרסום או שקמפיין ממומן של פרויקט מתחיל לרוץ, הטלפון של המתווך לא מפסיק לצלצל. הבעיה המרכזית היא ש-70% עד 80% מהמתקשרים אינם רלוונטיים: אין להם הון עצמי מתאים, הם מחפשים אזור אחר, או שהם סתם "מגששים".
+          </p>
+          <p>
+            במקום לעסוק בפגישות סגירה ובמשא ומתן, המתווך מוצא את עצמו חוזר שוב ושוב על אותן שאלות בסיסיות לאורך כל היום.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">הפתרון: בוט מכירות וסינון ייעודי לענף הנדל״ן</h2>
+          <p>
+            עם <Link to="/real-estate" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>בוט קולי AI לנדל״ן של Bot 10</Link>, תהליך המכירה והסינון עובר לאוטומציה מלאה:
+          </p>
+          <ul>
+            <li><span className="semibold">אימות תקציב והון עצמי:</span> הבוט מברר ברגישות ובאופן טבעי את מסגרת התקציב של הרוכש והאם כבר קיבל אישור עקרוני למשכנתא.</li>
+            <li><span className="semibold">בדיקת אזור ומועד כניסה:</span> התאמת העדפות הלקוח למאגר הנכסים הפעיל.</li>
+            <li><span className="semibold">תיאום סיור בנכס ביומן המתווך:</span> קביעת מועד ביקור לנכס רק עם לקוחות שעברו את הסינון הראשוני בהצלחה.</li>
+          </ul>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 9,
+    slug: 'insurance-finance-voice-ai',
+    title: 'סוכן קולי AI לסוכנויות ביטוח ויועצי משכנתאות: אימות זהות מאובטח וסינון לידים 24/7',
+    summary: 'מדריך מעשי לסוכנויות ביטוח ופיננסים: כיצד לבצע אימות ת.ז. ותאריך לידה מאובטח בשיחה קולית, לסנן לידים למשכנתא ולהגדיל את כמות הפגישות ביומן.',
+    date: '2026-11-19',
+    readTime: '6 דקות קריאה',
+    category: 'ביטוח ופיננסים',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">נוהל זיהוי לקוחות בביטוח: צוואר הבקבוק שנפתר באמצעות AI</h2>
+          <p>
+            סוכנויות ביטוח, יועצי משכנתאות ומתכננים פיננסיים מחויבים ברגולציה מחמירה של אימות זהות המתקשר לפני מסירת מידע רגיש. תהליך איסוף מספר תעודת זהות, תאריך לידה ואימות פרטים שואב דקות יקרות מכל שיחת שירות.
+          </p>
+          <p>
+            בנוסף, בלידים חדשים של מחזור משכנתא או ביטוחי בריאות וחיים, יש צורך באפיון מקדים: גובה ההכנסה, יתרת המשכנתא הקיימת והמצב הבריאותי.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">הסוכן הקולי של Bot 10 לתחום הפיננסים והביטוח</h2>
+          <p>
+            <Link to="/insurance-finance" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>סוכן ה-AI הפיננסי של Bot 10</Link> מאומן על נהלי העבודה של סוכנויות ביטוח בישראל:
+          </p>
+          <ul>
+            <li><span className="semibold">אימות פרטים מאובטח:</span> קליטת ת.ז. ותאריך לידה בזיהוי קולי מדויק ומאובטח.</li>
+            <li><span className="semibold">סינון לידים למשכנתאות:</span> בדיקת שווי הנכס, יתרת ההלוואה ויכולת החזר חודשית.</li>
+            <li><span className="semibold">שיחות תזכורת ואיסוף מסמכים:</span> חיוג יזום ללקוחות להשלמת מסמכים דחופים לצורך הגשת תיק לבנק או לחברת הביטוח.</li>
+          </ul>
         </section>
       </>
     )
@@ -265,36 +390,35 @@ const articles = [
 
 // רכיב דף הבלוג
 const BlogPage = () => {
-  const [selectedArticleId, setSelectedArticleId] = useState(null);
+  const { slug } = useParams();
   const [copied, setCopied] = useState(false);
 
-  const selectedArticle = articles.find(a => a.id === selectedArticleId);
+  // איתור המאמר הנבחר לפי ה-slug מתוך ה-URL
+  const selectedArticle = slug ? articles.find((a) => a.slug === slug) : null;
+
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://bot-10.com/blog';
 
   const handleShareWhatsApp = (title) => {
-    const url = window.location.href;
-    const text = `${title}\n\nקראו עוד בבלוג של Bot 10:\n${url}`;
+    const text = `${title}\n\nקראו עוד בבלוג של Bot 10:\n${currentUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   const handleShareLinkedIn = () => {
-    const url = window.location.href;
-    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`, '_blank');
   };
 
   const handleShareFacebook = () => {
-    const url = window.location.href;
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank');
   };
 
   const handleCopyLink = () => {
     try {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(currentUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch (e) {}
   };
 
-  // סגנונות CSS
   const styles = `
     @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap');
 
@@ -329,7 +453,6 @@ const BlogPage = () => {
       min-height: 80vh;
     }
 
-    /* Header Styles */
     .blog-main-header {
       text-align: center;
       margin-bottom: 50px;
@@ -345,10 +468,9 @@ const BlogPage = () => {
       margin-bottom: 10px;
     }
 
-    /* Article List (Grid) Styles */
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 30px;
     }
 
@@ -356,28 +478,48 @@ const BlogPage = () => {
       background: var(--bg-card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-radius: 1rem;
+      border-radius: 1.25rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      padding: 24px;
+      padding: 28px;
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       border: 1px solid var(--border-glass);
+      text-decoration: none;
+      color: inherit;
     }
 
     .article-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
       border-color: var(--border-glass-hover);
     }
 
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .article-category {
+      background: rgba(249, 187, 43, 0.12);
+      color: #f9bb2b;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      border: 1px solid rgba(249, 187, 43, 0.25);
+    }
+
     .article-card-title {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #fefef9;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       line-height: 1.4;
       transition: color 0.3s;
     }
@@ -387,32 +529,33 @@ const BlogPage = () => {
     }
 
     .article-card-summary {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-body);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      line-height: 1.6;
       flex-grow: 1;
     }
 
     .read-more-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: #f9bb2b;
-      font-weight: 600;
-      text-decoration: none;
+      font-weight: 700;
       margin-top: auto;
       transition: transform 0.3s;
     }
 
     .article-card:hover .read-more-btn {
-      transform: translateX(-5px);
+      transform: translateX(-6px);
     }
 
-    /* Single Article View Styles */
     .single-article-container {
       background: var(--bg-card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       padding: 40px;
-      border-radius: 1rem;
+      border-radius: 1.25rem;
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
       border: 1px solid var(--border-glass);
       animation: fadeIn 0.5s ease-out;
@@ -421,20 +564,18 @@ const BlogPage = () => {
     .back-button {
       display: inline-flex;
       align-items: center;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 25px;
       color: #f9bb2b;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      background: none;
-      border: none;
+      text-decoration: none;
       font-size: 1rem;
-      padding: 0;
-      transition: transform 0.3s;
+      transition: transform 0.2s;
     }
     
     .back-button:hover {
       transform: translateX(5px);
-      text-decoration: underline;
     }
 
     @keyframes fadeIn {
@@ -448,174 +589,125 @@ const BlogPage = () => {
     }
 
     .blog-title {
-      font-size: 2.25rem;
-      line-height: 1.25;
-      margin-bottom: 16px;
+      font-size: 2.2rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #fefef9 30%, #f9bb2b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      color: #fefef9;
     }
 
     .blog-article {
-      max-width: 800px;
-      margin: 0 auto;
-      color: var(--text-body);
-      line-height: 1.75;
+      line-height: 1.8;
+      font-size: 1.08rem;
+      color: #cbd5e1;
     }
 
     .blog-article section {
-      background-color: rgba(12, 18, 36, 0.4);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 4px solid #f9bb2b;
       padding: 24px;
-      border-radius: 0.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-      margin-bottom: 24px;
-      border: 1px solid;
-      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin-bottom: 28px;
     }
 
     .blog-article h2 {
       font-size: 1.5rem;
       font-weight: 700;
+      color: #f9bb2b;
+      margin-top: 0;
       margin-bottom: 16px;
-    }
-
-    .blog-article h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-top: 20px;
-      margin-bottom: 10px;
-      color: #fefef9;
-    }
-
-    .blog-article p {
-      margin-bottom: 16px;
-      font-size: 1.125rem;
     }
 
     .blog-article ul {
       padding-right: 20px;
       margin-bottom: 16px;
     }
-    
+
     .blog-article li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    /* Colors */
-    .indigo { color: #818cf8; }
-    .purple { color: #a78bfa; }
-    .green { color: #34d399; }
-    .green-text { color: #f9bb2b; }
-    .semibold { font-weight: 600; color: #fefef9; }
-    
-    .call-to-action-text {
-      text-align: center;
-      font-size: 1.25rem;
+    .semibold {
       font-weight: 700;
       color: #fefef9;
-      margin-top: 40px;
     }
 
-    .call-to-action-link {
-      text-align: center;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #f9bb2b;
-      margin-top: 16px;
-    }
-
-    .call-to-action-link a {
-      color: #f9bb2b;
-      text-decoration: none;
-      border-bottom: 2px solid #f9bb2b;
-    }
-
-    /* Share Bar Styles */
     .share-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 24px auto 32px;
-      padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      max-width: 600px;
+      gap: 12px;
+      margin: 24px 0;
       flex-wrap: wrap;
     }
 
     .share-label {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #94a3b8;
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-left: 6px;
+      font-weight: 700;
+      color: #cbd5e1;
+      font-size: 0.95rem;
     }
 
     .share-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-
-    .share-btn:hover {
-      transform: translateY(-2px);
+      transition: all 0.2s;
     }
 
     .share-btn-whatsapp {
-      background: rgba(37, 211, 102, 0.15);
-      color: #25d366;
-      border-color: rgba(37, 211, 102, 0.3);
-    }
-    .share-btn-whatsapp:hover {
-      background: #25d366;
+      background: #25D366;
       color: #0b0f19;
     }
-
     .share-btn-linkedin {
-      background: rgba(10, 102, 194, 0.15);
-      color: #38bdf8;
-      border-color: rgba(10, 102, 194, 0.3);
+      background: #0A66C2;
+      color: #fff;
     }
-    .share-btn-linkedin:hover {
-      background: #0a66c2;
-      color: #ffffff;
-    }
-
     .share-btn-facebook {
-      background: rgba(24, 119, 242, 0.15);
-      color: #60a5fa;
-      border-color: rgba(24, 119, 242, 0.3);
+      background: #1877F2;
+      color: #fff;
     }
-    .share-btn-facebook:hover {
-      background: #1877f2;
-      color: #ffffff;
-    }
-
     .share-btn-copy {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-    .share-btn-copy:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fefef9;
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
-    /* Premium Footer Styles */
+    .call-to-action-box {
+      background: linear-gradient(135deg, rgba(10, 118, 240, 0.15), rgba(249, 187, 43, 0.12));
+      border: 1px solid rgba(249, 187, 43, 0.35);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .cta-btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #f9bb2b 0%, #ffd54f 100%);
+      color: #080C16;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-top: 15px;
+      box-shadow: 0 10px 25px rgba(249, 187, 43, 0.35);
+      transition: transform 0.2s;
+    }
+    .cta-btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
     .footer {
       border-top: 1px solid rgba(254, 254, 249, 0.1);
       padding: 60px 20px 40px;
@@ -625,82 +717,124 @@ const BlogPage = () => {
       margin-top: 80px;
       width: 100%;
     }
-
     .footer-logo {
       height: 50px;
       margin-bottom: 20px;
-      transition: transform 0.3s ease;
-    }
-    .footer-logo:hover {
-      transform: scale(1.05);
     }
   `;
 
   const pageTitle = selectedArticle
-    ? `${selectedArticle.title} | הבלוג של Bot 10`
+    ? `${selectedArticle.title} | Bot 10`
     : 'הבלוג של Bot 10 | סוכני קול AI, בינה מלאכותית שיחתית ומדריכים לעסקים';
   const pageDesc = selectedArticle
     ? selectedArticle.summary
-    : 'מאמרים מקצועיים, תובנות ומדריכים על סוכני קול AI, בינה מלאכותית שיחתית, אוטומציה של מוקדי שירות ושיפור אחוזי המרה בעסקים בישראל.';
+    : 'מאמרים מקצועיים, תובנות ומדריכים על סוכני קול AI, בוט שיחות טלפוני, בינה מלאכותית שיחתית ושיפור אחוזי המרה בעסקים בישראל.';
+  const canonicalUrl = selectedArticle
+    ? `https://bot-10.com/blog/${selectedArticle.slug}`
+    : 'https://bot-10.com/blog';
+
+  const articleSchema = selectedArticle ? {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": selectedArticle.title,
+    "description": selectedArticle.summary,
+    "datePublished": selectedArticle.date,
+    "dateModified": selectedArticle.date,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": canonicalUrl
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Bot 10"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bot 10",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bot-10.com/logo.png"
+      }
+    }
+  } : null;
 
   return (
     <div className="blog-container">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <link rel="canonical" href="https://bot-10.com/blog" />
+        <link rel="canonical" href={canonicalUrl} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
-        <meta property="og:url" content="https://bot-10.com/blog" />
-        <meta property="og:type" content="blog" />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content={selectedArticle ? "article" : "blog"} />
         <meta property="og:locale" content="he_IL" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
+        {articleSchema && (
+          <script type="application/ld+json">
+            {JSON.stringify(articleSchema)}
+          </script>
+        )}
       </Helmet>
       <style>{styles}</style>
 
       {/* Header */}
       <header className="blog-main-header">
         <h1 className="blog-main-title">הבלוג של Bot 10</h1>
-        <p style={{ fontSize: '1.1rem', color: '#94a3b8' }}>תובנות, חידושים וכלים לניהול חכם של העסק בעידן ה-AI</p>
+        <p style={{ fontSize: '1.15rem', color: '#94a3b8' }}>
+          מדריכים מקצועיים, תובנות וכלים לניהול שיחות חכם וסוכני AI בעברית
+        </p>
       </header>
 
-      {selectedArticleId === null ? (
-        // --- רשימת המאמרים (Boxes) ---
+      {!selectedArticle ? (
+        // --- רשימת 9 המאמרים (Grid Cards) ---
         <div className="articles-grid">
           {articles.map((article) => (
-            <div 
+            <Link 
               key={article.id} 
+              to={`/blog/${article.slug}`}
               className="article-card"
-              onClick={() => setSelectedArticleId(article.id)}
             >
-              <h2 className="article-card-title">{article.title}</h2>
-              <p className="article-card-summary">
-                {article.summary.length > 120 
-                  ? article.summary.substring(0, 120) + '...' 
-                  : article.summary}
-              </p>
-              <span className="read-more-btn">קרא עוד &larr;</span>
-            </div>
+              <div>
+                <div className="article-meta">
+                  <span className="article-category">{article.category}</span>
+                  <span>•</span>
+                  <span>{article.readTime}</span>
+                </div>
+                <h2 className="article-card-title">{article.title}</h2>
+                <p className="article-card-summary">{article.summary}</p>
+              </div>
+              <span className="read-more-btn">
+                קרא את המאמר המלא &larr;
+              </span>
+            </Link>
           ))}
         </div>
       ) : (
         // --- תצוגת מאמר בודד ---
         <div className="single-article-container">
-          <button className="back-button" onClick={() => setSelectedArticleId(null)}>
+          <Link to="/blog" className="back-button">
             &rarr; חזרה לכל המאמרים
-          </button>
+          </Link>
 
           <header className="blog-header">
+            <div className="article-meta" style={{ justifyContent: 'center', marginBottom: '16px' }}>
+              <span className="article-category">{selectedArticle.category}</span>
+              <span>•</span>
+              <span>{selectedArticle.date}</span>
+              <span>•</span>
+              <span>{selectedArticle.readTime}</span>
+            </div>
             <h1 className="blog-title">{selectedArticle.title}</h1>
-            <p className="blog-intro-text" style={{ fontSize: '1.125rem', color: '#cbd5e1', maxWidth: '768px', margin: '0 auto' }}>
+            <p style={{ fontSize: '1.18rem', color: '#cbd5e1', maxWidth: '780px', margin: '0 auto', lineHeight: '1.6' }}>
               {selectedArticle.summary}
             </p>
 
-            {/* Top Share Bar */}
+            {/* Share Bar */}
             <div className="share-bar">
               <span className="share-label">
                 <Share2 size={16} color="#f9bb2b" />
@@ -709,30 +843,24 @@ const BlogPage = () => {
               <button
                 className="share-btn share-btn-whatsapp"
                 onClick={() => handleShareWhatsApp(selectedArticle.title)}
-                title="שתף ב-WhatsApp"
               >
-                <MessageCircle size={15} />
-                WhatsApp
-              </button>
-              <button
-                className="share-btn share-btn-linkedin"
-                onClick={handleShareLinkedIn}
-                title="שתף ב-LinkedIn"
-              >
-                <Linkedin size={15} />
-                LinkedIn
+                <MessageCircle size={15} /> WhatsApp
               </button>
               <button
                 className="share-btn share-btn-facebook"
                 onClick={handleShareFacebook}
-                title="שתף ב-Facebook"
               >
                 Facebook
               </button>
               <button
+                className="share-btn share-btn-linkedin"
+                onClick={handleShareLinkedIn}
+              >
+                <Linkedin size={15} /> LinkedIn
+              </button>
+              <button
                 className="share-btn share-btn-copy"
                 onClick={handleCopyLink}
-                title="העתק קישור למאמר"
               >
                 {copied ? <Check size={15} color="#22c55e" /> : <Copy size={15} />}
                 {copied ? 'הועתק!' : 'העתק קישור'}
@@ -743,76 +871,64 @@ const BlogPage = () => {
           <article className="blog-article">
             {selectedArticle.content}
 
-            {/* Bottom Share Bar */}
-            <div className="share-bar" style={{ marginTop: '40px' }}>
-              <span className="share-label">
-                <Share2 size={16} color="#f9bb2b" />
-                אהבת את המאמר? שתף עם קולגות:
-              </span>
-              <button
-                className="share-btn share-btn-whatsapp"
-                onClick={() => handleShareWhatsApp(selectedArticle.title)}
-              >
-                <MessageCircle size={15} />
-                WhatsApp
-              </button>
-              <button
-                className="share-btn share-btn-linkedin"
-                onClick={handleShareLinkedIn}
-              >
-                <Linkedin size={15} />
-                LinkedIn
-              </button>
-              <button
-                className="share-btn share-btn-copy"
-                onClick={handleCopyLink}
-              >
-                {copied ? <Check size={15} color="#22c55e" /> : <Copy size={15} />}
-                {copied ? 'הקישור הועתק!' : 'העתק קישור'}
-              </button>
+            <div className="call-to-action-box">
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fefef9', marginBottom: '10px' }}>
+                רוצים לראות איך סוכן AI קולי עובד בעסק שלכם?
+              </h3>
+              <p style={{ color: '#cbd5e1', maxWidth: '650px', margin: '0 auto 20px', lineHeight: '1.6' }}>
+                הצוות של Bot 10 יבנה עבורכם סקיצה של תסריט שיחה מותאם אישית ללא עלות וללא התחייבות.
+              </p>
+              <Link to="/contactform" className="cta-btn-gold">
+                תיאום שיחת הדגמה חיה 🎙️
+              </Link>
             </div>
-
-            <p className="call-to-action-text">
-              ב-Bot-10.com אנו מובילים את המהפכה הזו, ומספקים <span style={{ fontWeight: 700, background: 'linear-gradient(to right, #f9bb2b, #ffd54f)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>סוכני קול AI מתקדמים</span> המשלבים את כל המגמות והיכולות הללו.
-            </p>
-            <p className="call-to-action-link">
-              למידע נוסף ולקביעת פגישת ייעוץ, בקרו באתר שלנו: <Link to="/contactform">Bot-10.com</Link>
-            </p>
           </article>
         </div>
       )}
 
-      {/* Premium Footer */}
+      {/* Footer עם ערוצי הסושיאל הרשמיים */}
       <footer className="footer">
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <img src={updatedLogo} alt="לוגו Bot 10" className="footer-logo" />
-          <p style={{ fontSize: '1.1rem', opacity: '0.8', marginBottom: '30px', maxWidth: '600px', margin: '0 auto 30px', color: '#cbd5e1' }}>
-            המהפכה בתקשורת עסקית מתחילה כאן. סוכן AI קולי שמבין עברית ומספק שירות ברמה אנושית מלאה
+          <p style={{ fontSize: '1.1rem', marginBottom: '30px', maxWidth: '600px', margin: '0 auto 30px', color: '#cbd5e1' }}>
+            סוכני AI קוליים חכמים לעסקים בישראל. מענה לשיחות, סינון לידים ותיאום פגישות 24/7 בעברית שוטפת.
           </p>
 
           <div style={{
             display: 'flex',
             justifyContent: 'center',
-            gap: '30px',
+            gap: '24px',
             marginBottom: '40px',
             flexWrap: 'wrap'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Mail size={20} color="#f9bb2b" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Mail size={18} color="#f9bb2b" />
               <a href="mailto:bot10.info@gmail.com" style={{ textDecoration: 'none', color: '#fefef9' }}>
                 bot10.info@gmail.com
               </a>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Phone size={20} color="#f9bb2b" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Phone size={18} color="#f9bb2b" />
               <a href="tel:+972526134734" style={{ textDecoration: 'none', color: '#fefef9' }}>
                 052-6134734
               </a>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Linkedin size={20} color="#f9bb2b" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Linkedin size={18} color="#f9bb2b" />
               <a href="https://www.linkedin.com/company/bot10-ai-voice-agents/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: '#fefef9' }}>
                 LinkedIn
+              </a>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ color: '#f9bb2b', fontWeight: 'bold' }}>IG</span>
+              <a href="https://www.instagram.com/bot10.agent/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: '#fefef9' }}>
+                Instagram
+              </a>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ color: '#f9bb2b', fontWeight: 'bold' }}>FB</span>
+              <a href="https://www.facebook.com/profile.php?id=61579199033129" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: '#fefef9' }}>
+                Facebook
               </a>
             </div>
           </div>

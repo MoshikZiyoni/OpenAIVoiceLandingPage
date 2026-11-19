@@ -4,12 +4,12 @@
   <!-- Homepage -->
   <url>
     <loc>https://bot-10.com/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://bot-10.com/updated_logo.png</image:loc>
-      <image:title>Bot 10 - סוכן קולי AI חכם בעברית לעסקים 24/7</image:title>
+      <image:title>Bot 10 - סוכן קולי AI ובוט שיחות חכם בעברית לעסקים 24/7</image:title>
     </image:image>
     <image:image>
       <image:loc>https://bot-10.com/combined_dashboard.png</image:loc>
@@ -20,9 +20,9 @@
   <!-- Dedicated Landing Page: Virtual Secretary -->
   <url>
     <loc>https://bot-10.com/virtual-secretary</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://bot-10.com/new_logo_white.png</image:loc>
       <image:title>מזכירה וירטואלית AI לעסקים 24/7 - Bot 10</image:title>
@@ -32,9 +32,9 @@
   <!-- Dedicated Landing Page: Insurance & Finance -->
   <url>
     <loc>https://bot-10.com/insurance-finance</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://bot-10.com/new_logo_white.png</image:loc>
       <image:title>סוכן קולי AI לסוכנויות ביטוח ויועצי משכנתאות - Bot 10</image:title>
@@ -44,9 +44,9 @@
   <!-- Dedicated Landing Page: Real Estate -->
   <url>
     <loc>https://bot-10.com/real-estate</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://bot-10.com/new_logo_white.png</image:loc>
       <image:title>בוט קולי AI לנדל״ן ותיווך - Bot 10</image:title>
@@ -56,9 +56,9 @@
   <!-- Dedicated Landing Page: Clinics & Lawyers -->
   <url>
     <loc>https://bot-10.com/clinics-lawyers</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://bot-10.com/new_logo_white.png</image:loc>
       <image:title>מענה קולי ותיאום תורים AI לקליניקות ועורכי דין - Bot 10</image:title>
@@ -68,31 +68,103 @@
   <!-- Dedicated Landing Page: Outbound Sales -->
   <url>
     <loc>https://bot-10.com/outbound-sales</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://bot-10.com/new_logo_white.png</image:loc>
       <image:title>בוט שיחות יוצאות AI וטיוב לידים קרים - Bot 10</image:title>
     </image:image>
   </url>
 
-  <!-- Blog -->
+  <!-- Blog Index -->
   <url>
     <loc>https://bot-10.com/blog</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://bot-10.com/updated_logo.png</image:loc>
       <image:title>בלוג בינה מלאכותית וסוכני קול AI לעסקים - Bot 10</image:title>
     </image:image>
   </url>
 
+  <!-- Blog Article 1: AI Revolution -->
+  <url>
+    <loc>https://bot-10.com/blog/ai-voice-agent-revolution</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Blog Article 2: Missed Calls Calculator -->
+  <url>
+    <loc>https://bot-10.com/blog/missed-calls-cost-calculator</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Blog Article 3: IVR vs Voice Bot -->
+  <url>
+    <loc>https://bot-10.com/blog/ivr-vs-ai-voice-bot</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Blog Article 4: Voice Bot Hebrew Guide -->
+  <url>
+    <loc>https://bot-10.com/blog/voice-bot-hebrew-business-guide</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog Article 5: Outbound Sales Bot -->
+  <url>
+    <loc>https://bot-10.com/blog/ai-sales-bot-outbound-leads</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog Article 6: Virtual Secretary Guide -->
+  <url>
+    <loc>https://bot-10.com/blog/virtual-secretary-ai-guide</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog Article 7: Customer Service Bot -->
+  <url>
+    <loc>https://bot-10.com/blog/customer-service-voice-bot</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog Article 8: Real Estate Voice Bot -->
+  <url>
+    <loc>https://bot-10.com/blog/real-estate-voice-bot-case-study</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog Article 9: Insurance Finance Voice AI -->
+  <url>
+    <loc>https://bot-10.com/blog/insurance-finance-voice-ai</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Standalone Interactive Tools: ROI Calculator -->
   <url>
     <loc>https://bot-10.com/roi-calculator</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -100,7 +172,7 @@
   <!-- Standalone Interactive Tools: Cost Savings Calculator -->
   <url>
     <loc>https://bot-10.com/cost-calculator</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -108,7 +180,7 @@
   <!-- Contact & Demo Form -->
   <url>
     <loc>https://bot-10.com/contactform</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -116,7 +188,7 @@
   <!-- Accessibility -->
   <url>
     <loc>https://bot-10.com/accessibility</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

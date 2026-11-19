@@ -538,6 +538,54 @@ const CustomStyles = () => (
       width: 100%;
     }
 
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      right: 0;
+      background: rgba(12, 18, 36, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(249, 187, 43, 0.35);
+      border-radius: 14px;
+      padding: 10px 0;
+      min-width: 250px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(249, 187, 43, 0.15);
+      z-index: 1002;
+      list-style: none;
+      flex-direction: column;
+      gap: 2px;
+      margin: 0;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu li a {
+      display: block;
+      padding: 10px 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-dropdown-menu li a::after {
+      display: none;
+    }
+
+    .nav-dropdown-menu li a:hover {
+      background: rgba(249, 187, 43, 0.12);
+      color: #f9bb2b;
+      padding-right: 24px;
+    }
+
     .menu-toggle {
       display: none;
       color: #fefef9;
@@ -3951,18 +3999,28 @@ export default function LandingPage() {
           </a>
         </div>
         <nav>
-          <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`} onClick={() => setIsMenuOpen(false)}>
-            <li><a href="#features">הבוט שלנו</a></li>
-            <li><a href="#solutions">פתרונות לפי ענף</a></li>
-            <li><a href="#who-is-it-for">מי הקהל?</a></li>
-            <li><a href="#how-it-works">איך זה עובד?</a></li>
-            <li><a href="#pricing">מחירים</a></li>
-            <li><a href="#recordings">דוגמאות קוליות</a></li>
-            <li><a href="#roi-calculator">מחשבון ROI</a></li>
-            <li><a href="#faq">שאלות ותשובות</a></li>
-            <li><a href="#about">מי אנחנו</a></li>
-            <li><Link to="/blog">בלוג</Link></li>
-            <li><a href="#contact" className="nav-cta-highlight">צור קשר <Mail size={16} /></a></li>
+          <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
+            <li><a href="#features" onClick={() => setIsMenuOpen(false)}>הבוט שלנו</a></li>
+            <li className="nav-dropdown">
+              <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                פתרונות לפי ענף ▾
+              </a>
+              <ul className="nav-dropdown-menu" onClick={() => setIsMenuOpen(false)}>
+                <li><Link to="/virtual-secretary">מזכירה וירטואלית AI</Link></li>
+                <li><Link to="/insurance-finance">ביטוח, משכנתאות ופיננסים</Link></li>
+                <li><Link to="/real-estate">נדל״ן ותיווך נכסים</Link></li>
+                <li><Link to="/clinics-lawyers">מרפאות, רופאים ועו״ד</Link></li>
+                <li><Link to="/outbound-sales">מוקד מכירות ושיחות יוצאות</Link></li>
+              </ul>
+            </li>
+            <li><a href="#who-is-it-for" onClick={() => setIsMenuOpen(false)}>מי הקהל?</a></li>
+            <li><a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>איך זה עובד?</a></li>
+            <li><a href="#recordings" onClick={() => setIsMenuOpen(false)}>דוגמאות קוליות</a></li>
+            <li><Link to="/roi-calculator" onClick={() => setIsMenuOpen(false)}>מחשבון ROI</Link></li>
+            <li><a href="#services" onClick={() => setIsMenuOpen(false)}>חבילות ומחירים</a></li>
+            <li><a href="#faq" onClick={() => setIsMenuOpen(false)}>שאלות ותשובות</a></li>
+            <li><Link to="/blog" onClick={() => setIsMenuOpen(false)}>בלוג AI</Link></li>
+            <li><a href="#contact" className="nav-cta-highlight" onClick={() => setIsMenuOpen(false)}>צור קשר <Mail size={16} /></a></li>
           </ul>
         </nav>
         <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -4458,7 +4516,9 @@ export default function LandingPage() {
       </section>
 
       {/* Services Section (Moved above Pricing) */}
-      <section id="services" className="section">
+      <section id="services" className="section" style={{ position: 'relative' }}>
+        <span id="solutions" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }}></span>
+        <span id="pricing" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }}></span>
         <div className="services-card-container" style={{
           background: 'rgba(255, 255, 255, 0.05)',
           backdropFilter: 'blur(10px)',

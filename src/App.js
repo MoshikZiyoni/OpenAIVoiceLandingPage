@@ -24,8 +24,6 @@ function App() {
   return (
     <HelmetProvider>
       <div className="App">
-        <div style={{ display: 'none' }}>AI-Voice-Bot-Israel, AI voice</div>
-
         <Router>
           <Routes>
             <Route path="/" element={<VoiceBotLanding />} />
@@ -36,6 +34,7 @@ function App() {
             <Route path="/outbound-sales" element={<OutboundSales />} />
             <Route path="/accessibility" element={<Accessiblilty />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/roi-calculator" element={<MissedCallCalculator />} />
             <Route path="/cost-calculator" element={<EnterpriseCostCalculator />} />
             <Route path="/contactform" element={<ContactForm />} />

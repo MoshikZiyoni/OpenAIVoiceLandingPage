@@ -10,69 +10,374 @@ if (!fs.existsSync(BUILD_DIR)) {
 
 const baseIndexHtml = fs.readFileSync(path.join(BUILD_DIR, 'index.html'), 'utf-8');
 
+// Helper to wrap body content inside #root
+function generateBodyHtml(h1, subtitle, sections = [], faq = []) {
+  const sectionsHtml = sections.map(s => `
+    <section style="margin-bottom: 28px;">
+      <h2 style="font-size: 1.5rem; color: #0A76F0; margin-bottom: 12px;">${s.title}</h2>
+      <p style="color: #334155; line-height: 1.7; font-size: 1.05rem;">${s.text}</p>
+      ${s.bullets ? `<ul>${s.bullets.map(b => `<li style="margin-bottom: 8px;">${b}</li>`).join('')}</ul>` : ''}
+    </section>
+  `).join('');
+
+  const faqHtml = faq.length > 0 ? `
+    <section style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+      <h2 style="font-size: 1.6rem; color: #0A76F0; margin-bottom: 20px;">שאלות ותשובות נפוצות (FAQ)</h2>
+      ${faq.map(item => `
+        <div style="margin-bottom: 18px;">
+          <h3 style="font-size: 1.2rem; color: #1e293b; margin-bottom: 6px;">${item.q}</h3>
+          <p style="color: #475569; line-height: 1.6;">${item.a}</p>
+        </div>
+      `).join('')}
+    </section>
+  ` : '';
+
+  return `
+    <header style="padding: 20px; text-align: center; border-bottom: 1px solid #e2e8f0;">
+      <nav aria-label="ניווט ראשי">
+        <a href="/" style="margin: 0 10px; color: #0A76F0; text-decoration: none; font-weight: bold;">דף הבית</a>
+        <a href="/virtual-secretary" style="margin: 0 10px; color: #334155; text-decoration: none;">מזכירה וירטואלית AI</a>
+        <a href="/insurance-finance" style="margin: 0 10px; color: #334155; text-decoration: none;">סוכן AI לביטוח ופיננסים</a>
+        <a href="/real-estate" style="margin: 0 10px; color: #334155; text-decoration: none;">בוט AI לנדל״ן ותיווך</a>
+        <a href="/clinics-lawyers" style="margin: 0 10px; color: #334155; text-decoration: none;">מענה קולי למרפאות ועו״ד</a>
+        <a href="/outbound-sales" style="margin: 0 10px; color: #334155; text-decoration: none;">בוט מכירות ושיחות יוצאות</a>
+        <a href="/blog" style="margin: 0 10px; color: #334155; text-decoration: none;">בלוג ומאמרים</a>
+        <a href="/roi-calculator" style="margin: 0 10px; color: #334155; text-decoration: none;">מחשבון ROI</a>
+        <a href="/contactform" style="margin: 0 10px; color: #0A76F0; text-decoration: none; font-weight: bold;">צור קשר</a>
+      </nav>
+    </header>
+
+    <main style="max-width: 1000px; margin: 0 auto; padding: 40px 20px; font-family: Assistant, sans-serif; direction: rtl; text-align: right;">
+      <h1 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 16px; line-height: 1.3;">${h1}</h1>
+      <p style="font-size: 1.2rem; color: #475569; margin-bottom: 35px; line-height: 1.6; font-weight: 500;">${subtitle}</p>
+      ${sectionsHtml}
+      ${faqHtml}
+
+      <div style="margin-top: 50px; padding: 30px; background: #f8fafc; border-radius: 16px; text-align: center; border: 1px solid #e2e8f0;">
+        <h3 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 10px;">רוצים לראות הדגמה חיה עבור העסק שלכם?</h3>
+        <p style="color: #64748b; margin-bottom: 20px;">צוות המומחים של Bot 10 יבנה עבורכם סוכן AI קולי מותאם אישית תוך 48 שעות.</p>
+        <a href="/contactform" style="display: inline-block; background: #0A76F0; color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: bold;">תיאום שיחת הדגמה חיה 🎙️</a>
+      </div>
+
+      <footer style="margin-top: 50px; padding-top: 25px; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #94a3b8; text-align: center;">
+        <p>© 2026 Bot 10 AI - סוכן קולי AI ובוט שיחות לעסקים בישראל. טלפון: 052-6134734 | אימייל: bot10.info@gmail.com</p>
+      </footer>
+    </main>
+  `;
+}
+
 const PAGES = [
   {
     route: 'virtual-secretary',
     title: 'מזכירה וירטואלית AI לעסקים 24/7 | מענה טלפוני אוטומטי חכם - Bot 10',
     description: 'מחפשים מזכירה וירטואלית לעסק? Bot 10 מספק מענה טלפוני חכם 24/7 מבוסס AI בעברית טבעית, סינון פניות, תיאום פגישות ביומן וחיסכון של אלפי שקלים בחודש.',
-    canonical: 'https://bot-10.com/virtual-secretary'
+    canonical: 'https://bot-10.com/virtual-secretary',
+    h1: 'מזכירה וירטואלית AI: מענה טלפוני חכם 24/7 שלא מפספס אף לקוח',
+    subtitle: 'במקום לשלם ₪6,000+ בחודש למזכירה או למוקד הודעות שלוקח רק מספר טלפון – קבלו סוכן קולי שמנהל שיחה אמיתית, מסנן פניות, קובע פגישות ביומן ומסנכרן ישירות לוואטסאפ ול-CRM.',
+    sections: [
+      {
+        title: 'למה עסקים בישראל עוברים למזכירה וירטואלית מבוססת AI?',
+        text: 'בעולם של 2026, לקוח שלא מקבל מענה טלפוני מיידי עובר תוך שניות למתחרה הבא בגוגל. מוקדי הודעות אנושיים יקרים, מספקים מענה שטחי בלבד ואינם מסוגלים לענות על שאלות מקצועיות. מזכירה וירטואלית של Bot 10 עונה מיד, שולטת בכל פרטי העסק, מסננת פניות סרק ומתאמת פגישות בזמן אמת.',
+        bullets: [
+          'מענה קולי 24/7 ללא הפסקה – כולל לילות, סופי שבוע וחגים.',
+          'אפס שיחות שמגיעות לתא קולי או מקבלות צליל תפוס.',
+          'תיאום פגישות ישירות ביומן Google Calendar / Outlook.',
+          'סיכום שיחה ותמלול מלא ישירות לוואטסאפ תוך 10 שניות מסיום השיחה.'
+        ]
+      }
+    ],
+    faq: [
+      { q: 'במה Bot 10 שונה ממוקד הודעות אנושי רגיל?', a: 'מוקדי הודעות רגילים רק מקלידים שם ומספר. Bot 10 מאומן לעומק על התסריטים והשאלות הנפוצות של העסק, יודע לתת מידע מדויק, לסנן פניות סרק, ולקבוע פגישה ישירות ביומן שלך בזמן שהלקוח עדיין על הקו.' },
+      { q: 'האם המזכירה הקולית נשמעת רובוטית?', a: 'ממש לא. אנו משתמשים במודלי השפה והדיבור המתקדמים בעולם, עם אינטונציה טבעית, נשימות ומענה חם בעברית שוטפת.' }
+    ]
   },
   {
     route: 'insurance-finance',
     title: 'סוכן קולי AI לסוכנויות ביטוח, משכנתאות ופיננסים | Bot 10',
     description: 'סוכן קולי מבוסס AI ייעודי לסוכנויות ביטוח ויועצי משכנתאות. אימות מאובטח של תעודת זהות ותאריך לידה, סינון לידים חם ומענה מהיר 24/7 לכל פניה.',
-    canonical: 'https://bot-10.com/insurance-finance'
+    canonical: 'https://bot-10.com/insurance-finance',
+    h1: 'סוכן קולי AI לסוכנויות ביטוח, יועצי משכנתאות ופיננסים',
+    subtitle: 'אוטומציה מלאה של שיחות נכנסות ויוצאות: אימות לקוחות מאובטח, סינון לידים מקיף ותיאום פגישות תכנון פיננסי 24/7.',
+    sections: [
+      {
+        title: 'מענה מהיר ואימות זהות אוטומטי',
+        text: 'סוכני ביטוח ויועצי משכנתאות מבזבזים שעות יקרות בכל שבוע על מענה לשיחות בירור סטטוס, איסוף מסמכים ואימות זהות ראשוני. סוכן ה-AI של Bot 10 מבצע אימות מאובטח, מזהה את מטרת הפנייה (תביעה, חידוש פוליסה, מחזור משכנתא) ומעביר לסוכן רק פניות מטופלות ומאומתות.',
+        bullets: [
+          'אימות נתונים מאובטח (ת.ז., תאריך לידה ו-4 ספרות אחרונות).',
+          'סינון לידים לפי גובה משכנתא, הכנסה חודשית ומטרת המימון.',
+          'סנכרון מלא לתוכנות ניהול סוכנות ביטוח ו-CRM.'
+        ]
+      }
+    ]
   },
   {
     route: 'real-estate',
     title: 'בוט קולי AI לנדל״ן ותיווך | סינון לידים ותיאום צפיות בנכסים 24/7 - Bot 10',
     description: 'פתרון קולי מבוסס AI למשרדי תיווך, יזמי נדל״ן ומשווקי פרויקטים. סינון תקציב, אזור ומוכנות לעסקה ותיאום סיור בנכס ביומן המתווך תוך שניות.',
-    canonical: 'https://bot-10.com/real-estate'
+    canonical: 'https://bot-10.com/real-estate',
+    h1: 'בוט קולי AI לנדל״ן: סינון לידים ותיאום סיורים בנכסים 24/7',
+    subtitle: 'חוסך למתווכים ומשווקי פרויקטים 80% מהזמן על שיחות סרק. הבוט מסנן תקציב, בודק מוכנות וקובע סיור בנכס ישירות ביומן שלכם.',
+    sections: [
+      {
+        title: 'למה מתווכי נדל״ן חייבים סוכן קולי חכם?',
+        text: 'כשקמפיין נדל״ן או מודעה ביד 2 עולים לאוויר, הטלפון מצלצל עשרות פעמים ביום. רוב השיחות הן פניות סרק, מתעניינים ללא תקציב מתאים או מתווכים מתחרים. הבוט של Bot 10 עונה לכל שיחה תוך שניות, מאפיין במדויק את הדרישות, ומזמן לסיור בנכס רק לקוחות שעומדים בתקציב ובקריטריונים.',
+        bullets: [
+          'סינון תקציב, הון עצמי ואזור גיאוגרפי מבוקש.',
+          'תיאום סיורים וצפיות בנכסים ביומן המתווך בזמן אמת.',
+          'חיוג מיידי תוך 5 שניות ללידים שמגיעים מדפי נחיתה ופייסבוק.'
+        ]
+      }
+    ]
   },
   {
     route: 'clinics-lawyers',
     title: 'מענה קולי ותיאום תורים AI לקליניקות, רופאים ומשרדי עו״ד | Bot 10',
     description: 'מענה טלפוני מקצועי, דיסקרטי וחכם 24/7 לקליניקות רפואיות ומשרדי עורכי דין. זימון תורים ביומן, סינון פניות דחופות ואפס זמן המתנה למטופלים ולקוחות.',
-    canonical: 'https://bot-10.com/clinics-lawyers'
+    canonical: 'https://bot-10.com/clinics-lawyers',
+    h1: 'מענה קולי חכם וזימון תורים AI לקליניקות ומשרדי עורכי דין',
+    subtitle: 'שירות מקצועי ודיסקרטי 24/7: זימון תורים, סינון פניות ראשוני ומענה מהיר ללא עומס על צוות המרפאה או המזכירות.',
+    sections: [
+      {
+        title: 'שירות יוקרתי ומדויק למטופלים ולקוחות',
+        text: 'מטופלים המחפשים רופא מומחה או לקוחות הזקוקים לייעוץ משפטי דחוף מצפים למענה מקצועי, מיידי ודיסקרטי. Bot 10 מספק מענה רגוע ואנושי, שואל את שאלות הרקע הנדרשות ומתאם את הפגישה בחלון זמן פנוי ביומן.',
+        bullets: [
+          'זימון וניהול תורים אוטומטי 24/7 ביומן הקליניקה.',
+          'סינון פניות משפטיות לפי תחום התמחות (תעבורה, מקרקעין, נזיקין ועוד).',
+          'הפחתת ביטולי תורים על ידי תזכורות ואישורים אוטומטיים.'
+        ]
+      }
+    ]
   },
   {
     route: 'outbound-sales',
-    title: 'בוט שיחות יוצאות AI וטיוב לידים קרים אוטומטי | Outbound Voice - Bot 10',
+    title: 'בוט מכירות AI ושיחות יוצאות | Outbound Voice - Bot 10',
     description: 'מנוע שיחות יוצאות (Outbound) מבוסס AI לחיוג מיידי ללידים חדשים, חימום דאטה ישנה ומערך Follow-up חכם שמתאם פגישות לנציגי המכירות שלך.',
-    canonical: 'https://bot-10.com/outbound-sales'
+    canonical: 'https://bot-10.com/outbound-sales',
+    h1: 'בוט מכירות AI ושיחות יוצאות: חיוג ללידים תוך 5 שניות וסגירת פגישות',
+    subtitle: 'הפכו לידים קרים ודאטה ישנה לעסקאות חמות. מנוע שיחות יוצאות מבוסס בינה מלאכותית שמחייג, מסנן ומתאם פגישות ביומן של אנשי המכירות שלכם.',
+    sections: [
+      {
+        title: 'מהירות תגובה שמכפילה את המכירות',
+        text: 'חיוג לליד בתוך 5 דקות מגדיל את סיכויי הסגירה בעשרות אחוזים. מנוע ה-Outbound של Bot 10 מתחבר ישירות לדפי הנחיתה ול-CRM שלכם, מחייג לליד שניות בודדות מרגע השארת הפרטים, מנהל שיחת היכרות ואפיון, ומתאם פגישת מכירה ישירות ביומן של הצוות.',
+        bullets: [
+          'חיוג אוטומטי תוך 5 שניות מרגע קבלת הליד.',
+          'החייאת דאטה רדומה: חיוג למאות לידים ישנים ביום וסינון מתעניינים.',
+          'שכפול קול אישי (Voice Cloning) של מנהל המכירות.',
+          'סנכרון מלא לכל מערכות ה-CRM המובילות.'
+        ]
+      }
+    ]
   },
   {
     route: 'blog',
     title: 'בלוג בינה מלאכותית וסוכני קול AI לעסקים | Bot 10',
     description: 'מאמרים מקצועיים, תובנות ומדריכים על סוכני קול AI, בינה מלאכותית שיחתית, אוטומציה של מוקדי שירות ושיפור אחוזי המרה בעסקים בישראל.',
-    canonical: 'https://bot-10.com/blog'
+    canonical: 'https://bot-10.com/blog',
+    h1: 'הבלוג של Bot 10: מדריכים וחידושים בסוכני קול ובינה מלאכותית עסקית',
+    subtitle: 'כל מה שבעלי עסקים, מנהלי שיווק וסמנכ״לי מכירות צריכים לדעת על הטמעת סוכני קול AI, אוטומציה של מוקדי שירות ושיפור אחוזי המרה.',
+    sections: [
+      {
+        title: 'מאמרים מומלצים ומדריכים מעשיים',
+        text: 'קראו את המדריכים המובילים שלנו על בינה מלאכותית שיחתית:',
+        bullets: [
+          '<a href="/blog/ai-voice-agent-revolution" style="color: #0A76F0; font-weight: bold;">מהפכת הניהול החכם: איך סוכני קול AI משנים את עולם השיחות העסקיות</a>',
+          '<a href="/blog/missed-calls-cost-calculator" style="color: #0A76F0; font-weight: bold;">מחשבון ההפסד השנתי: האם אתם זורקים 30% מההכנסות שלכם על אי-מענה לטלפון?</a>',
+          '<a href="/blog/ivr-vs-ai-voice-bot" style="color: #0A76F0; font-weight: bold;">הלקוח שמע "הקש 1" וניתק: למה ה-IVR הורג את המכירות שלכם? ומה התחליף?</a>',
+          '<a href="/blog/voice-bot-hebrew-business-guide" style="color: #0A76F0; font-weight: bold;">בוט קולי בעברית לעסקים: המדריך המלא לבחירה, הטמעה וחיסכון בעלויות</a>',
+          '<a href="/blog/ai-sales-bot-outbound-leads" style="color: #0A76F0; font-weight: bold;">בוט מכירות AI ושיחות יוצאות: איך להפוך לידים קרים לפגישות ביומן תוך 5 שניות</a>',
+          '<a href="/blog/virtual-secretary-ai-guide" style="color: #0A76F0; font-weight: bold;">מזכירה וירטואלית AI לעסקים: תחליף חכם לשירותי מזכירות יקרים ומוקדי הודעות</a>',
+          '<a href="/blog/customer-service-voice-bot" style="color: #0A76F0; font-weight: bold;">מוקד שירות לקוחות מבוסס AI: איך לקצר זמני המתנה לאפס ולשפר את שביעות הרצון</a>',
+          '<a href="/blog/real-estate-voice-bot-case-study" style="color: #0A76F0; font-weight: bold;">איך מתווכי נדל״ן ויזמים בישראל משתמשים בבוט קולי לסינון תקציב ותיאום סיורים בנכסים</a>',
+          '<a href="/blog/insurance-finance-voice-ai" style="color: #0A76F0; font-weight: bold;">סוכן קולי AI לסוכנויות ביטוח ויועצי משכנתאות: אימות זהות מאובטח וסינון לידים 24/7</a>'
+        ]
+      }
+    ]
+  },
+  {
+    route: 'blog/ai-voice-agent-revolution',
+    title: 'מהפכת הניהול החכם: איך סוכני קול AI משנים את עולם השיחות העסקיות | Bot 10',
+    description: 'גלו כיצד בינה מלאכותית שיחתית, עם דגש על בינה מלאכותית יוצרת (Generative AI), יכולה לייעל את העסק שלכם, לשפר באופן דרמטי את חווית הלקוח ולמקסם את היעילות.',
+    canonical: 'https://bot-10.com/blog/ai-voice-agent-revolution',
+    h1: 'מהפכת הניהול החכם: איך סוכני קול AI משנים את עולם השיחות העסקיות',
+    subtitle: 'המדריך המקיף לבינה מלאכותית שיחתית יוצרת (Generative AI) במוקדי שירות ומכירות בישראל.',
+    sections: [
+      {
+        title: 'העידן החדש של ניהול שיחות חכם AI',
+        text: 'בעולם העסקים הדינמי של היום, סוכני קול AI מהווים את חוד החנית של הטכנולוגיה המשבשת את המודלים המסורתיים של שירות לקוחות. סוכן קולי בינה מלאכותית פועל באמצעות עיבוד שפה טבעית (NLP), זיהוי דיבור אוטומטי (ASR) ומודלי שפה מתקדמים (LLM), ומנהל שיחות מורכבות בעברית שוטפת.'
+      }
+    ]
+  },
+  {
+    route: 'blog/missed-calls-cost-calculator',
+    title: 'מחשבון ההפסד השנתי: האם אתם זורקים 30% מההכנסות שלכם על אי-מענה לטלפון? | Bot 10',
+    description: 'גלו כמה כסף העסק שלכם מפסיד מדי יום על שיחות שלא נענו. המדריך המלא לחישוב עלויות נסתרות ואיך נציג וירטואלי יכול להפוך כל שיחה אבודה לרווח נקי.',
+    canonical: 'https://bot-10.com/blog/missed-calls-cost-calculator',
+    h1: 'מחשבון ההפסד השנתי: האם אתם זורקים 30% מההכנסות שלכם על אי-מענה לטלפון?',
+    subtitle: 'המתמטיקה של שיחות שלא נענו: כמה כסף שורף כל צלצול שנשאר ללא מענה ואיך סוכן AI פותר את הבעיה לתמיד.',
+    sections: [
+      {
+        title: 'הקנס המשולש של שיחה שלא נענתה',
+        text: 'ב-85% מהמקרים שבהם לקוח מתקשר לעסק ואינו מקבל מענה, הוא אינו משאיר הודעה אלא פונה מיד למתחרה הבא בגוגל. העסק משלם עלות כפולה: תקציב השיווק שנשרף על הבאת הליד, ואובדן כל ערך חיי הלקוח (LTV).'
+      }
+    ]
+  },
+  {
+    route: 'blog/ivr-vs-ai-voice-bot',
+    title: 'הלקוח שמע "הקש 1" וניתק: למה ה-IVR הורג את המכירות שלכם? ומה התחליף? | Bot 10',
+    description: 'נמאס ללקוחות שלכם להקיש מספרים ולהמתין? גלו למה נתב שיחות (IVR) כבר לא רלוונטי, וכיצד בוט קולי מבוסס בינה מלאכותית מגדיל מכירות.',
+    canonical: 'https://bot-10.com/blog/ivr-vs-ai-voice-bot',
+    h1: 'הלקוח שמע "הקש 1" וניתק: למה ה-IVR הורג את המכירות שלכם? ומה התחליף?',
+    subtitle: 'למה נתבי שיחות מסורתיים גורמים לנטישת לקוחות, וכיצד סוכן קולי AI יוצר שיחה טבעית וממירה ללא תפריטי הקשות.',
+    sections: [
+      {
+        title: 'למה ה-IVR הוא האויב של המכירות?',
+        text: 'הלקוח המודרני דורש שירות מיידי. כשהוא שומע תפריט הקשות ארוך, רמת הקשב והסבלנות צונחת. מעל 60% מהלקוחות מנתקים את השיחה ומחפשים פתרון במקום אחר. בוט קולי של Bot 10 עונה מיד ומנהל דיאלוג פתוח בעברית ללא שום צורך בהקשת מספרים.'
+      }
+    ]
+  },
+  {
+    route: 'blog/voice-bot-hebrew-business-guide',
+    title: 'בוט קולי בעברית לעסקים: המדריך המלא לבחירה, הטמעה וחיסכון בעלויות | Bot 10',
+    description: 'מחפשים בוט קולי או מענה קולי מבוסס AI? המדריך המקיף לשנת 2026: איך עובד סוכן קולי בעברית, כמה זה עולה לעסק וכיצד לחסוך עד 70% בהוצאות מוקד שירות.',
+    canonical: 'https://bot-10.com/blog/voice-bot-hebrew-business-guide',
+    h1: 'בוט קולי בעברית לעסקים: המדריך המלא לבחירה, הטמעה וחיסכון בעלויות',
+    subtitle: 'כל מה שחשוב לדעת על טכנולוגיית סוכני קול AI דוברי עברית: התאמה לעסק, אינטגרציות ליומן ו-CRM וחישוב החזר השקעה (ROI).',
+    sections: [
+      {
+        title: 'מהו בוט קולי מבוסס בינה מלאכותית ואיך הוא מבין עברית?',
+        text: 'בוט קולי חכם אינו מערכת הקלטות. מדובר בסוכן AI שמקשיב לדברי הלקוח, מבין את ההקשר ומשיב בקול טבעי תוך חלקיקי שניות. המערכת מאומנת על סלנג עברי, הבנת שמות ומספרים בישראל, ומספקת חווית שיחה שאינה נופלת מנציג אנושי.'
+      }
+    ]
+  },
+  {
+    route: 'blog/ai-sales-bot-outbound-leads',
+    title: 'בוט מכירות AI ושיחות יוצאות: איך להפוך לידים קרים לפגישות ביומן תוך 5 שניות | Bot 10',
+    description: 'גלו כיצד בוט מכירות AI ושיחות יוצאות (Outbound Voice Bot) מתקשר ללידים תוך 5 שניות, מסנן מתעניינים וקובע פגישות ישירות ביומן לצוות המכירות.',
+    canonical: 'https://bot-10.com/blog/ai-sales-bot-outbound-leads',
+    h1: 'בוט מכירות AI ושיחות יוצאות: איך להפוך לידים קרים לפגישות ביומן תוך 5 שניות',
+    subtitle: 'הסוד של צוותי המכירות המובילים: חיוג מיידי לכל ליד חדש, סינון צרכים מדויק וסגירת פגישות אוטומטית ביומן.',
+    sections: [
+      {
+        title: 'מהירות תגובה (Speed-to-Lead) היא הפקטור המכריע במכירות',
+        text: 'לקוח שהשאיר פרטים בדף נחיתה מצפה למענה מהיר. אם חוזרים אליו תוך שניות בודדות כשהוא עדיין מול המסך, סיכויי ההמרה מזנקים במאות אחוזים. בוט מכירות AI של Bot 10 מחייג מיד, מבצע שיחת אפיון מקצועית ומשריין פגישה ישירות ביומן.'
+      }
+    ]
+  },
+  {
+    route: 'blog/virtual-secretary-ai-guide',
+    title: 'מזכירה וירטואלית AI לעסקים: תחליף חכם לשירותי מזכירות יקרים ומוקדי הודעות | Bot 10',
+    description: 'מחפשים מזכירה וירטואלית או מענה טלפוני לעסק? גלו איך סוכן AI קולי חוסך מעל 70% בהוצאות מזכירות, מנהל שיחות מלאות ומתאם פגישות ביומן 24/7.',
+    canonical: 'https://bot-10.com/blog/virtual-secretary-ai-guide',
+    h1: 'מזכירה וירטואלית AI לעסקים: תחליף חכם לשירותי מזכירות יקרים ומוקדי הודעות',
+    subtitle: 'איך עסקים בישראל מפסיקים לשלם ₪8,000 בחודש על שירותי מזכירות ועוברים למענה קולי חכם 24/7 מבוסס AI.',
+    sections: [
+      {
+        title: 'המהפכה של מזכירה וירטואלית AI',
+        text: 'מזכירה וירטואלית חכמה מנהלת שיחות טבעיות בעברית, מבינה את צרכי הלקוח, מסננת פניות סרק, ומתאמת פגישות ישירות ביומן העסקי שלך בזמן שהלקוח עדיין על הקו.'
+      }
+    ]
+  },
+  {
+    route: 'blog/customer-service-voice-bot',
+    title: 'מוקד שירות לקוחות מבוסס AI: איך לקצר זמני המתנה לאפס ולשפר את שביעות הרצון | Bot 10',
+    description: 'נמאס ללקוחות שלכם להמתין על הקו? גלו כיצד מוקד שירות לקוחות AI בעברית מטפל במאות שיחות במקביל, מספק תשובות מיידיות ומפחית עומסי שיחות ב-80%.',
+    canonical: 'https://bot-10.com/blog/customer-service-voice-bot',
+    h1: 'מוקד שירות לקוחות מבוסס AI: איך לקצר זמני המתנה לאפס ולשפר את שביעות הרצון',
+    subtitle: 'קיצור זמני המתנה לאפס שניות, טיפול במאות שיחות במקביל וחיסכון אדיר בעלויות מוקדנים.',
+    sections: [
+      {
+        title: 'שירות לקוחות מיידי 24/7 ללא צליל תפוס',
+        text: 'סוכן שירות לקוחות AI של Bot 10 פותר עד 80% מהשאלות הנפוצות של הלקוחות בשנייה הראשונה, ומעביר לנציג אנושי רק מקרים מורכבים עם תקציר שיחה מלא.'
+      }
+    ]
+  },
+  {
+    route: 'blog/real-estate-voice-bot-case-study',
+    title: 'איך מתווכי נדל״ן ויזמים בישראל משתמשים בבוט קולי לסינון תקציב ותיאום סיורים בנכסים | Bot 10',
+    description: 'מקרה בוחן: כיצד משרדי תיווך ומשווקי פרויקטים חוסכים 20 שעות שבועיות של שיחות סרק, מסננים לקוחות לפי הון עצמי ומתאמים פגישות בנכס אוטומטית.',
+    canonical: 'https://bot-10.com/blog/real-estate-voice-bot-case-study',
+    h1: 'איך מתווכי נדל״ן ויזמים בישראל משתמשים בבוט קולי לסינון תקציב ותיאום סיורים בנכסים',
+    subtitle: 'מקרה בוחן מעשי: אוטומציה של שיחות נדל״ן, סינון הון עצמי ותיאום סיורים בנכסים ללא שיחות סרק.',
+    sections: [
+      {
+        title: 'סינון תקציב והון עצמי לפני סיור בנכס',
+        text: 'המתווך לא צריך לבזבז זמן על שיחות עם מתעניינים ללא תקציב מתאים. הבוט מאמת הון עצמי ואישור עקרוני ומתאם סיור רק ללקוחות בשלים.'
+      }
+    ]
+  },
+  {
+    route: 'blog/insurance-finance-voice-ai',
+    title: 'סוכן קולי AI לסוכנויות ביטוח ויועצי משכנתאות: אימות זהות מאובטח וסינון לידים 24/7 | Bot 10',
+    description: 'מדריך מעשי לסוכנויות ביטוח ופיננסים: כיצד לבצע אימות ת.ז. ותאריך לידה מאובטח בשיחה קולית, לסנן לידים למשכנתא ולהגדיל את כמות הפגישות ביומן.',
+    canonical: 'https://bot-10.com/blog/insurance-finance-voice-ai',
+    h1: 'סוכן קולי AI לסוכנויות ביטוח ויועצי משכנתאות: אימות זהות מאובטח וסינון לידים 24/7',
+    subtitle: 'פתרון מאובטח ומותאם אישית לענף הביטוח והפיננסים: אימות ת.ז. מהיר, סינון לידים חם וחיבור ישיר למערכות הסוכנות.',
+    sections: [
+      {
+        title: 'אימות פרטים מאובטח וסינון מקצועי',
+        text: 'קליטת נתונים מאובטחת, אימות 4 ספרות אחרונות ותעודת זהות, וסינון לידים למחזור משכנתא וביטוחים 24 שעות ביממה.'
+      }
+    ]
   },
   {
     route: 'roi-calculator',
     title: 'מחשבון שיחות שלא נענו וחישוב אובדן הכנסות | Bot 10',
     description: 'מחשבון אינטראקטיבי: בדקו כמה כסף העסק שלכם מפסיד בחודש על שיחות שלא נענו ולידים שמתקררים מחוץ לשעות הפעילות.',
-    canonical: 'https://bot-10.com/roi-calculator'
+    canonical: 'https://bot-10.com/roi-calculator',
+    h1: 'מחשבון שיחות שלא נענו וחישוב אובדן הכנסות לעסק',
+    subtitle: 'הכניסו את נתוני העסק שלכם וגלו במדויק כמה כסף אתם מפסידים מדי חודש בגלל שיחות שמגיעות לתא קולי או ללא מענה.',
+    sections: [
+      {
+        title: 'חישוב החזר השקעה (ROI) בהטמעת סוכן AI קולי',
+        text: 'המחשבון של Bot 10 מאפשר לחשב את כמות השיחות החודשית, שווי עסקה ממוצע ואחוז הנטישה, ומציג את החיסכון וההכנסה הנוספת שתיווצר ממענה קולי מיידי 24/7.'
+      }
+    ]
   },
   {
     route: 'cost-calculator',
     title: 'מחשבון חיסכון בעלויות שכר ומוקד שירות | Bot 10',
     description: 'בדקו כמה תוכלו לחסוך בהעסקת נציגי שירות ומכירות באמצעות הטמעת סוכן AI קולי שעובד 24/7 ללא הפסקה.',
-    canonical: 'https://bot-10.com/cost-calculator'
+    canonical: 'https://bot-10.com/cost-calculator',
+    h1: 'מחשבון חיסכון בעלויות שכר ומוקדי שירות טלפוניים',
+    subtitle: 'השוואת עלויות מדויקת בין העסקת עובדים אנושיים לבין סוכן קולי AI הפועל 24/7.',
+    sections: [
+      {
+        title: 'חיסכון של עד 70% בהוצאות שכר וכוח אדם',
+        text: 'סוכן קולי של Bot 10 אינו דורש ימי מחלה, שעות נוספות, הפרשות סוציאליות או ימי חופשה, ומספק מענה אחיד ומקצועי בכל שיחה במחיר קבוע וידוע מראש.'
+      }
+    ]
   },
   {
     route: 'contactform',
     title: 'יצירת קשר ותיאום שיחת הדגמה אישית | Bot 10',
     description: 'השאירו פרטים לשיחת אפיון והדגמה אישית עם צוות המייסדים של Bot 10. סוכן קולי AI מותאם אישית לעסק שלך.',
-    canonical: 'https://bot-10.com/contactform'
+    canonical: 'https://bot-10.com/contactform',
+    h1: 'יצירת קשר ותיאום שיחת הדגמה חיה עם Bot 10',
+    subtitle: 'מעוניינים לשמוע איך סוכן AI קולי ידבר בקול שלכם וייסגור לכם פגישות ביומן? השאירו פרטים ונחזור אליכם תוך זמן קצר.',
+    sections: [
+      {
+        title: 'פרטי התקשרות ישירים',
+        text: 'טלפון: 052-6134734 | אימייל: bot10.info@gmail.com | שירות בפריסה ארצית בישראל 24/7.'
+      }
+    ]
   },
   {
     route: 'accessibility',
     title: 'הצהרת נגישות | Bot 10',
     description: 'הצהרת הנגישות של אתר Bot 10. אנו מחויבים להנגשת האתר והשירותים לכלל האוכלוסייה בהתאם לתקן הישראלי.',
-    canonical: 'https://bot-10.com/accessibility'
+    canonical: 'https://bot-10.com/accessibility',
+    h1: 'הצהרת נגישות - אתר Bot 10',
+    subtitle: 'Bot 10 רואה חשיבות עליונה בהנגשת האתר והשירותים לכלל האוכלוסייה, כולל אנשים עם מוגבלות.',
+    sections: [
+      {
+        title: 'מחויבות להנגשה דיגיטלית',
+        text: 'האתר נבנה בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013 ולהנחיות התקן הישראלי ת"י 5568 ברמת AA.'
+      }
+    ]
   }
 ];
 
+// Prerender loop
 PAGES.forEach((page) => {
   const pageDir = path.join(BUILD_DIR, page.route);
   if (!fs.existsSync(pageDir)) {
@@ -91,7 +396,7 @@ PAGES.forEach((page) => {
   html = html.replace(/<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:description" content="${page.description}">`);
   html = html.replace(/<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:url" content="${page.canonical}">`);
 
-  // Add BreadcrumbList Schema for Google Search Rich Results
+  // Add Breadcrumb Schema
   const breadcrumbName = page.title.split('|')[0].trim();
   const breadcrumbSchema = `
   <script type="application/ld+json">
@@ -115,19 +420,24 @@ PAGES.forEach((page) => {
   }
   </script>
 </head>`;
-
   html = html.replace(/<\/head>/i, breadcrumbSchema);
 
+  // INJECT RICH SEMANTIC BODY CONTENT INTO <div id="root">
+  const bodyContent = generateBodyHtml(page.h1, page.subtitle, page.sections || [], page.faq || []);
+  html = html.replace(/<div id=["']root["']>[\s\S]*?<\/body>/i, `<div id="root">${bodyContent}</div></body>`);
+
+  // Save as both directory index.html and route.html
   fs.writeFileSync(path.join(pageDir, 'index.html'), html, 'utf-8');
+  fs.writeFileSync(path.join(BUILD_DIR, `${page.route.replace(/\//g, '_')}.html`), html, 'utf-8');
   console.log(`✓ Pre-rendered static entry: /${page.route}/index.html`);
 });
 
-// Ensure 200.html and 404.html fallback exist for Cloudflare, GitHub Pages and static hosts
+// Update root 200.html and 404.html fallbacks
 fs.writeFileSync(path.join(BUILD_DIR, '200.html'), baseIndexHtml, 'utf-8');
 fs.writeFileSync(path.join(BUILD_DIR, '404.html'), baseIndexHtml, 'utf-8');
 console.log('✓ Created 200.html & 404.html fallbacks for static hosts');
 
-// Remove conflicting _redirects file if present (Cloudflare now rejects /* /index.html 200 as infinite loop)
+// Clean up conflicting redirects
 const redirectsBuildFile = path.join(BUILD_DIR, '_redirects');
 if (fs.existsSync(redirectsBuildFile)) {
   fs.unlinkSync(redirectsBuildFile);
