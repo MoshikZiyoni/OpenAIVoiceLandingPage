@@ -10,6 +10,8 @@ if (!fs.existsSync(BUILD_DIR)) {
 
 const baseIndexHtml = fs.readFileSync(path.join(BUILD_DIR, 'index.html'), 'utf-8');
 
+const INITIAL_LOADER_HTML = '<div class="initial-loader" aria-label="טוען..."><div class="initial-loader-spinner"></div></div>';
+
 // Helper to wrap body content inside #root
 function generateBodyHtml(h1, subtitle, sections = [], faq = []) {
   const sectionsHtml = sections.map(s => `
@@ -379,10 +381,8 @@ const PAGES = [
 
 // Prerender loop
 PAGES.forEach((page) => {
-  const pageDir = path.join(BUILD_DIR, page.route);
-  if (!fs.existsSync(pageDir)) {
-    fs.mkdirSync(pageDir, { recursive: true });
-  }
+  const targetHtmlPath = path.join(BUILD_DIR, `${page.route}.html`);
+  fs.mkdirSync(path.dirname(targetHtmlPath), { recursive: true });
 
   let html = baseIndexHtml;
   // Replace Title
@@ -422,14 +422,16 @@ PAGES.forEach((page) => {
 </head>`;
   html = html.replace(/<\/head>/i, breadcrumbSchema);
 
-  // INJECT RICH SEMANTIC BODY CONTENT INTO <div id="root">
+  // Render dark initial loader in #root (no unstyled flash) and move semantic SEO fallback into <noscript>
   const bodyContent = generateBodyHtml(page.h1, page.subtitle, page.sections || [], page.faq || []);
-  html = html.replace(/<div id=["']root["']>[\s\S]*?<\/body>/i, `<div id="root">${bodyContent}</div></body>`);
+  html = html.replace(
+    /<div id=["']root["']>[\s\S]*?<\/body>/i,
+    `<div id="root">${INITIAL_LOADER_HTML}</div><noscript>${bodyContent}</noscript></body>`
+  );
 
-  // Save as both directory index.html and route.html
-  fs.writeFileSync(path.join(pageDir, 'index.html'), html, 'utf-8');
-  fs.writeFileSync(path.join(BUILD_DIR, `${page.route.replace(/\//g, '_')}.html`), html, 'utf-8');
-  console.log(`✓ Pre-rendered static entry: /${page.route}/index.html`);
+  // Save as clean-URL .html file for Cloudflare Pages (serves /route with 200 and 308-redirects /route/ -> /route)
+  fs.writeFileSync(targetHtmlPath, html, 'utf-8');
+  console.log(`✓ Pre-rendered static entry: /${page.route}.html`);
 });
 
 // Update root 200.html and 404.html fallbacks

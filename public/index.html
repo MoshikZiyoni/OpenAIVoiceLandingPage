@@ -22,7 +22,7 @@
   <meta property="og:description"
     content="סוכן קולי AI ובוט שיחות טלפוני חכם לעסקים בישראל. מענה אוטומטי 24/7, חיוג ללידים תוך 5 שניות, סינון פניות ותיאום פגישות ביומן בעברית שוטפת.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bot-10.com">
+  <meta property="og:url" content="https://bot-10.com/">
   <meta property="og:image" content="https://bot-10.com/logo-og.jpg">
   <meta property="og:locale" content="he_IL">
 
@@ -33,7 +33,7 @@
   <meta name="twitter:image" content="https://bot-10.com/logo-og.jpg">
 
   <!-- Canonical -->
-  <link rel="canonical" href="https://bot-10.com">
+  <link rel="canonical" href="https://bot-10.com/">
   <meta name="language" content="he">
   <meta name="geo.region" content="IL">
   <meta name="geo.placename" content="Israel">
@@ -256,6 +256,35 @@
 
   <!-- OneSignal Custom Styles (RTL, Dark Glassmorphism, Position above Accessibility) -->
   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #020408;
+      color: #fefef9;
+      font-family: 'Assistant', sans-serif;
+    }
+
+    .initial-loader {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #020408;
+    }
+
+    .initial-loader-spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(10, 118, 240, 0.2);
+      border-top-color: #0A76F0;
+      border-radius: 50%;
+      animation: bot10-spin 0.8s linear infinite;
+    }
+
+    @keyframes bot10-spin {
+      to { transform: rotate(360deg); }
+    }
+
     /* OneSignal Bell Positioning - Clears 'דברו איתנו' completely, sits neatly on right */
     #onesignal-bell-container {
       position: fixed !important;
@@ -368,7 +397,12 @@
 
 <body>
   <div id="root">
-    <!-- Prerendered Semantic SEO Content for Search Engines (Replaced by React on Client Mount) -->
+    <div class="initial-loader" aria-label="טוען...">
+      <div class="initial-loader-spinner"></div>
+    </div>
+  </div>
+  <noscript>
+    <!-- Semantic SEO Fallback for Non-JS Crawlers -->
     <header style="padding: 20px; text-align: center;">
       <nav aria-label="ניווט ראשי">
         <a href="/" style="margin: 0 10px;">דף הבית</a>
@@ -444,7 +478,7 @@
         <p><strong>צור קשר עם Bot 10:</strong> טלפון: <a href="tel:+972526134734">052-6134734</a> | אימייל: bot10.info@gmail.com | ישראל</p>
       </footer>
     </main>
-  </div>
+  </noscript>
 </body>
 
 </html>
