@@ -193,7 +193,7 @@ export const articles = [
             העסקת מזכירה או נציג שירות במשרה מלאה בישראל עולה לעסק בין ₪7,000 ל-₪12,000 בחודש (כולל שכר, סוציאליות, ימי חופש והכשרות). מוקדי הודעות חיצוניים גובים לפי דקה ולרוב מספקים שירות שטחי ללא הבנה בתחום העסק.
           </p>
           <p>
-            ב-Bot 10, עלות סוכן קולי מתחילה מ-₪33 ליום בלבד (החל מ-₪990 לחודש), ללא התחייבות דרקונית. העסק מקבל מענה ללא הגבלה 24/7, אפס החמצת שיחות, וחיסכון כספי ישיר של עשרות אלפי שקלים בשנה.
+            ב-Bot 10, עלות ההקמה החד-פעמית מתחילה מ-₪3,000, והריטיינר החודשי הוא כ-₪1,000 לחודש כולל 600 דקות שיחה, ללא התחייבות דרקונית. העסק מקבל מענה 24/7, אפס החמצת שיחות, וחיסכון כספי ישיר של עשרות אלפי שקלים בשנה.
           </p>
         </section>
       </>
@@ -275,7 +275,7 @@ export const articles = [
         <section style={{ borderColor: '#dcfce7' }}>
           <h2 className="green">חיסכון של מעל 70% בהוצאות העסק</h2>
           <p>
-            במקום לשלם אלפי שקלים בחודש לשכר מזכירה, תנאים סוציאליים ודמי ניהול מוקד חיצוני – שירות המזכירה הווירטואלית של Bot 10 מתחיל מ-₪33 ליום בלבד, ללא התחייבות.
+            במקום לשלם אלפי שקלים בחודש לשכר מזכירה, תנאים סוציאליים ודמי ניהול מוקד חיצוני – ב-Bot 10 ההקמה החד-פעמית מתחילה מ-₪3,000 והריטיינר החודשי הוא כ-₪1,000 לחודש (כולל 600 דקות שיחה), ללא התחייבות.
           </p>
         </section>
       </>
@@ -382,6 +382,92 @@ export const articles = [
             <li><span className="semibold">סינון לידים למשכנתאות:</span> בדיקת שווי הנכס, יתרת ההלוואה ויכולת החזר חודשית.</li>
             <li><span className="semibold">שיחות תזכורת ואיסוף מסמכים:</span> חיוג יזום ללקוחות להשלמת מסמכים דחופים לצורך הגשת תיק לבנק או לחברת הביטוח.</li>
           </ul>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 10,
+    slug: 'ai-voice-agent-cost-israel',
+    title: 'כמה עולה מענה טלפוני AI וסוכן קולי לעסקים בישראל (2026)? השוואת מחירים מלאה',
+    summary: 'מדריך תמחור שקוף לעסקים בישראל: כמה עולה הקמה וריטיינר חודשי של סוכן קולי AI, מה כלול בחבילה (600 דקות שיחה, סנכרון יומן ו-CRM), ואיך זה מושווה למוקד הודעות ומזכירה אנושית.',
+    date: '2026-12-03',
+    readTime: '6 דקות קריאה',
+    category: 'מחירים והשוואה',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">כמה עולה מענה טלפוני AI לעסקים בישראל?</h2>
+          <p>
+            ב-2026, עסקים בישראל שרוצים לעבור למענה קולי חכם בעברית בוחנים לרוב שני רכיבי עלות: <span className="semibold">עלות הקמה חד-פעמית</span> (אפיון תסריטים, חיבור למספר הטלפון, ליומן ול-CRM) ו<span className="semibold">ריטיינר חודשי</span> לפי בנק דקות ושימוש.
+          </p>
+          <p>
+            ב-<Link to="/virtual-secretary" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>Bot 10</Link>, התמחור בנוי בצורה שקופה: <span className="semibold">הקמה חד-פעמית החל מ-₪3,000</span>, ו<span className="semibold">ריטיינר חודשי של כ-₪1,000 לחודש הכולל 600 דקות שיחה</span>, ללא התחייבות ארוכת טווח.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">השוואת עלויות: סוכן קולי AI מול מוקד הודעות ומזכירה אנושית</h2>
+          <div style={{ overflowX: 'auto', marginTop: '14px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'right' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
+                  <th style={{ padding: '10px' }}>קריטריון</th>
+                  <th style={{ padding: '10px', color: '#f9bb2b' }}>סוכן קולי AI (Bot 10)</th>
+                  <th style={{ padding: '10px' }}>מוקד הודעות אנושי</th>
+                  <th style={{ padding: '10px' }}>מזכירה אנושית במשרה מלאה</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>עלות חודשית שוטפת</td>
+                  <td style={{ padding: '10px' }}>כ-₪1,000/חודש (כולל 600 דקות)</td>
+                  <td style={{ padding: '10px' }}>₪1,500–₪4,500+ לפי דקות</td>
+                  <td style={{ padding: '10px' }}>₪7,500–₪12,000 (כולל סוציאליות)</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>הקמה חד-פעמית</td>
+                  <td style={{ padding: '10px' }}>החל מ-₪3,000 (תוך 48 שעות)</td>
+                  <td style={{ padding: '10px' }}>₪0–₪1,000</td>
+                  <td style={{ padding: '10px' }}>עלות גיוס והכשרה</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>זמינות ומענה מקביל</td>
+                  <td style={{ padding: '10px' }}>24/7, מאות שיחות במקביל</td>
+                  <td style={{ padding: '10px' }}>זמני המתנה בעומס</td>
+                  <td style={{ padding: '10px' }}>8–9 שעות ביום, שיחה אחת בכל פעם</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>קביעת פגישות ביומן</td>
+                  <td style={{ padding: '10px' }}>אוטומטית ב-Google / Outlook</td>
+                  <td style={{ padding: '10px' }}>לקיחת שם וטלפון בלבד</td>
+                  <td style={{ padding: '10px' }}>ידנית בשעות העבודה</td>
+                </tr>
+                <tr>
+                  <td style={{ padding: '10px' }}>חיוג ללידים תוך 5 שניות</td>
+                  <td style={{ padding: '10px' }}>כלול (<Link to="/outbound-sales" style={{ color: '#f9bb2b' }}>Outbound AI</Link>)</td>
+                  <td style={{ padding: '10px' }}>לא קיים</td>
+                  <td style={{ padding: '10px' }}>ידני ואיטי יותר</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">מה כלול בחבילת ההקמה והריטיינר?</h2>
+          <ul>
+            <li><span className="semibold">אפיון תסריטי שיחה בעברית:</span> התאמה מלאה לסלנג, לשאלות הנפוצות ולטיפול בהתנגדויות של העסק.</li>
+            <li><span className="semibold">600 דקות שיחה חודשיות:</span> מספיקות לרוב העסקים הקטנים והבינוניים למענה מלא לשיחות נכנסות וסינון לידים.</li>
+            <li><span className="semibold">סנכרון מלא ליומן ול-CRM:</span> סיכום ותמלול שיחה ישירות לוואטסאפ, Google Calendar, Outlook, Monday, Fireberry ו-HubSpot.</li>
+            <li><span className="semibold">חישוב החזר השקעה (ROI):</span> בדקו ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון השיחות שלא נענו</Link> או ב<Link to="/cost-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון החיסכון בשכר</Link>, או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">שאלות ותשובות נפוצות על מחיר סוכן קולי AI</h2>
+          <p><span className="semibold">כמה עולה הקמה של סוכן קולי AI?</span><br />ההקמה החד-פעמית ב-Bot 10 מתחילה מ-₪3,000 וכוללת אפיון מלא, חיבור למספר הטלפון, תסריטי שיחה בעברית ואינטגרציה ליומן ול-CRM.</p>
+          <p><span className="semibold">מה כולל הריטיינר החודשי?</span><br />הריטיינר החודשי הוא כ-₪1,000 לחודש וכולל 600 דקות שיחה, תחזוקה שוטפת, תמלול וסיכומי שיחות לוואטסאפ ללא התחייבות ארוכת טווח.</p>
         </section>
       </>
     )

@@ -161,6 +161,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Blog Article 10: Pricing & Comparison Guide -->
+  <url>
+    <loc>https://bot-10.com/blog/ai-voice-agent-cost-israel</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
   <!-- Standalone Interactive Tools: ROI Calculator -->
   <url>
     <loc>https://bot-10.com/roi-calculator</loc>

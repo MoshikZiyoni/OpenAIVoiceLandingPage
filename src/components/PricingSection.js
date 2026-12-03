@@ -8,8 +8,8 @@ const PRICING_PLANS = [
     name: 'Business Start',
     badge: null,
     target: 'לעסקים שרוצים להפסיק לפספס שיחות ולידים',
-    priceDisplay: 'התאמה אישית לפי נפח',
-    priceSub: '(החל מ-₪33 ליום)',
+    priceDisplay: 'הקמה החל מ-₪3,000',
+    priceSub: '+ כ-₪1,000/חודש (כולל 600 דקות)',
     ctaText: 'לבדיקת התאמה והצעת מחיר',
     featured: false,
     bullets: [
