@@ -4017,7 +4017,7 @@ export default function LandingPage() {
             <li><a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>איך זה עובד?</a></li>
             <li><a href="#recordings" onClick={() => setIsMenuOpen(false)}>דוגמאות קוליות</a></li>
             <li><Link to="/roi-calculator" onClick={() => setIsMenuOpen(false)}>מחשבון ROI</Link></li>
-            <li><a href="#services" onClick={() => setIsMenuOpen(false)}>חבילות ומחירים</a></li>
+            <li><a href="#pricing" onClick={() => setIsMenuOpen(false)}>חבילות ומחירים</a></li>
             <li><a href="#faq" onClick={() => setIsMenuOpen(false)}>שאלות ותשובות</a></li>
             <li><Link to="/blog" onClick={() => setIsMenuOpen(false)}>בלוג AI</Link></li>
             <li><a href="#contact" className="nav-cta-highlight" onClick={() => setIsMenuOpen(false)}>צור קשר <Mail size={16} /></a></li>
@@ -4245,7 +4245,7 @@ export default function LandingPage() {
         </div>
       </section >
 
-      <section id="who-is-it-for" className="section who-is-it-for-section">
+      <section id="demo-video" className="section who-is-it-for-section">
         <div className="content-wrapper">
           <h2 className="section-title scroll-reveal" style={{ marginBottom: '30px' }}>סרטון לדוגמא</h2>
           <div style={{ textAlign: 'center', margin: '40px 0', width: '100%', display: 'flex', justifyContent: 'center' }}>
@@ -4518,7 +4518,6 @@ export default function LandingPage() {
       {/* Services Section (Moved above Pricing) */}
       <section id="services" className="section" style={{ position: 'relative' }}>
         <span id="solutions" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }}></span>
-        <span id="pricing" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }}></span>
         <div className="services-card-container" style={{
           background: 'rgba(255, 255, 255, 0.05)',
           backdropFilter: 'blur(10px)',

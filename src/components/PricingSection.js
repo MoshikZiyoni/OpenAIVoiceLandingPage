@@ -8,8 +8,8 @@ const PRICING_PLANS = [
     name: 'Business Start',
     badge: null,
     target: 'לעסקים שרוצים להפסיק לפספס שיחות ולידים',
-    priceDisplay: 'הקמה החל מ-₪3,000',
-    priceSub: '+ כ-₪1,000/חודש (כולל 600 דקות)',
+    priceDisplay: 'החל מ-₪1,000 / חודש',
+    priceSub: 'כולל 600 דקות שיחה · הקמה ואפיון חד-פעמי (החל מ-₪3,000)',
     ctaText: 'לבדיקת התאמה והצעת מחיר',
     featured: false,
     bullets: [
@@ -68,7 +68,7 @@ export default function PricingSection({ onSelectPlan }) {
   };
 
   return (
-    <section id="pricing" className="section-full-width pricing-custom-section" dir="rtl">
+    <section id="pricing" className="section-full-width pricing-custom-section" dir="rtl" style={{ scrollMarginTop: '90px' }}>
       <div className="section-content">
         <div className="pricing-header-center scroll-reveal">
           <div className="pricing-badge-top">
