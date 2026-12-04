@@ -112,7 +112,7 @@ const PAGES = [
           '24/7 natural human-like inbound receptionist with zero hold time.',
           '5-second outbound speed-to-lead calling for new form submissions.',
           'Two-way CRM sync with HubSpot, Salesforce, Monday.com, Zapier, and Make.',
-          'Transparent USD pricing starting at $499/month (600 minutes included).'
+          'Transparent USD pricing starting at $299/month (600 minutes included).'
         ]
       }
     ],
@@ -137,7 +137,7 @@ const PAGES = [
           'Recepcionista de voz IA natural 24/7 sin tiempo de espera.',
           'Llamada saliente automática en 5 segundos para nuevos formularios.',
           'Sincronización bidireccional con HubSpot, Salesforce, Monday.com, Zapier y Make.',
-          'Precios transparentes en USD desde $499/mes (600 minutos incluidos).'
+          'Precios transparentes en USD desde $299/mes (600 minutos incluidos).'
         ]
       }
     ],

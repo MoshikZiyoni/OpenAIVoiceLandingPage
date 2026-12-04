@@ -29,6 +29,7 @@ import {
 import './EnglishLanding.css';
 
 import updatedLogo from '../new_logo_white.png?url';
+import combinedDashboard from '../combined_dashboard.png';
 import hubspotLogo from '../CRM-LOGOS/hubspot.png';
 import salesforceLogo from '../CRM-LOGOS/salesforce.png';
 import mondayLogo from '../CRM-LOGOS/monday.png';
@@ -288,19 +289,32 @@ const CONTENT = {
       activeCoverage: 'Active coverage',
       ctaSavings: 'Automate My Phone Desk'
     },
+    showcase: {
+      badge: 'Command Center',
+      title: 'Full Visibility Into Every Call, Transcript & Booked Meeting',
+      subtitle:
+        'Monitor live call recordings, AI qualification summaries, and instant calendar bookings from one clean dashboard.',
+      urlLabel: 'app.bot-10.com/dashboard',
+      pills: [
+        'Live Call Recordings & Transcripts',
+        'Real-Time Calendar Booking',
+        'Two-Way CRM Sync'
+      ]
+    },
     pricing: {
       badge: 'Done-For-You Packages',
       title: 'Transparent USD Pricing Built for ROI',
       subtitle:
         'Every plan includes full engineering setup, script design, CRM integration, and ongoing founder-led optimization.',
+      anchor: 'Save 85%+ vs. a $3,500/mo full-time receptionist',
       plans: [
         {
           id: 'start',
           name: 'Business Start',
           badge: null,
           target: 'For businesses ready to stop missing inbound calls & leads',
-          priceDisplay: '$499 / month',
-          priceSub: 'Includes 600 call minutes · One-time custom setup from $1,500',
+          priceDisplay: '$299 / month',
+          priceSub: 'Includes 600 call minutes · One-time custom setup from $900',
           ctaText: 'Book a Discovery Call',
           featured: false,
           bullets: [
@@ -316,8 +330,8 @@ const CONTENT = {
           name: 'Pro AI & Voice Clone',
           badge: 'Most Popular',
           target: 'For high-volume teams needing outbound speed-to-lead & CRM sync',
-          priceDisplay: 'From $999 / month',
-          priceSub: 'Custom engineering setup · Positive ROI from month one',
+          priceDisplay: '$399 / month',
+          priceSub: 'Custom setup from $1,200 · Positive ROI from month one',
           ctaText: 'Get a Custom Demo',
           featured: true,
           bullets: [
@@ -577,19 +591,32 @@ const CONTENT = {
       activeCoverage: 'Cobertura activa',
       ctaSavings: 'Automatizar mi Atención Telefónica'
     },
+    showcase: {
+      badge: 'Centro de Control',
+      title: 'Visibilidad Total de Cada Llamada, Transcripción y Cita',
+      subtitle:
+        'Supervisa grabaciones en vivo, resúmenes de calificación con IA y reservas directas en tu calendario desde un solo panel.',
+      urlLabel: 'app.bot-10.com/dashboard',
+      pills: [
+        'Grabaciones y Transcripciones en Vivo',
+        'Agendamiento en Tiempo Real',
+        'Sincronización Bidireccional CRM'
+      ]
+    },
     pricing: {
       badge: 'Planes Llave en Mano',
       title: 'Precios Transparentes en USD Enfocados en Retorno',
       subtitle:
         'Cada plan incluye ingeniería completa, diseño de guiones, integración con CRM y optimización continua.',
+      anchor: 'Ahorra +85% vs. una recepcionista de $3,500/mes',
       plans: [
         {
           id: 'start',
           name: 'Business Start',
           badge: null,
           target: 'Para negocios que quieren dejar de perder llamadas y clientes',
-          priceDisplay: '$499 / mes',
-          priceSub: 'Incluye 600 minutos · Implementación única a medida desde $1,500',
+          priceDisplay: '$299 / mes',
+          priceSub: 'Incluye 600 minutos · Implementación única desde $900',
           ctaText: 'Agendar Llamada de Diagnóstico',
           featured: false,
           bullets: [
@@ -605,8 +632,8 @@ const CONTENT = {
           name: 'Pro AI & Voice Clone',
           badge: 'Más Popular',
           target: 'Para equipos con alto volumen que necesitan llamadas salientes en 5 seg',
-          priceDisplay: 'Desde $999 / mes',
-          priceSub: 'Implementación a medida · ROI positivo desde el primer mes',
+          priceDisplay: '$399 / mes',
+          priceSub: 'Implementación desde $1,200 · ROI positivo desde el primer mes',
           ctaText: 'Solicitar Demo Personalizada',
           featured: true,
           bullets: [
@@ -1213,6 +1240,48 @@ export default function InternationalLanding({ lang = 'en' }) {
         </div>
       </section>
 
+      {/* Product & Dashboard Showcase */}
+      <section className="en-section">
+        <div className="en-container">
+          <div className="en-section-header">
+            <div className="en-pill-badge">
+              <Sparkles size={15} />
+              <span>{t.showcase.badge}</span>
+            </div>
+            <h2 className="en-section-title">{t.showcase.title}</h2>
+            <p className="en-section-subtitle">{t.showcase.subtitle}</p>
+          </div>
+
+          <div className="en-showcase-frame">
+            <div className="en-showcase-topbar">
+              <div className="en-showcase-dots">
+                <span style={{ background: '#ef4444' }} />
+                <span style={{ background: '#f59e0b' }} />
+                <span style={{ background: '#10b981' }} />
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>
+                {t.showcase.urlLabel}
+              </div>
+              <div style={{ width: '48px' }} />
+            </div>
+            <img
+              src={combinedDashboard}
+              alt="Bot 10 AI Voice Dashboard"
+              className="en-showcase-img"
+            />
+          </div>
+
+          <div className="en-showcase-pills">
+            {t.showcase.pills.map((pill) => (
+              <div key={pill} className="en-showcase-pill">
+                <CheckCircle2 size={16} />
+                <span>{pill}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Audio Demos */}
       <section id="demos" className="en-section" style={{ background: 'rgba(12, 18, 36, 0.35)' }}>
         <div className="en-container">
@@ -1477,6 +1546,10 @@ export default function InternationalLanding({ lang = 'en' }) {
             </div>
             <h2 className="en-section-title">{t.pricing.title}</h2>
             <p className="en-section-subtitle">{t.pricing.subtitle}</p>
+            <div className="en-pricing-anchor">
+              <CheckCircle2 size={16} />
+              <span>{t.pricing.anchor}</span>
+            </div>
           </div>
 
           <div className="en-grid-3">

@@ -318,7 +318,7 @@ export default function LandingPageTemplate({
           </div>
           <div className="landing-footer-contact">
             <div>דוא״ל: <a href="mailto:bot10.info@gmail.com">bot10.info@gmail.com</a></div>
-            <div>טלפון וואטסאפ: <a href="https://wa.me/972526134734">052-6134734</a></div>
+            <div>טלפון וואטסאפ: <a href={`https://wa.me/972526134734?text=${encodeURIComponent('הגעתי מאתר של בוט 10 אשמח לשמוע פרטים נוספים')}`} target="_blank" rel="noopener noreferrer">052-6134734</a></div>
           </div>
         </div>
         <div style={{ maxWidth: '1000px', margin: '20px auto 10px', padding: '16px 10px 0', borderTop: '1px solid rgba(255,255,255,0.08)', fontSize: '0.88rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '14px', textAlign: 'center' }}>

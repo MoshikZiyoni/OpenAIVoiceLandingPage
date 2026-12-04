@@ -3953,7 +3953,7 @@ export default function LandingPage() {
           gap: '12px',
         }}>
           <a
-            href="https://wa.me/972526134734?text=%D7%94%D7%99%D7%99%20%D7%A6%D7%95%D7%95%D7%AA%20Bot10%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%97%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D"
+            href={`https://wa.me/972526134734?text=${encodeURIComponent('הגעתי מאתר של בוט 10 אשמח לשמוע פרטים נוספים')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-float"
@@ -4841,7 +4841,7 @@ export default function LandingPage() {
 
       {/* Floating Sticky CTA */}
       {/* Floating Sticky CTA with Logo */}
-      <div style={{
+      <div className="floating-talk-wrapper" style={{
         position: 'fixed',
         bottom: '20px',
         left: '20px',

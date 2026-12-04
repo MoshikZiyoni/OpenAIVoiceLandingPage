@@ -3,7 +3,7 @@ import { PhoneCall } from 'lucide-react';
 
 export default function StickyMobileBar({ onOpenModal }) {
   const whatsappUrl = `https://wa.me/972526134734?text=${encodeURIComponent(
-    'היי ערן ומושיק, הגעתי מהאתר של Bot 10 ואשמח לשיחת התאמה לעסק שלי'
+    'הגעתי מאתר של בוט 10 אשמח לשמוע פרטים נוספים'
   )}`;
 
   return (
@@ -26,7 +26,7 @@ export default function StickyMobileBar({ onOpenModal }) {
           target="_blank"
           rel="noopener noreferrer"
           className="sticky-cta-whatsapp"
-          aria-label="פנייה בוואטסאפ לערן ומושיק"
+          aria-label="פנייה בוואטסאפ לבוט 10"
         >
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"

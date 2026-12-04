@@ -51,3 +51,23 @@
   text-decoration: underline !important;
   font-weight: bold !important;
 }
+
+@media (max-width: 768px) {
+  .accessibility-container {
+    bottom: 84px;
+    right: 14px;
+  }
+
+  .accessibility-toggle {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .accessibility-menu {
+    position: absolute;
+    bottom: 52px;
+    right: 0;
+    min-width: 140px;
+  }
+}

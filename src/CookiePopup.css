@@ -84,9 +84,9 @@
   color: #ffffff;
 }
 
-@media (max-width: 580px) {
+@media (max-width: 768px) {
   .cookie-popup {
-    bottom: 16px;
+    bottom: 84px;
     left: 12px;
     right: 12px;
   }

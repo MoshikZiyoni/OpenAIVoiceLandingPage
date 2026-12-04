@@ -151,9 +151,9 @@
   line-height: 1.3;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .social-toast-container {
-    bottom: 85px; /* Above bottom navigation/actions */
+    bottom: 138px; /* Above bottom bar & accessibility toggle */
     left: 14px;
     right: 14px;
   }

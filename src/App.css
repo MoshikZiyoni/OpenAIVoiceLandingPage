@@ -1393,6 +1393,7 @@ body {
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid rgba(249, 187, 43, 0.3);
   padding: 10px 14px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6);
   direction: rtl;
 }
@@ -1400,6 +1401,14 @@ body {
 @media (max-width: 768px) {
   .sticky-mobile-bar {
     display: block;
+  }
+
+  .floating-talk-wrapper {
+    display: none !important;
+  }
+
+  .footer {
+    padding-bottom: 92px !important;
   }
 }
 
@@ -1411,7 +1420,8 @@ body {
 }
 
 .sticky-cta-main {
-  flex: 0 0 70%;
+  flex: 2 1 0;
+  min-width: 0;
   background: linear-gradient(135deg, #f9bb2b 0%, #e0a31a 100%);
   color: #0b0f19;
   border: none;
@@ -1433,7 +1443,8 @@ body {
 }
 
 .sticky-cta-whatsapp {
-  flex: 0 0 30%;
+  flex: 1 1 0;
+  min-width: 0;
   background: #25d366;
   color: #ffffff;
   text-decoration: none;
