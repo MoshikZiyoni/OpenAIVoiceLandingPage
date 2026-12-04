@@ -13,7 +13,10 @@ const baseIndexHtml = fs.readFileSync(path.join(BUILD_DIR, 'index.html'), 'utf-8
 const INITIAL_LOADER_HTML = '<div class="initial-loader" aria-label="טוען..."><div class="initial-loader-spinner"></div></div>';
 
 // Helper to wrap body content inside #root
-function generateBodyHtml(h1, subtitle, sections = [], faq = []) {
+function generateBodyHtml(h1, subtitle, sections = [], faq = [], lang = 'he') {
+  const isEn = lang === 'en';
+  const isEs = lang === 'es';
+  const isLtr = isEn || isEs;
   const sectionsHtml = sections.map(s => `
     <section style="margin-bottom: 28px;">
       <h2 style="font-size: 1.5rem; color: #0A76F0; margin-bottom: 12px;">${s.title}</h2>
@@ -24,7 +27,7 @@ function generateBodyHtml(h1, subtitle, sections = [], faq = []) {
 
   const faqHtml = faq.length > 0 ? `
     <section style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
-      <h2 style="font-size: 1.6rem; color: #0A76F0; margin-bottom: 20px;">שאלות ותשובות נפוצות (FAQ)</h2>
+      <h2 style="font-size: 1.6rem; color: #0A76F0; margin-bottom: 20px;">${isEs ? 'Preguntas Frecuentes (FAQ)' : isEn ? 'Frequently Asked Questions (FAQ)' : 'שאלות ותשובות נפוצות (FAQ)'}</h2>
       ${faq.map(item => `
         <div style="margin-bottom: 18px;">
           <h3 style="font-size: 1.2rem; color: #1e293b; margin-bottom: 6px;">${item.q}</h3>
@@ -34,8 +37,27 @@ function generateBodyHtml(h1, subtitle, sections = [], faq = []) {
     </section>
   ` : '';
 
-  return `
-    <header style="padding: 20px; text-align: center; border-bottom: 1px solid #e2e8f0;">
+  const navHtml = isEs ? `
+      <nav aria-label="Navegación Principal">
+        <a href="/es" style="margin: 0 10px; color: #0A76F0; text-decoration: none; font-weight: bold;">Inicio (ES)</a>
+        <a href="/es#features" style="margin: 0 10px; color: #334155; text-decoration: none;">Funciones</a>
+        <a href="/es#industries" style="margin: 0 10px; color: #334155; text-decoration: none;">Industrias</a>
+        <a href="/es#pricing" style="margin: 0 10px; color: #334155; text-decoration: none;">Precios</a>
+        <a href="/es#roi-calculator" style="margin: 0 10px; color: #334155; text-decoration: none;">Calculadora ROI</a>
+        <a href="/en" style="margin: 0 10px; color: #334155; text-decoration: none;">EN</a>
+        <a href="/" style="margin: 0 10px; color: #334155; text-decoration: none;">HE</a>
+      </nav>
+  ` : isEn ? `
+      <nav aria-label="Main Navigation">
+        <a href="/en" style="margin: 0 10px; color: #0A76F0; text-decoration: none; font-weight: bold;">Home (EN)</a>
+        <a href="/en#features" style="margin: 0 10px; color: #334155; text-decoration: none;">Capabilities</a>
+        <a href="/en#industries" style="margin: 0 10px; color: #334155; text-decoration: none;">Industries</a>
+        <a href="/en#pricing" style="margin: 0 10px; color: #334155; text-decoration: none;">Pricing</a>
+        <a href="/en#roi-calculator" style="margin: 0 10px; color: #334155; text-decoration: none;">ROI Calculator</a>
+        <a href="/es" style="margin: 0 10px; color: #334155; text-decoration: none;">ES</a>
+        <a href="/" style="margin: 0 10px; color: #334155; text-decoration: none;">HE</a>
+      </nav>
+  ` : `
       <nav aria-label="ניווט ראשי">
         <a href="/" style="margin: 0 10px; color: #0A76F0; text-decoration: none; font-weight: bold;">דף הבית</a>
         <a href="/virtual-secretary" style="margin: 0 10px; color: #334155; text-decoration: none;">מזכירה וירטואלית AI</a>
@@ -47,28 +69,83 @@ function generateBodyHtml(h1, subtitle, sections = [], faq = []) {
         <a href="/roi-calculator" style="margin: 0 10px; color: #334155; text-decoration: none;">מחשבון ROI</a>
         <a href="/contactform" style="margin: 0 10px; color: #0A76F0; text-decoration: none; font-weight: bold;">צור קשר</a>
       </nav>
+  `;
+
+  return `
+    <header style="padding: 20px; text-align: center; border-bottom: 1px solid #e2e8f0;">
+      ${navHtml}
     </header>
 
-    <main style="max-width: 1000px; margin: 0 auto; padding: 40px 20px; font-family: Assistant, sans-serif; direction: rtl; text-align: right;">
+    <main style="max-width: 1000px; margin: 0 auto; padding: 40px 20px; font-family: ${isLtr ? 'Inter, Assistant, sans-serif' : 'Assistant, sans-serif'}; direction: ${isLtr ? 'ltr' : 'rtl'}; text-align: ${isLtr ? 'left' : 'right'};">
       <h1 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 16px; line-height: 1.3;">${h1}</h1>
       <p style="font-size: 1.2rem; color: #475569; margin-bottom: 35px; line-height: 1.6; font-weight: 500;">${subtitle}</p>
       ${sectionsHtml}
       ${faqHtml}
 
       <div style="margin-top: 50px; padding: 30px; background: #f8fafc; border-radius: 16px; text-align: center; border: 1px solid #e2e8f0;">
-        <h3 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 10px;">רוצים לראות הדגמה חיה עבור העסק שלכם?</h3>
-        <p style="color: #64748b; margin-bottom: 20px;">צוות המומחים של Bot 10 יבנה עבורכם סוכן AI קולי מותאם אישית תוך 48 שעות.</p>
-        <a href="/contactform" style="display: inline-block; background: #0A76F0; color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: bold;">תיאום שיחת הדגמה חיה 🎙️</a>
+        <h3 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 10px;">${isEs ? '¿Listo para escuchar un agente de voz IA diseñado para tu negocio?' : isEn ? 'Ready to hear a live AI voice agent built for your business?' : 'רוצים לראות הדגמה חיה עבור העסק שלכם?'}</h3>
+        <p style="color: #64748b; margin-bottom: 20px;">${isEs ? 'Nuestro equipo de ingeniería construye, entrena y conecta tu agente de voz IA en 48 horas.' : isEn ? 'Our engineering team builds, trains, and connects your custom AI voice agent in 48 hours.' : 'צוות המומחים של Bot 10 יבנה עבורכם סוכן AI קולי מותאם אישית תוך 48 שעות.'}</p>
+        <a href="${isEs ? '/es#contact' : isEn ? '/en#contact' : '/contactform'}" style="display: inline-block; background: #0A76F0; color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: bold;">${isEs ? 'Agendar Demo Personalizada' : isEn ? 'Book a Live Custom Demo' : 'תיאום שיחת הדגמה חיה 🎙️'}</a>
       </div>
 
       <footer style="margin-top: 50px; padding-top: 25px; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #94a3b8; text-align: center;">
-        <p>© 2026 Bot 10 AI - סוכן קולי AI ובוט שיחות לעסקים בישראל. טלפון: 052-6134734 | אימייל: bot10.info@gmail.com</p>
+        <p>${isEs ? '© 2026 Bot 10 AI - Agentes de Voz IA Llave en Mano | Email: bot10.info@gmail.com' : isEn ? '© 2026 Bot 10 AI - Done-For-You AI Voice Agents & 24/7 Receptionist | Email: bot10.info@gmail.com' : '© 2026 Bot 10 AI - סוכן קולי AI ובוט שיחות לעסקים בישראל. טלפון: 052-6134734 | אימייל: bot10.info@gmail.com'}</p>
       </footer>
     </main>
   `;
 }
 
 const PAGES = [
+  {
+    route: 'en',
+    lang: 'en',
+    title: 'Bot 10 | Done-For-You AI Voice Agents & 24/7 AI Receptionist for Business',
+    description: 'Stop missing high-value calls. Bot 10 builds custom, Done-For-You AI voice agents that answer 24/7, call web leads in 5 seconds, qualify prospects, and book directly into your CRM & calendar.',
+    canonical: 'https://bot-10.com/en',
+    h1: 'The AI Voice Agent That Sounds Human, Calls Leads in 5 Seconds & Books Your Calendar 24/7',
+    subtitle: 'No robotic IVR menus. No DIY prompt headaches. Our engineers build, train, and connect a custom AI voice agent to your phone line, calendar, and CRM in 48 hours.',
+    sections: [
+      {
+        title: 'Done-For-You AI Voice Engineering',
+        text: '85% of callers will not leave a voicemail—they call your next competitor on Google. Bot 10 answers every inbound call on the first ring and dials new web leads within 5 seconds.',
+        bullets: [
+          '24/7 natural human-like inbound receptionist with zero hold time.',
+          '5-second outbound speed-to-lead calling for new form submissions.',
+          'Two-way CRM sync with HubSpot, Salesforce, Monday.com, Zapier, and Make.',
+          'Transparent USD pricing starting at $499/month (600 minutes included).'
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Do I have to build or configure the AI bot myself?', a: 'No. Bot 10 is a 100% Done-For-You service. Our engineering team writes your scripts, trains the agent, connects your calendar and CRM, and launches everything within 48 hours.' },
+      { q: 'How fast does the outbound agent call new leads?', a: 'Within 5 seconds of a prospect submitting a form on your website, ad, or CRM.' }
+    ]
+  },
+  {
+    route: 'es',
+    lang: 'es',
+    title: 'Bot 10 | Agentes de Voz IA Llave en Mano y Recepcionista 24/7 para Empresas',
+    description: 'Deja de perder llamadas y clientes. Bot 10 construye agentes de voz IA a medida que responden 24/7, llaman a tus leads en 5 segundos, califican prospectos y agendan citas en tu calendario y CRM.',
+    canonical: 'https://bot-10.com/es',
+    h1: 'El Agente de Voz IA que Suena Humano, Llama a tus Leads en 5 Segundos y Agenda Citas 24/7',
+    subtitle: 'Sin menús robóticos ni configuración manual. Nuestros ingenieros diseñan, entrenan y conectan un agente de voz IA a tu teléfono, calendario y CRM en 48 horas.',
+    sections: [
+      {
+        title: 'Ingeniería de Voz IA 100% Llave en Mano',
+        text: 'El 85% de los clientes no deja buzón de voz: llama al siguiente competidor en Google. Bot 10 contesta cada llamada al primer timbre y contacta nuevos leads web en 5 segundos.',
+        bullets: [
+          'Recepcionista de voz IA natural 24/7 sin tiempo de espera.',
+          'Llamada saliente automática en 5 segundos para nuevos formularios.',
+          'Sincronización bidireccional con HubSpot, Salesforce, Monday.com, Zapier y Make.',
+          'Precios transparentes en USD desde $499/mes (600 minutos incluidos).'
+        ]
+      }
+    ],
+    faq: [
+      { q: '¿Tengo que construir o configurar el bot por mi cuenta?', a: 'No. Bot 10 es un servicio 100% Llave en Mano. Nuestro equipo escribe los guiones, entrena al agente, conecta tu calendario y CRM, y lo deja activo en 48 horas.' },
+      { q: '¿Qué tan rápido llama el agente a los nuevos leads?', a: 'En menos de 5 segundos desde que el prospecto envía un formulario en tu web, anuncio o CRM.' }
+    ]
+  },
   {
     route: 'virtual-secretary',
     title: 'מזכירה קולית וירטואלית AI לעסקים 24/7 | מענה קולי AI חכם - Bot 10',
@@ -431,7 +508,18 @@ PAGES.forEach((page) => {
   const targetHtmlPath = path.join(BUILD_DIR, `${page.route}.html`);
   fs.mkdirSync(path.dirname(targetHtmlPath), { recursive: true });
 
+  const isEn = page.lang === 'en';
+  const isEs = page.lang === 'es';
+  const isLtr = isEn || isEs;
   let html = baseIndexHtml;
+  if (isLtr) {
+    html = html.replace(/<html\s+lang=["']he["']\s+dir=["']rtl["']\s*>/i, `<html lang="${page.lang}" dir="ltr">`);
+    html = html.replace(/<meta\s+name=["']language["']\s+content=["']he["']\s*\/?>/i, `<meta name="language" content="${page.lang}">`);
+    html = html.replace(/<meta\s+name=["']geo\.region["']\s+content=["']IL["']\s*\/?>/i, '');
+    html = html.replace(/<meta\s+name=["']geo\.placename["']\s+content=["']Israel["']\s*\/?>/i, '');
+    html = html.replace(/<meta\s+property=["']og:locale["']\s+content=["']he_IL["']\s*\/?>/i, `<meta property="og:locale" content="${isEs ? 'es_ES' : 'en_US'}">`);
+  }
+
   // Replace Title
   html = html.replace(/<title>.*?<\/title>/i, `<title>${page.title}</title>`);
   // Replace Description
@@ -469,7 +557,7 @@ PAGES.forEach((page) => {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "דף הבית",
+        "name": "${isEs ? 'Inicio' : isEn ? 'Home' : 'דף הבית'}",
         "item": "https://bot-10.com/"
       },
       {
@@ -485,10 +573,15 @@ PAGES.forEach((page) => {
   html = html.replace(/<\/head>/i, breadcrumbSchema);
 
   // Render dark initial loader + hidden-when-JS semantic SEO content inside #root (readable by all crawlers & AI bots)
-  const bodyContent = generateBodyHtml(page.h1, page.subtitle, page.sections || [], page.faq || []);
+  const loaderHtml = isEs
+    ? '<div class="initial-loader" aria-label="Cargando..."><div class="initial-loader-spinner"></div></div>'
+    : isEn
+    ? '<div class="initial-loader" aria-label="Loading..."><div class="initial-loader-spinner"></div></div>'
+    : INITIAL_LOADER_HTML;
+  const bodyContent = generateBodyHtml(page.h1, page.subtitle, page.sections || [], page.faq || [], page.lang || 'he');
   html = html.replace(
     /<div id=["']root["']>[\s\S]*?<\/body>/i,
-    `<div id="root">${INITIAL_LOADER_HTML}<div class="seo-prerender">${bodyContent}</div></div></body>`
+    `<div id="root">${loaderHtml}<div class="seo-prerender">${bodyContent}</div></div></body>`
   );
 
   // Save as clean-URL .html file for Cloudflare Pages (serves /route with 200 and 308-redirects /route/ -> /route)

@@ -3914,6 +3914,10 @@ export default function LandingPage() {
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <link rel="canonical" href="https://bot-10.com/" />
+        <link rel="alternate" hrefLang="he-IL" href="https://bot-10.com/" />
+        <link rel="alternate" hrefLang="en" href="https://bot-10.com/en" />
+        <link rel="alternate" hrefLang="es" href="https://bot-10.com/es" />
+        <link rel="alternate" hrefLang="x-default" href="https://bot-10.com/" />
         <meta property="og:title" content="Bot 10: הנציג הקולי שמדבר בקול שלך וסוגר לך פגישות 24/7" />
         <meta property="og:description" content="סוכן AI קולי וטקסטואלי לעסקים בישראל עם שכפול קול אותנטי (Voice Cloning) וסנכרון מלא ל-CRM." />
         <meta property="og:type" content="website" />
@@ -4020,6 +4024,43 @@ export default function LandingPage() {
             <li><a href="#pricing" onClick={() => setIsMenuOpen(false)}>חבילות ומחירים</a></li>
             <li><a href="#faq" onClick={() => setIsMenuOpen(false)}>שאלות ותשובות</a></li>
             <li><Link to="/blog" onClick={() => setIsMenuOpen(false)}>בלוג AI</Link></li>
+            <li style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+              <Link
+                to="/en"
+                onClick={() => setIsMenuOpen(false)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  fontSize: '0.85rem',
+                  fontWeight: 700
+                }}
+                title="Switch to English"
+              >
+                🌐 EN
+              </Link>
+              <Link
+                to="/es"
+                onClick={() => setIsMenuOpen(false)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  fontSize: '0.85rem',
+                  fontWeight: 700
+                }}
+                title="Cambiar a Español"
+              >
+                ES
+              </Link>
+            </li>
             <li><a href="#contact" className="nav-cta-highlight" onClick={() => setIsMenuOpen(false)}>צור קשר <Mail size={16} /></a></li>
           </ul>
         </nav>

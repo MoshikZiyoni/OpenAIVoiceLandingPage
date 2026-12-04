@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import './SocialProofToast.css';
 
 const NOTIFICATIONS = [
@@ -44,7 +45,97 @@ const NOTIFICATIONS = [
   }
 ];
 
+const EN_NOTIFICATIONS = [
+  {
+    id: 1,
+    badge: 'New Demo',
+    title: 'Insurance Agency in New York',
+    detail: 'Just booked a custom AI voice agent build',
+    time: '3 mins ago',
+    iconType: 'check'
+  },
+  {
+    id: 2,
+    badge: 'Cost Savings',
+    title: 'Law Firm in London',
+    detail: 'Screened 120+ after-hours calls with zero staff',
+    time: '14 mins ago',
+    iconType: 'trend'
+  },
+  {
+    id: 3,
+    badge: 'Live Automation',
+    title: 'Dental Clinic in Miami',
+    detail: 'Booked 42 patient appointments automatically this week',
+    time: '28 mins ago',
+    iconType: 'calendar'
+  },
+  {
+    id: 4,
+    badge: 'New Launch',
+    title: 'Real Estate Team in Austin',
+    detail: 'Activated 5-second outbound speed-to-lead calling',
+    time: '1 hour ago',
+    iconType: 'zap'
+  },
+  {
+    id: 5,
+    badge: 'Team Efficiency',
+    title: 'Home Services Co. in Toronto',
+    detail: 'Saved 65+ staff hours per month on call handling',
+    time: '2 hours ago',
+    iconType: 'trend'
+  }
+];
+
+const ES_NOTIFICATIONS = [
+  {
+    id: 1,
+    badge: 'Nueva Demo',
+    title: 'Agencia de Seguros en Madrid',
+    detail: 'Acaba de agendar la creación de su agente de voz IA',
+    time: 'Hace 3 min',
+    iconType: 'check'
+  },
+  {
+    id: 2,
+    badge: 'Ahorro en Costos',
+    title: 'Bufete de Abogados en Miami',
+    detail: 'Filtró más de 120 llamadas fuera de horario sin personal',
+    time: 'Hace 14 min',
+    iconType: 'trend'
+  },
+  {
+    id: 3,
+    badge: 'Automatización Activa',
+    title: 'Clínica Dental en Ciudad de México',
+    detail: 'Agendó 42 citas automáticas esta semana',
+    time: 'Hace 28 min',
+    iconType: 'calendar'
+  },
+  {
+    id: 4,
+    badge: 'Nuevo Lanzamiento',
+    title: 'Inmobiliaria en Barcelona',
+    detail: 'Activó llamadas salientes en 5 segundos para nuevos leads',
+    time: 'Hace 1 hora',
+    iconType: 'zap'
+  },
+  {
+    id: 5,
+    badge: 'Eficiencia de Equipo',
+    title: 'Empresa de Servicios en Bogotá',
+    detail: 'Ahorró +65 horas mensuales en atención telefónica',
+    time: 'Hace 2 horas',
+    iconType: 'trend'
+  }
+];
+
 export default function SocialProofToast() {
+  const location = useLocation();
+  const lang = location.pathname.startsWith('/es') ? 'es' : location.pathname.startsWith('/en') ? 'en' : 'he';
+  const isLtr = lang !== 'he';
+  const notifications = lang === 'es' ? ES_NOTIFICATIONS : lang === 'en' ? EN_NOTIFICATIONS : NOTIFICATIONS;
   const [currentToast, setCurrentToast] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -63,7 +154,7 @@ export default function SocialProofToast() {
 
     const showNext = () => {
       if (isDismissed) return;
-      const notif = NOTIFICATIONS[currentIndexRef.current % NOTIFICATIONS.length];
+      const notif = notifications[currentIndexRef.current % notifications.length];
       currentIndexRef.current += 1;
       setCurrentToast(notif);
       setIsVisible(true);
@@ -84,7 +175,7 @@ export default function SocialProofToast() {
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
       if (nextTimerRef.current) clearTimeout(nextTimerRef.current);
     };
-  }, [isDismissed]);
+  }, [isDismissed, lang, notifications]);
 
   const handleClose = (e) => {
     e.stopPropagation();
@@ -100,7 +191,7 @@ export default function SocialProofToast() {
   return (
     <div
       className={`social-toast-container ${isVisible ? 'toast-visible' : 'toast-hidden'}`}
-      dir="rtl"
+      dir={isLtr ? 'ltr' : 'rtl'}
       role="status"
       aria-live="polite"
     >
@@ -108,8 +199,8 @@ export default function SocialProofToast() {
         <button
           className="social-toast-close"
           onClick={handleClose}
-          aria-label="סגור התראה"
-          title="סגור"
+          aria-label={lang === 'es' ? 'Cerrar notificación' : lang === 'en' ? 'Close notification' : 'סגור התראה'}
+          title={lang === 'es' ? 'Cerrar' : lang === 'en' ? 'Close' : 'סגור'}
         >
           ×
         </button>

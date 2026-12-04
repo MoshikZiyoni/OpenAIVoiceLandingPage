@@ -17,6 +17,22 @@
     </image:image>
   </url>
 
+  <!-- English International Homepage -->
+  <url>
+    <loc>https://bot-10.com/en</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Spanish International Homepage -->
+  <url>
+    <loc>https://bot-10.com/es</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+
   <!-- Dedicated Landing Page: Virtual Secretary -->
   <url>
     <loc>https://bot-10.com/virtual-secretary</loc>

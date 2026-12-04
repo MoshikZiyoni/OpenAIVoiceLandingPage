@@ -19,6 +19,7 @@ import InsuranceFinance from './pages/InsuranceFinance';
 import RealEstate from './pages/RealEstate';
 import ClinicsLawyers from './pages/ClinicsLawyers';
 import OutboundSales from './pages/OutboundSales';
+import InternationalLanding from './pages/InternationalLanding';
 
 function App() {
   return (
@@ -38,6 +39,10 @@ function App() {
             <Route path="/roi-calculator" element={<MissedCallCalculator />} />
             <Route path="/cost-calculator" element={<EnterpriseCostCalculator />} />
             <Route path="/contactform" element={<ContactForm />} />
+            <Route path="/en" element={<InternationalLanding lang="en" />} />
+            <Route path="/en/*" element={<InternationalLanding lang="en" />} />
+            <Route path="/es" element={<InternationalLanding lang="es" />} />
+            <Route path="/es/*" element={<InternationalLanding lang="es" />} />
             {/* Catch-all fallback */}
             <Route path="*" element={<VoiceBotLanding />} />
           </Routes>
