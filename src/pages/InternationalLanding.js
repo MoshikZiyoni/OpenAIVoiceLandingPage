@@ -30,6 +30,10 @@ import './EnglishLanding.css';
 
 import updatedLogo from '../new_logo_white.png?url';
 import combinedDashboard from '../combined_dashboard.png';
+import enRealEstateDemo from '../assets/demos/en_real_estate_demo.mp3?url';
+import enDentalDemo from '../assets/demos/en_dental_clinic_demo.mp3?url';
+import esRealEstateDemo from '../assets/demos/es_real_estate_demo.mp3?url';
+import esDentalDemo from '../assets/demos/es_dental_clinic_demo.mp3?url';
 import hubspotLogo from '../CRM-LOGOS/hubspot.png';
 import salesforceLogo from '../CRM-LOGOS/salesforce.png';
 import mondayLogo from '../CRM-LOGOS/monday.png';
@@ -59,7 +63,7 @@ const AUDIO_DEMOS_BY_LANG = {
       title: 'Qualifying a Buyer Lead & Booking a Property Tour',
       description:
         'Outbound AI agent calls a Facebook/landing page lead within 5 seconds, verifies budget and pre-approval, and schedules a tour directly on the agent’s calendar.',
-      audioSrc: null
+      audioSrc: enRealEstateDemo
     },
     {
       id: 'medical-dental-clinic',
@@ -68,7 +72,7 @@ const AUDIO_DEMOS_BY_LANG = {
       title: 'Handling New Patient Intake & Calendar Scheduling',
       description:
         'Warm, empathetic AI receptionist answers after-hours calls, checks insurance/treatment type, and books the appointment without hold music.',
-      audioSrc: null
+      audioSrc: enDentalDemo
     },
     {
       id: 'insurance-mortgage',
@@ -97,7 +101,7 @@ const AUDIO_DEMOS_BY_LANG = {
       title: 'Calificación de Compradores y Reserva de Visitas',
       description:
         'Nuestro agente de IA llama a cada nuevo lead en 5 segundos, verifica presupuesto y preaprobación, y agenda la visita directamente en tu calendario.',
-      audioSrc: null
+      audioSrc: esRealEstateDemo
     },
     {
       id: 'medical-dental-clinic',
@@ -106,7 +110,7 @@ const AUDIO_DEMOS_BY_LANG = {
       title: 'Atención a Pacientes y Agendamiento Automático',
       description:
         'Recepcionista cálida y natural que atiende llamadas fuera de horario, consulta el tipo de tratamiento y agenda la cita sin esperas.',
-      audioSrc: null
+      audioSrc: esDentalDemo
     },
     {
       id: 'insurance-mortgage',
@@ -739,7 +743,16 @@ const CONTENT = {
 function AudioDemoCard({ demo, tDemos, onBookDemo }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const audioRef = useRef(null);
+
+  const formatTime = (sec) => {
+    if (!sec || isNaN(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  };
 
   const togglePlay = () => {
     const audio = audioRef.current;
@@ -750,6 +763,16 @@ function AudioDemoCard({ demo, tDemos, onBookDemo }) {
     } else {
       audio.play().then(() => setIsPlaying(true)).catch(() => {});
     }
+  };
+
+  const handleSeek = (e) => {
+    const audio = audioRef.current;
+    if (!audio || !duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * duration;
+    setCurrentTime(audio.currentTime);
+    setProgress(ratio * 100);
   };
 
   return (
@@ -777,21 +800,30 @@ function AudioDemoCard({ demo, tDemos, onBookDemo }) {
           >
             {isPlaying ? <Pause size={18} /> : <Play size={18} style={{ marginLeft: '2px' }} />}
           </button>
-          <div className="en-progress-track">
+          <div className="en-progress-track" onClick={handleSeek} title="Click to seek">
             <div className="en-progress-fill" style={{ width: `${progress}%` }} />
           </div>
+          <span style={{ fontSize: '0.78rem', color: '#cbd5e1', minWidth: '72px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+            {formatTime(currentTime)} / {formatTime(duration)}
+          </span>
           <Volume2 size={16} color="#94a3b8" />
           <audio
             ref={audioRef}
             src={demo.audioSrc}
             preload="metadata"
+            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
             onTimeUpdate={(e) => {
               const el = e.currentTarget;
-              if (el.duration) setProgress((el.currentTime / el.duration) * 100);
+              setCurrentTime(el.currentTime);
+              if (el.duration) {
+                setDuration(el.duration);
+                setProgress((el.currentTime / el.duration) * 100);
+              }
             }}
             onEnded={() => {
               setIsPlaying(false);
               setProgress(0);
+              setCurrentTime(0);
             }}
           />
         </div>
