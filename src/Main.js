@@ -36,6 +36,7 @@ import leaveDetailes from './leave_details.png'
 import bshvilLogo from './bshvilLogo.png'
 import dashboardPreview from './dashboardPreview.png'
 import combinedDashboard from './combined_dashboard.png'
+import aiCallInsightsImg from './assets/ai_call_insights_dashboard.jpg'
 import priorityLogo from './CRM-LOGOS/Priority_logo.png';
 import zapierLogo from './CRM-LOGOS/Zapier.png';
 import fireberryLogo from './CRM-LOGOS/fire_berry.png';
@@ -4237,6 +4238,86 @@ export default function LandingPage() {
                 border: '1px solid rgba(255,255,255,0.08)'
               }}>
                 <img src={combinedDashboard} alt="מערך Follow up מקיף Bot 10" style={{ width: '100%', display: 'block' }} />
+              </div>
+            </div>
+          </div>
+
+          {/* AI Call & Customer Scoring + What We Specialize In */}
+          <div style={{
+            marginTop: '48px',
+            background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.85), rgba(8, 12, 24, 0.92))',
+            border: '1px solid rgba(249, 187, 43, 0.28)',
+            borderRadius: '22px',
+            padding: '32px 24px',
+            direction: 'rtl'
+          }}>
+            <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 28px' }}>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 14px',
+                borderRadius: '999px',
+                background: 'rgba(249, 187, 43, 0.14)',
+                border: '1px solid rgba(249, 187, 43, 0.35)',
+                color: '#f9bb2b',
+                fontSize: '0.86rem',
+                fontWeight: 700,
+                marginBottom: '12px'
+              }}>
+                <span>AI Insights &amp; Lead Scoring 0–100</span>
+              </div>
+              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', fontWeight: 800, color: '#fff', margin: '0 0 12px' }}>
+                ציון AI אוטומטי לכל שיחה ולקוח — ומומחיות שמייצרת מכירות
+              </h3>
+              <p style={{ fontSize: '1.05rem', color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
+                כל שיחה מוקלטת, מתומללת ומקבלת ציון איכות אוטומטי (0–100 + סנטימנט חיובי/ניטרלי/שלילי) כדי שצוות המכירות שלכם יתמקד רק בלידים החמים ביותר.
+              </p>
+            </div>
+
+            <div style={{
+              borderRadius: '16px',
+              overflow: 'hidden',
+              border: '1px solid rgba(56, 189, 248, 0.25)',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+              marginBottom: '28px'
+            }}>
+              <img
+                src={aiCallInsightsImg}
+                alt="דשבורד ציוני שיחות ולקוחות AI - Bot 10"
+                style={{ width: '100%', display: 'block' }}
+              />
+            </div>
+
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '16px',
+              textAlign: 'right'
+            }}>
+              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
+                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ חיבור מלא לכל המערכות</h4>
+                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
+                  התממשקות דו-כיוונית לכל CRM, ERP, יומני פגישות, וואטסאפ, Zapier, Make ו-API מותאם — בלי עבודה ידנית.
+                </p>
+              </div>
+              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
+                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ הבוט שנשמע הכי אנושי שיש</h4>
+                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
+                  נשימות טבעיות, אינטונציה חמה, טיפול בקטיעות והתנגדויות בזמן אמת ושכפול קול אישי — אפס תחושה רובוטית.
+                </p>
+              </div>
+              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
+                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ עבודה ישירה עם מומחים</h4>
+                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
+                  אתם לא לבד מול מערכת — אנחנו מאפיינים, כותבים תסריטי מכירה שיודעים לקרוא את השוק ומשפרים המרות באופן שוטף.
+                </p>
+              </div>
+              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
+                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ ציון שיחה וייצוא לאקסל</h4>
+                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
+                  דירוג AI מיידי לכל שיחה ולקוח, האזנה בלחיצה, חיפוש לפי מספר טלפון וייצוא מלא לאקסל בלחיצת כפתור.
+                </p>
               </div>
             </div>
           </div>

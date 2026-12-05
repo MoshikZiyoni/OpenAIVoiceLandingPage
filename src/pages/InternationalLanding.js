@@ -30,6 +30,7 @@ import './EnglishLanding.css';
 
 import updatedLogo from '../new_logo_white.png?url';
 import combinedDashboard from '../combined_dashboard.png';
+import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.jpg';
 import enRealEstateDemo from '../assets/demos/en_real_estate_demo.mp3?url';
 import enDentalDemo from '../assets/demos/en_dental_clinic_demo.mp3?url';
 import esRealEstateDemo from '../assets/demos/es_real_estate_demo.mp3?url';
@@ -303,6 +304,31 @@ const CONTENT = {
         'Live Call Recordings & Transcripts',
         'Real-Time Calendar Booking',
         'Two-Way CRM Sync'
+      ]
+    },
+    insights: {
+      badge: 'AI Call Scoring & Sales Intelligence',
+      title: 'Automatic 0–100 Call & Customer Scoring—Built by Voice AI Specialists',
+      subtitle:
+        'Every call is recorded, transcribed, and scored automatically (Positive / Neutral / Negative) so your sales team focuses only on hot, high-intent leads.',
+      urlLabel: 'app.bot-10.com/ai-insights',
+      cards: [
+        {
+          title: 'Deep Integration With Every System',
+          desc: 'Seamless two-way sync with HubSpot, Salesforce, Monday.com, ERPs, calendars, Zapier, Make, and custom APIs—zero manual data entry.'
+        },
+        {
+          title: 'The Most Human-Sounding Voice Agent',
+          desc: 'Natural breathing, pacing, interruption handling, and custom Voice Cloning so callers feel like they are speaking with your best rep.'
+        },
+        {
+          title: 'Hands-On Experts Who Read the Market',
+          desc: 'You work directly with Voice AI & sales specialists who design objection-handling scripts that actually close deals and adapt to your industry.'
+        },
+        {
+          title: 'Real-Time AI Call & Lead Scoring (0–100)',
+          desc: 'Instant sentiment insights, searchable call logs, inline audio playback, and 1-click Excel export to track team & campaign ROI.'
+        }
       ]
     },
     pricing: {
@@ -605,6 +631,31 @@ const CONTENT = {
         'Grabaciones y Transcripciones en Vivo',
         'Agendamiento en Tiempo Real',
         'Sincronización Bidireccional CRM'
+      ]
+    },
+    insights: {
+      badge: 'Puntuación IA e Inteligencia Comercial',
+      title: 'Calificación Automática de 0 a 100 por Llamada y Cliente—Creado por Especialistas',
+      subtitle:
+        'Cada llamada se graba, transcribe y puntúa automáticamente (Positiva / Neutral / Negativa) para que tu equipo cierre los leads más calientes.',
+      urlLabel: 'app.bot-10.com/ai-insights',
+      cards: [
+        {
+          title: 'Integración Total con Cada Sistema',
+          desc: 'Sincronización bidireccional con HubSpot, Salesforce, Monday.com, ERPs, calendarios, Zapier, Make y APIs a medida sin carga manual.'
+        },
+        {
+          title: 'El Agente de Voz Más Humano del Mercado',
+          desc: 'Respiración natural, pausas, manejo de interrupciones y clonación de voz para que tus clientes sientan una atención 100% humana.'
+        },
+        {
+          title: 'Especialistas que Entienden tu Mercado y Ventas',
+          desc: 'Trabajas directo con expertos en IA de voz y ventas que redactan guiones persuasivos para superar objeciones y cerrar más citas.'
+        },
+        {
+          title: 'Puntuación IA de 0 a 100 en Tiempo Real',
+          desc: 'Análisis de sentimiento al instante, historial filtrable por teléfono, reproductor de audio integrado y exportación a Excel en 1 clic.'
+        }
       ]
     },
     pricing: {
@@ -1308,6 +1359,51 @@ export default function InternationalLanding({ lang = 'en' }) {
               <div key={pill} className="en-showcase-pill">
                 <CheckCircle2 size={16} />
                 <span>{pill}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AI Call & Customer Scoring + Specialization */}
+      <section className="en-section" style={{ paddingTop: '20px' }}>
+        <div className="en-container">
+          <div className="en-section-header">
+            <div className="en-pill-badge gold">
+              <TrendingUp size={15} />
+              <span>{t.insights.badge}</span>
+            </div>
+            <h2 className="en-section-title">{t.insights.title}</h2>
+            <p className="en-section-subtitle">{t.insights.subtitle}</p>
+          </div>
+
+          <div className="en-showcase-frame" style={{ marginBottom: '36px' }}>
+            <div className="en-showcase-topbar">
+              <div className="en-showcase-dots">
+                <span style={{ background: '#ef4444' }} />
+                <span style={{ background: '#f59e0b' }} />
+                <span style={{ background: '#10b981' }} />
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>
+                {t.insights.urlLabel}
+              </div>
+              <div style={{ width: '48px' }} />
+            </div>
+            <img
+              src={aiCallInsightsImg}
+              alt="Bot 10 AI Call & Customer Scoring Dashboard"
+              className="en-showcase-img"
+            />
+          </div>
+
+          <div className="en-grid-2">
+            {t.insights.cards.map((card) => (
+              <div key={card.title} className="en-card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                  <CheckCircle2 size={20} color="#10b981" />
+                  <h3 style={{ margin: 0 }}>{card.title}</h3>
+                </div>
+                <p>{card.desc}</p>
               </div>
             ))}
           </div>

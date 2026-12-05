@@ -7,6 +7,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import updatedLogo from '../new_logo_white.png?url';
+import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.jpg';
 import HeroAudioPlayer from '../components/HeroAudioPlayer';
 import LeadCaptureForm from '../components/LeadCaptureForm';
 import UpgradedRoiCalculator from '../components/UpgradedRoiCalculator';
@@ -259,6 +260,46 @@ export default function LandingPageTemplate({
       <div id="roi-section">
         <UpgradedRoiCalculator onCtaClick={handleCalculatorCta} />
       </div>
+
+      {/* AI Call Scoring & Bot 10 Specialization */}
+      <section style={{ maxWidth: '1100px', margin: '0 auto 56px', padding: '0 20px', direction: 'rtl' }}>
+        <div style={{
+          background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.88), rgba(8, 12, 24, 0.94))',
+          border: '1px solid rgba(249, 187, 43, 0.28)',
+          borderRadius: '22px',
+          padding: '32px 24px'
+        }}>
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 24px' }}>
+            <h2 className="landing-section-title" style={{ marginBottom: '10px' }}>
+              ציון AI אוטומטי לכל שיחה ולקוח (0–100) — ומומחיות שמביאה מכירות
+            </h2>
+            <p className="landing-section-desc" style={{ margin: 0 }}>
+              כל שיחה נמדדת ומדורגת אוטומטית (חיובי / ניטרלי / שלילי) עם חיבור מלא למערכות שלכם, בוט שנשמע אנושי לחלוטין וליווי אישי של המומחים שלנו.
+            </p>
+          </div>
+          <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(56, 189, 248, 0.25)', marginBottom: '22px' }}>
+            <img src={aiCallInsightsImg} alt="דשבורד ציוני שיחות ולקוחות AI - Bot 10" style={{ width: '100%', display: 'block' }} />
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '14px', textAlign: 'right' }}>
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '14px' }}>
+              <strong style={{ color: '#f9bb2b', display: 'block', marginBottom: '4px' }}>✓ חיבור לכל המערכות</strong>
+              <span style={{ color: '#cbd5e1', fontSize: '0.9rem' }}>CRM, ERP, יומנים, וואטסאפ, Zapier, Make ו-API מותאם.</span>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '14px' }}>
+              <strong style={{ color: '#f9bb2b', display: 'block', marginBottom: '4px' }}>✓ הבוט הכי אנושי שיש</strong>
+              <span style={{ color: '#cbd5e1', fontSize: '0.9rem' }}>טון טבעי, נשימות, טיפול בהתנגדויות ושכפול קול אישי.</span>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '14px' }}>
+              <strong style={{ color: '#f9bb2b', display: 'block', marginBottom: '4px' }}>✓ מומחים שקוראים את השוק</strong>
+              <span style={{ color: '#cbd5e1', fontSize: '0.9rem' }}>בניית תסריטי מכירה ממירים ושיפור מתמיד לפי דאטה אמיתי.</span>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '14px' }}>
+              <strong style={{ color: '#f9bb2b', display: 'block', marginBottom: '4px' }}>✓ ציון AI וייצוא לאקסל</strong>
+              <span style={{ color: '#cbd5e1', fontSize: '0.9rem' }}>סינון לידים לפי ציון 0–100, האזנה להקלטות וייצוא בלחיצה.</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Bottom Lead Form */}
       <section id="landing-lead-form" className="landing-bottom-form-section">
