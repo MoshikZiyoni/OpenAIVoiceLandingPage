@@ -470,6 +470,119 @@ export const articles = [
         </section>
       </>
     )
+  },
+  {
+    id: 11,
+    slug: 'call-center-alternative-israel',
+    title: 'אלטרנטיבה למוקד הודעות ומזכירה וירטואלית בישראל (2026): השוואה מעשית',
+    summary: 'למה מוקדי הודעות אנושיים מאבדים לידים חמים, ואיך סוכן קולי AI בעברית משמש אלטרנטיבה חכמה שמסננת פניות, קובעת פגישות ביומן 24/7 וחוסכת עד 70% מהעלויות.',
+    date: '2026-12-06',
+    readTime: '6 דקות קריאה',
+    category: 'השוואות ומדריכים',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">למה מוקד הודעות אנושי כבר לא מספיק ב-2026?</h2>
+          <p>
+            עסקים רבים בישראל עדיין משלמים אלפי שקלים בחודש למוקדי הודעות או לשירותי מזכירות חיצוניים, רק כדי לגלות שהנציג שלקח את השיחה יודע לרשום אך ורק שם ומספר טלפון — בלי לענות על שאלות מקצועיות, בלי לסנן פניות סרק ובלי לקבוע פגישה ביומן.
+          </p>
+          <p>
+            <Link to="/virtual-secretary" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מזכירה קולית AI של Bot 10</Link> מהווה אלטרנטיבה ישירה למוקד הודעות ולמזכירה וירטואלית: היא עונה תוך שנייה בעברית טבעית 24/7, מנהלת שיחת אפיון מלאה, מתאמת פגישות בזמן אמת ב-Google Calendar או Outlook, ושולחת סיכום לוואטסאפ ול-CRM.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">השוואה מעשית: Bot 10 מול מוקד הודעות אנושי ומזכירה במשרה מלאה</h2>
+          <div style={{ overflowX: 'auto', marginTop: '14px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'right' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
+                  <th style={{ padding: '10px' }}>קריטריון</th>
+                  <th style={{ padding: '10px', color: '#f9bb2b' }}>Bot 10 — סוכן קולי AI</th>
+                  <th style={{ padding: '10px' }}>מוקד הודעות אנושי</th>
+                  <th style={{ padding: '10px' }}>מזכירה במשרה מלאה</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>מענה מקצועי על שאלות העסק</td>
+                  <td style={{ padding: '10px' }}>מלא — מאומן על כל פרטי העסק</td>
+                  <td style={{ padding: '10px' }}>מוגבל (לוקח שם וטלפון)</td>
+                  <td style={{ padding: '10px' }}>מלא בשעות העבודה</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>קביעת פגישה ישירות ביומן</td>
+                  <td style={{ padding: '10px' }}>כן, בזמן אמת בשיחה</td>
+                  <td style={{ padding: '10px' }}>בדרך כלל לא</td>
+                  <td style={{ padding: '10px' }}>כן, ידנית</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>חיוג יזום ללידים תוך 5 שניות</td>
+                  <td style={{ padding: '10px' }}>כן (Outbound אוטומטי)</td>
+                  <td style={{ padding: '10px' }}>לא</td>
+                  <td style={{ padding: '10px' }}>איטי ולא עקבי</td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <td style={{ padding: '10px' }}>זמינות בעומס, לילות וחגים</td>
+                  <td style={{ padding: '10px' }}>24/7, ללא צליל תפוס</td>
+                  <td style={{ padding: '10px' }}>זמני המתנה בעומס</td>
+                  <td style={{ padding: '10px' }}>א׳–ה׳ בשעות משרד</td>
+                </tr>
+                <tr>
+                  <td style={{ padding: '10px' }}>עלות חודשית</td>
+                  <td style={{ padding: '10px' }}>כ-₪1,000/חודש (כולל 600 דקות) + אפיון והקמה בהתאמה אישית (החל מ-₪3,000)</td>
+                  <td style={{ padding: '10px' }}>₪1,500–₪4,500+</td>
+                  <td style={{ padding: '10px' }}>₪7,500–₪12,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">שאלות ותשובות על מעבר ממוקד הודעות ל-Bot 10</h2>
+          <p><span className="semibold">האם לקוחות מרגישים שמדובר במוקד חיצוני?</span><br />לא. הבוט מדבר בעברית טבעית (ואף בקול משוכפל של בעל העסק) ומייצג את העסק מבפנים עם שליטה מלאה בפרטים.</p>
+          <p><span className="semibold">אפשר לראות מחירים וחיסכון צפוי?</span><br />כן — היכנסו ל<Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים המלא</Link>, חשבו את החיסכון ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון ה-ROI</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</p>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 12,
+    slug: 'best-hebrew-ai-voice-agent-guide',
+    title: 'איך לבחור סוכן קולי AI בעברית לעסקים בישראל (2026)? המדריך המלא',
+    summary: 'המדריך המקצועי לבחירת סוכן קולי AI בעברית ובוט קולי לעסקים: 6 קריטריונים טכניים ועסקיים לבדיקה לפני שבוחרים ספק, כולל מהירות תגובה, אינטגרציות, עברית טבעית ותמחור.',
+    date: '2026-12-06',
+    readTime: '7 דקות קריאה',
+    category: 'מדריך קנייה',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">מה הופך סוכן קולי AI בעברית למתאים באמת לעסקים בישראל?</h2>
+          <p>
+            השוק הישראלי מלא בהבטחות על <span className="semibold">בוט קולי בעברית</span>, אך בפועל קיים פער עצום בין מערכות מתורגמות שנתקעות על שמות ומספרים ישראליים לבין <span className="semibold">סוכן קולי AI</span> שנבנה מהיסוד עבור השפה והתרבות העסקית בישראל.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">6 קריטריונים שחייבים לבדוק לפני שבוחרים סוכן קולי</h2>
+          <ul>
+            <li><span className="semibold">1. עברית טבעית והבנת סלנג ישראלי:</span> יכולת להבין מספרי טלפון, תעודות זהות, שמות רחובות ומבטאים ישראליים ללא דיליי מורגש.</li>
+            <li><span className="semibold">2. מהירות תגובה (Latency) מתחת לשנייה:</span> שיחה טבעית מחייבת תגובה מיידית בלי שתיקות מביכות.</li>
+            <li><span className="semibold">3. חיוג יוצא (Speed-to-Lead) תוך 5 שניות:</span> מעבר למענה נכנס, <Link to="/outbound-sales" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>בוט מכירות יוצא</Link> צריך לחייג ללידים חדשים תוך שניות מקבלת הפנייה.</li>
+            <li><span className="semibold">4. אינטגרציה אמיתית ליומן ול-CRM:</span> סנכרון דו-כיווני ל-Google Calendar, Outlook, Monday, HubSpot ו-Fireberry, כולל סיכום לוואטסאפ.</li>
+            <li><span className="semibold">5. התמחות בענף שלכם:</span> בדקו פתרונות מוכנים ל<Link to="/real-estate" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>נדל״ן ותיווך</Link>, <Link to="/insurance-finance" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>ביטוח ומשכנתאות</Link> ו<Link to="/clinics-lawyers" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>קליניקות ועורכי דין</Link>.</li>
+            <li><span className="semibold">6. תמחור שקוף וללא התחייבות דרקונית:</span> ב-Bot 10 המסלול החודשי מתחיל מכ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית (החל מ-₪3,000).</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">שאלות ותשובות נפוצות על בחירת סוכן קולי AI</h2>
+          <p><span className="semibold">מה ההבדל בין Bot 10 לסוכנים גנריים מחו״ל?</span><br />Bot 10 מותאם במיוחד לעברית ישראלית, כולל אימות ת.ז., הבנת סלנג, שכפול קול אישי (Voice Cloning), ליווי הנדסי ישראלי והקמה תוך 48 שעות.</p>
+          <p><span className="semibold">איך מתחילים פיילוט או הדגמה?</span><br />קראו את <Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים המלא</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה אישית</Link> ותשמעו את הסוכן מדבר בעברית בזמן אמת.</p>
+        </section>
+      </>
+    )
   }
 ];
 

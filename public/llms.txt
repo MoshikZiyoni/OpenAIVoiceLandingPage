@@ -32,6 +32,8 @@
 
 ## מדריכים ומאמרים מקצועיים
 - [בלוג Bot 10](https://bot-10.com/blog)
+- [איך לבחור סוכן קולי AI בעברית לעסקים בישראל (2026)? המדריך המלא](https://bot-10.com/blog/best-hebrew-ai-voice-agent-guide)
+- [אלטרנטיבה למוקד הודעות ומזכירה וירטואלית בישראל (2026): השוואה מעשית](https://bot-10.com/blog/call-center-alternative-israel)
 - [כמה עולה מענה טלפוני AI וסוכן קולי לעסקים בישראל (2026)? השוואת מחירים מלאה](https://bot-10.com/blog/ai-voice-agent-cost-israel)
 - [בוט קולי בעברית לעסקים: המדריך המלא לבחירה, הטמעה וחיסכון בעלויות](https://bot-10.com/blog/voice-bot-hebrew-business-guide)
 - [מזכירה וירטואלית AI לעסקים: תחליף חכם לשירותי מזכירות ומוקדי הודעות](https://bot-10.com/blog/virtual-secretary-ai-guide)
