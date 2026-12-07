@@ -26,36 +26,36 @@ import riski from './riski.mp3?url';
 import mashcanta_record from './Mashcanta.mp3?url';
 import cloneVoice from './clone_voice.mp3?url';
 //Import Images
-import updatedLogo from './new_logo_white.png?url';
+import updatedLogo from './new_logo_white.webp?url';
 import power from './power.png';
-import how_it from './how_it.png'
+import how_it from './how_it.webp'
 import record_image from './recored_image.png'
 import other_logo from './other_logo.png'
-import qa_logo from './qa.png'
-import leaveDetailes from './leave_details.png'
-import bshvilLogo from './bshvilLogo.png'
+import qa_logo from './qa.webp'
+import leaveDetailes from './leave_details.webp'
+import bshvilLogo from './bshvilLogo.webp'
 import dashboardPreview from './dashboardPreview.png'
 import combinedDashboard from './combined_dashboard.png'
 import aiCallInsightsImg from './assets/ai_call_insights_dashboard.jpg'
-import priorityLogo from './CRM-LOGOS/Priority_logo.png';
+import priorityLogo from './CRM-LOGOS/Priority_logo.webp';
 import zapierLogo from './CRM-LOGOS/Zapier.png';
-import fireberryLogo from './CRM-LOGOS/fire_berry.png';
+import fireberryLogo from './CRM-LOGOS/fire_berry.webp';
 import googleSheetsLogo from './CRM-LOGOS/google sheets.png';
 import hubspotLogo from './CRM-LOGOS/hubspot.png';
-import makeLogo from './CRM-LOGOS/make.png';
-import mondayLogo from './CRM-LOGOS/monday.png';
+import makeLogo from './CRM-LOGOS/make.webp';
+import mondayLogo from './CRM-LOGOS/monday.webp';
 import salesforceLogo from './CRM-LOGOS/salesforce.png';
 
 import duritLogo from './dorit_gilad_logo.png'
-import gefenLogo from './gefen_logo.png'
-import newcomLogo from './newcom_logo.png'
+import gefenLogo from './gefen_logo.webp'
+import newcomLogo from './newcom_logo.webp'
 
-import migdalLogo from './migdal.png'
+import migdalLogo from './migdal.webp'
 import insurtechLogo from './insurtech_logo.png'
-import scenarioDiagram from './scenario_1.png'
-import scenarioDiagram2 from './scenario_2.png'
-import scenarioDiagram3 from './scenario_3.png'
-import scenarioDiagram4 from './scenario_4.png'
+import scenarioDiagram from './scenario_1.webp'
+import scenarioDiagram2 from './scenario_2.webp'
+import scenarioDiagram3 from './scenario_3.webp'
+import scenarioDiagram4 from './scenario_4.webp'
 
 const crmLogos = [
   { id: 'monday', name: 'Monday.com', logo: mondayLogo, desc: 'ניהול משימות, לידים ופרויקטים', floatAnim: 'floatCard1 4.2s ease-in-out infinite 0s' },
@@ -3576,7 +3576,7 @@ const AudioPlayer = ({ title, description, audioSrc, badge, isFeatured, tags, st
       <audio
         ref={audioRef}
         src={audioSrc}
-        preload="metadata"
+        preload="none"
         onLoadedMetadata={syncDuration}
         onCanPlay={syncDuration}
         onEnded={() => {
@@ -4150,7 +4150,7 @@ export default function LandingPage() {
       <section id="features" className="section">
         <h2 className="section-title scroll-reveal">למה Bot 10?</h2>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={power} alt="למה לבחור ב-Bot 10? יתרונות העוזר הקולי שלנו" className='logo-image' style={{ maxHeight: '120px' }} />
+          <img src={power} alt="למה לבחור ב-Bot 10? יתרונות העוזר הקולי שלנו" className='logo-image' style={{ maxHeight: '120px' }} loading="lazy" decoding="async" />
         </div>
 
         <div className="features-grid">
@@ -4208,7 +4208,7 @@ export default function LandingPage() {
                 boxShadow: '0 15px 35px rgba(0,0,0,0.4)',
                 border: '1px solid rgba(255,255,255,0.08)'
               }}>
-                <img src={dashboardPreview} alt="דשבורד אנליטיקות Bot 10" style={{ width: '100%', display: 'block' }} />
+                <img src={dashboardPreview} alt="דשבורד אנליטיקות Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -4237,7 +4237,7 @@ export default function LandingPage() {
                 boxShadow: '0 15px 35px rgba(0,0,0,0.4)',
                 border: '1px solid rgba(255,255,255,0.08)'
               }}>
-                <img src={combinedDashboard} alt="מערך Follow up מקיף Bot 10" style={{ width: '100%', display: 'block' }} />
+                <img src={combinedDashboard} alt="מערך Follow up מקיף Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -4554,7 +4554,7 @@ export default function LandingPage() {
       <section id="how-it-works" className="section how-it-works-section">
         <h2 className="section-title scroll-reveal">איך זה עובד? שותפות להצלחה</h2>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={how_it} alt="תהליך העבודה" className="logo-image" style={{ maxHeight: '100px' }} />
+          <img src={how_it} alt="תהליך העבודה" className="logo-image" style={{ maxHeight: '100px' }} loading="lazy" decoding="async" />
         </div>
         <div className="how-it-works-grid">
           {howItWorksSteps.map((step, index) => (
@@ -4726,7 +4726,7 @@ export default function LandingPage() {
 
             <div>
               <a href='#contact' >
-                <img src={leaveDetailes} alt="השאר פרטים" className="leave-details-img" />
+                <img src={leaveDetailes} alt="השאר פרטים" className="leave-details-img" loading="lazy" decoding="async" />
               </a>
 
             </div>
@@ -4760,7 +4760,7 @@ export default function LandingPage() {
                   }}
                 >
                   <div className="crm-logo-img-wrapper">
-                    <img src={item.logo} alt={item.name} className="crm-logo-img" />
+                    <img src={item.logo} alt={item.name} className="crm-logo-img" loading="lazy" decoding="async" />
                   </div>
                   <div className="crm-logo-title">{item.name}</div>
                   <div className="crm-logo-desc">{item.desc}</div>
@@ -4776,7 +4776,7 @@ export default function LandingPage() {
               {crmLogos.map((item, idx) => (
                 <div key={`${item.id}-primary-${idx}`} className="crm-marquee-badge">
                   <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, flexShrink: 0 }}>
-                    <img src={item.logo} alt={item.name} className="crm-marquee-badge-img" />
+                    <img src={item.logo} alt={item.name} className="crm-marquee-badge-img" loading="lazy" decoding="async" />
                   </div>
                   <span className="crm-marquee-badge-text">{item.name}</span>
                 </div>
@@ -4784,7 +4784,7 @@ export default function LandingPage() {
               {crmLogos.map((item, idx) => (
                 <div key={`${item.id}-dup-${idx}`} className="crm-marquee-badge" aria-hidden="true">
                   <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, flexShrink: 0 }}>
-                    <img src={item.logo} alt="" className="crm-marquee-badge-img" />
+                    <img src={item.logo} alt="" className="crm-marquee-badge-img" loading="lazy" decoding="async" />
                   </div>
                   <span className="crm-marquee-badge-text">{item.name}</span>
                 </div>
@@ -4815,7 +4815,7 @@ export default function LandingPage() {
       <section id="recordings" className="section">
         <h2 className="section-title scroll-reveal">שמעו את הבוט שלנו בפעולה</h2>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={record_image} alt="דוגמאות הקלטות" className="logo-image" style={{ maxHeight: '100px' }} />
+          <img src={record_image} alt="דוגמאות הקלטות" className="logo-image" style={{ maxHeight: '100px' }} loading="lazy" decoding="async" />
         </div>
         <p style={{ textAlign: 'center', fontSize: '1.2rem', color: '#cbd5e1', marginBottom: '50px', maxWidth: '800px', margin: '0 auto 50px' }}>
           הקלטות אמיתיות במגוון קולות שהבוט שלנו מבצע. שימו לב לטבעיות ולמקצועיות.
@@ -4841,7 +4841,7 @@ export default function LandingPage() {
       <section id="faq" className="section faq-section">
         <h2 className="section-title scroll-reveal"> שאלות ותשובות </h2>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={qa_logo} alt="שאלות נפוצות" className="logo-image" style={{ maxHeight: '80px' }} />
+          <img src={qa_logo} alt="שאלות נפוצות" className="logo-image" style={{ maxHeight: '80px' }} loading="lazy" decoding="async" />
         </div>
         <div className="faq-container" style={{ maxWidth: '800px', margin: '0 auto' }}>
           {faqData.map((item, index) => (
@@ -4979,7 +4979,7 @@ export default function LandingPage() {
       <footer className="footer" style={{ padding: '60px 20px 40px', background: 'rgba(5, 12, 28, 0.95)', color: '#fefef9' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '35px' }}>
-            <img src={updatedLogo} alt="לוגו Bot 10 - סוכני AI קוליים לעסקים" className="footer-logo" style={{ maxWidth: '180px', height: 'auto', marginBottom: '16px' }} />
+            <img src={updatedLogo} alt="לוגו Bot 10 - סוכני AI קוליים לעסקים" className="footer-logo" style={{ maxWidth: '180px', height: 'auto', marginBottom: '16px' }} loading="lazy" decoding="async" />
             <p style={{ fontSize: '1.05rem', opacity: '0.85', maxWidth: '650px', margin: '0 auto 24px', lineHeight: '1.6' }}>
               המהפכה בתקשורת עסקית בישראל. סוכן AI קולי חכם שמדבר בקול שלך, מנהל שיחות נכנסות ויוצאות, מסנן לידים ומתאם פגישות ביומן 24/7.
             </p>

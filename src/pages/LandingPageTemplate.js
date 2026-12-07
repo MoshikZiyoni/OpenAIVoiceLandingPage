@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   ChevronDown
 } from 'lucide-react';
-import updatedLogo from '../new_logo_white.png?url';
+import updatedLogo from '../new_logo_white.webp?url';
 import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.jpg';
 import HeroAudioPlayer from '../components/HeroAudioPlayer';
 import LeadCaptureForm from '../components/LeadCaptureForm';

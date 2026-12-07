@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import LeadCaptureForm from './components/LeadCaptureForm';
-import updatedLogo from './new_logo_white.png?url';
+import updatedLogo from './new_logo_white.webp?url';
 
 export default function Contact() {
   return (
