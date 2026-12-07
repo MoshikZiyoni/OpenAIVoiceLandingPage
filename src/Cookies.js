@@ -12,8 +12,19 @@ export default function CookiePopup() {
     try {
       const consent = localStorage.getItem('bot10_cookie_consent');
       if (!consent) {
-        const timer = setTimeout(() => setIsV(true), 1200);
-        return () => clearTimeout(timer);
+        let shown = false;
+        const showBanner = () => {
+          if (shown) return;
+          shown = true;
+          setIsV(true);
+        };
+        const timer = setTimeout(showBanner, 6500);
+        const events = ['pointerdown', 'scroll', 'keydown'];
+        events.forEach((ev) => window.addEventListener(ev, showBanner, { once: true, passive: true }));
+        return () => {
+          clearTimeout(timer);
+          events.forEach((ev) => window.removeEventListener(ev, showBanner));
+        };
       }
     } catch (e) {
       // localStorage may fail in strict private browsing

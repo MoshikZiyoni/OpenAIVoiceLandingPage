@@ -69,8 +69,6 @@ const crmLogos = [
 // Custom styles component
 const CustomStyles = () => (
   <style jsx>{`
-    @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap');
-    
     :root {
       --primary: #1c7895;
       --primary-dark: #0e4f66;
@@ -1973,9 +1971,13 @@ const CustomStyles = () => (
         scroll frame. This kills mobile performance entirely.
       */
 
-      /* 1. Stop ambient background animations & remove heavy filters on mobile */
+      /* 1. Stop ambient background animations & lock fixed viewport to eliminate CLS */
       .ambient-bg {
-        position: absolute !important; /* fixed -> absolute stops scroll-triggered recomposite */
+        position: fixed !important;
+        inset: 0 !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        contain: strict !important;
       }
       .bg-blob-1, .bg-blob-2, .bg-blob-3 {
         animation: none !important;
@@ -3522,7 +3524,13 @@ const AudioPlayer = ({ title, description, audioSrc, badge, isFeatured, tags, st
       )}
 
       <div className="audio-player-container">
-        <button className="play-button" onClick={togglePlay} disabled={isLoading}>
+        <button
+          type="button"
+          className="play-button"
+          onClick={togglePlay}
+          disabled={isLoading}
+          aria-label={isPlaying ? `השהה ${title}` : `נגן ${title}`}
+        >
           {isLoading ? (
             <div style={{ width: '20px', height: '20px', border: '2px solid #1c7895', borderTop: '2px solid transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           ) : isPlaying ? (
@@ -3956,18 +3964,17 @@ export default function LandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-float"
-            aria-label="Chat on WhatsApp"
+            aria-label="פנייה בוואטסאפ לבוט 10"
           >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-              alt="Bot 10 WhatsApp"
-              className="whatsapp-icon"
-            />
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="#ffffff" aria-hidden="true" className="whatsapp-icon">
+              <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3.1 29l6.65-1.74A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.54 18.37c-.32.9-1.84 1.72-2.55 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.58-6.6-5.84-.2-.26-1.58-2.1-1.58-4.01 0-1.91 1-2.85 1.36-3.24.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.7 1.2 2.9.1.2.16.43.03.69-.13.26-.2.42-.39.65-.2.23-.41.51-.59.68-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.51 1.34 2.78 1.76 3.17 1.95.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.07 2.67 1.27.39.2.65.29.75.46.1.17.1.97-.22 1.87z" />
+            </svg>
           </a>
           <a
             href="https://www.instagram.com/bot10.agent/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="אינסטגרם Bot 10"
             style={{
               backgroundColor: '#E1306C',
               borderRadius: '50%',
@@ -3978,7 +3985,7 @@ export default function LandingPage() {
               transition: 'transform 0.2s'
             }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" aria-hidden="true">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.359 2.618 6.78 6.98 6.98 1.28.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
             </svg>
           </a>
@@ -3987,6 +3994,7 @@ export default function LandingPage() {
             href="https://www.facebook.com/profile.php?id=61579199033129"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="פייסבוק Bot 10"
             style={{
               backgroundColor: '#1877F2',
               borderRadius: '50%',
@@ -3996,7 +4004,7 @@ export default function LandingPage() {
               justifyContent: 'center'
             }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" aria-hidden="true">
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
             </svg>
           </a>
@@ -4063,7 +4071,13 @@ export default function LandingPage() {
             <li><a href="#contact" className="nav-cta-highlight" onClick={() => setIsMenuOpen(false)}>צור קשר <Mail size={16} /></a></li>
           </ul>
         </nav>
-        <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? 'סגור תפריט ניווט' : 'פתח תפריט ניווט'}
+          aria-expanded={isMenuOpen}
+        >
           {isMenuOpen ? <X size={30} /> : <Menu size={30} />}
         </button>
       </header>
@@ -4077,7 +4091,7 @@ export default function LandingPage() {
               <span className="badge-pulse-indicator"></span>
               <span>🎙️ סוכני AI קוליים מתקדמים לעסקים | שכפול קול אישי 100% בעברית | מענה וסינון לידים 24/7</span>
             </div>
-            <img src={updatedLogo} alt="Bot 10 - סוכן קולי AI חכם בעברית למכירות ושירות 24/7 בוט קולי AI (Voice Agent) לעסקים: הנציג שלא מפספס אף ליד" className="logo-image" width={400} height={400} fetchPriority="high" />
+            <img src={updatedLogo} alt="Bot 10 - סוכן קולי AI חכם בעברית למכירות ושירות 24/7 בוט קולי AI (Voice Agent) לעסקים: הנציג שלא מפספס אף ליד" className="logo-image" width={400} height={566} style={{ width: 'auto', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} fetchPriority="high" />
             <h1 className="main-title">Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</h1>
             <p className="subtitle">
               בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי וטקסטואלי שמאומן על העסק שלך, מסנן לידים קרים, קובע פגישות ביומן ומסתנכרן אוטומטית ל-CRM שלך.
@@ -4954,7 +4968,7 @@ export default function LandingPage() {
           className="floating-cta-sticky"
           style={{
             background: '#f9bb2b',
-            color: '#1c7895',
+            color: '#080c16',
             padding: '12px 25px',
             borderRadius: '50px',
             boxShadow: '0 4px 15px rgba(0,0,0,0.2)',

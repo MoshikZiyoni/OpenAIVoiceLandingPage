@@ -101,9 +101,9 @@ export default function HeroAudioPlayer({ audioSrc, onPlayTrack }) {
       </div>
 
       <div className="hero-audio-title-row">
-        <h3 className="hero-audio-title">
+        <h2 className="hero-audio-title">
           👑 שמעו הדגמה חיה: שכפול הקול של ערן בשיחת סינון לידים ואפיון משכנתא בזמן אמת
-        </h3>
+        </h2>
       </div>
       <p className="hero-audio-desc">
         שיחה יוצאת אמיתית של הבוט שמסנן ליד, מזהה שאלות, מבצע סימולציית אפיון משכנתא מותאמת אישית וסוגר פגישה ביומן – בלי שום תחושה רובוטית.

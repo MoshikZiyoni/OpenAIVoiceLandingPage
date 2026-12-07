@@ -168,6 +168,7 @@ export default function LeadCaptureForm({
           <div className="lead-field-options">
             <select
               className="lead-form-select"
+              aria-label="תחום העסק"
               value={formData.businessField}
               onChange={(e) => setFormData({ ...formData, businessField: e.target.value })}
             >

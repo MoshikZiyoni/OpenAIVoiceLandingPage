@@ -618,8 +618,6 @@ const BlogPage = () => {
   };
 
   const styles = `
-    @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap');
-
     :root {
       --primary: #1c7895;
       --primary-dark: #0e4f66;

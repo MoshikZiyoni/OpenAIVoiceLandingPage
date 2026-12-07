@@ -119,6 +119,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   value={monthlyInquiries}
                   onChange={(e) => setMonthlyInquiries(parseInt(e.target.value, 10))}
                   className="roi-slider slider-gold"
+                  aria-label="פניות ושיחות בחודש"
                 />
                 <div className="roi-presets-row">
                   {[100, 250, 500, 1000, 2000].map((val) => (
@@ -151,6 +152,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   value={missedRate}
                   onChange={(e) => setMissedRate(parseInt(e.target.value, 10))}
                   className="roi-slider slider-gold"
+                  aria-label="שיחות ללא מענה מיידי באחוזים"
                 />
                 <div className="roi-presets-row">
                   {[15, 25, 35, 50].map((val) => (
@@ -183,6 +185,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   value={avgDealValue}
                   onChange={(e) => setAvgDealValue(parseInt(e.target.value, 10))}
                   className="roi-slider slider-gold"
+                  aria-label="שווי עסקה ממוצעת בשקלים"
                 />
                 <div className="roi-presets-row">
                   {[500, 1500, 3000, 6000, 10000].map((val) => (
@@ -298,6 +301,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   value={leadsForSavings}
                   onChange={(e) => setLeadsForSavings(parseInt(e.target.value, 10))}
                   className="roi-slider slider-green"
+                  aria-label="כמות פניות חודשית לחישוב חיסכון"
                 />
                 <div className="roi-presets-row">
                   {[150, 350, 750, 1500, 3000].map((val) => (
@@ -330,6 +334,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   value={hourlyWage}
                   onChange={(e) => setHourlyWage(parseInt(e.target.value, 10))}
                   className="roi-slider slider-green"
+                  aria-label="עלות שעת עבודה ממוצעת של נציג"
                 />
                 <div className="roi-presets-row">
                   {[40, 50, 65, 80, 110].map((val) => (
