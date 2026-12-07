@@ -29,14 +29,14 @@ import {
 import './EnglishLanding.css';
 
 import updatedLogo from '../new_logo_white.webp?url';
-import combinedDashboard from '../combined_dashboard.png';
-import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.jpg';
+import combinedDashboard from '../combined_dashboard.webp';
+import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.webp';
 import enRealEstateDemo from '../assets/demos/en_real_estate_demo.mp3?url';
 import enDentalDemo from '../assets/demos/en_dental_clinic_demo.mp3?url';
 import esRealEstateDemo from '../assets/demos/es_real_estate_demo.mp3?url';
 import esDentalDemo from '../assets/demos/es_dental_clinic_demo.mp3?url';
-import hubspotLogo from '../CRM-LOGOS/hubspot.png';
-import salesforceLogo from '../CRM-LOGOS/salesforce.png';
+import hubspotLogo from '../CRM-LOGOS/hubspot.webp';
+import salesforceLogo from '../CRM-LOGOS/salesforce.webp';
 import mondayLogo from '../CRM-LOGOS/monday.webp';
 import zapierLogo from '../CRM-LOGOS/Zapier.png';
 import makeLogo from '../CRM-LOGOS/make.webp';

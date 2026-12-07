@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Mail, Phone, Linkedin, Share2, Check, Copy, MessageCircle } from 'lucide-react';
-import updatedLogo from './updated_logo.png?url';
+import updatedLogo from './updated_logo.webp?url';
 
 // נתוני 9 המאמרים המלאים של הבלוג תחת הדומיין bot-10.com
 export const articles = [

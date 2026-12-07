@@ -7,7 +7,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import updatedLogo from '../new_logo_white.webp?url';
-import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.jpg';
+import aiCallInsightsImg from '../assets/ai_call_insights_dashboard.webp';
 import HeroAudioPlayer from '../components/HeroAudioPlayer';
 import LeadCaptureForm from '../components/LeadCaptureForm';
 import UpgradedRoiCalculator from '../components/UpgradedRoiCalculator';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Sparkles, ArrowLeft, Shield } from 'lucide-react';
-import prices_logo from '../prices.png';
+import prices_logo from '../prices.webp';
 
 const PRICING_PLANS = [
   {
@@ -80,7 +80,7 @@ export default function PricingSection({ onSelectPlan }) {
             בלי תשלום כפול, בלי התחייבויות דרקוניות. כל חבילה כוללת אפיון הנדסי מלא, חיבור ישיר למערכות העסק שלכם וליווי אישי של המייסדים.
           </p>
           <div style={{ textAlign: 'center', marginBottom: '35px', marginTop: '10px' }}>
-            <img src={prices_logo} alt="חבילות מחיר לבוט קולי Bot 10" className="logo-image" style={{ maxHeight: '70px' }} />
+            <img src={prices_logo} alt="חבילות מחיר לבוט קולי Bot 10" className="logo-image" style={{ maxHeight: '70px' }} loading="lazy" decoding="async" />
           </div>
         </div>
 

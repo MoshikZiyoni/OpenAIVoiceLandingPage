@@ -8,9 +8,7 @@ import StickyMobileBar from './components/StickyMobileBar';
 import UpgradedRoiCalculator from './components/UpgradedRoiCalculator';
 import PricingSection from './components/PricingSection';
 import IndustrySolutions from './components/IndustrySolutions';
-import { Phone, Database, Play, Pause, Mail, MessageSquare, Star, Zap, Users, BarChart3, Clock, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, Linkedin } from 'lucide-react';
-import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { Phone, Database, Play, Pause, Mail, MessageSquare, Star, Zap, Users, BarChart3, Clock, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Import audio files
@@ -27,31 +25,31 @@ import mashcanta_record from './Mashcanta.mp3?url';
 import cloneVoice from './clone_voice.mp3?url';
 //Import Images
 import updatedLogo from './new_logo_white.webp?url';
-import power from './power.png';
+import power from './power.webp';
 import how_it from './how_it.webp'
-import record_image from './recored_image.png'
-import other_logo from './other_logo.png'
+import record_image from './recored_image.webp'
+import other_logo from './other_logo.webp'
 import qa_logo from './qa.webp'
 import leaveDetailes from './leave_details.webp'
 import bshvilLogo from './bshvilLogo.webp'
-import dashboardPreview from './dashboardPreview.png'
-import combinedDashboard from './combined_dashboard.png'
-import aiCallInsightsImg from './assets/ai_call_insights_dashboard.jpg'
+import dashboardPreview from './dashboardPreview.webp'
+import combinedDashboard from './combined_dashboard.webp'
+import aiCallInsightsImg from './assets/ai_call_insights_dashboard.webp'
 import priorityLogo from './CRM-LOGOS/Priority_logo.webp';
 import zapierLogo from './CRM-LOGOS/Zapier.png';
 import fireberryLogo from './CRM-LOGOS/fire_berry.webp';
 import googleSheetsLogo from './CRM-LOGOS/google sheets.png';
-import hubspotLogo from './CRM-LOGOS/hubspot.png';
+import hubspotLogo from './CRM-LOGOS/hubspot.webp';
 import makeLogo from './CRM-LOGOS/make.webp';
 import mondayLogo from './CRM-LOGOS/monday.webp';
-import salesforceLogo from './CRM-LOGOS/salesforce.png';
+import salesforceLogo from './CRM-LOGOS/salesforce.webp';
 
-import duritLogo from './dorit_gilad_logo.png'
+import duritLogo from './dorit_gilad_logo.webp'
 import gefenLogo from './gefen_logo.webp'
 import newcomLogo from './newcom_logo.webp'
 
 import migdalLogo from './migdal.webp'
-import insurtechLogo from './insurtech_logo.png'
+import insurtechLogo from './insurtech_logo.webp'
 import scenarioDiagram from './scenario_1.webp'
 import scenarioDiagram2 from './scenario_2.webp'
 import scenarioDiagram3 from './scenario_3.webp'
@@ -4079,7 +4077,7 @@ export default function LandingPage() {
               <span className="badge-pulse-indicator"></span>
               <span>🎙️ סוכני AI קוליים מתקדמים לעסקים | שכפול קול אישי 100% בעברית | מענה וסינון לידים 24/7</span>
             </div>
-            <img src={updatedLogo} alt="Bot 10 - סוכן קולי AI חכם בעברית למכירות ושירות 24/7 בוט קולי AI (Voice Agent) לעסקים: הנציג שלא מפספס אף ליד" className="logo-image" />
+            <img src={updatedLogo} alt="Bot 10 - סוכן קולי AI חכם בעברית למכירות ושירות 24/7 בוט קולי AI (Voice Agent) לעסקים: הנציג שלא מפספס אף ליד" className="logo-image" width={400} height={400} fetchPriority="high" />
             <h1 className="main-title">Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</h1>
             <p className="subtitle">
               בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי וטקסטואלי שמאומן על העסק שלך, מסנן לידים קרים, קובע פגישות ביומן ומסתנכרן אוטומטית ל-CRM שלך.
@@ -4845,20 +4843,20 @@ export default function LandingPage() {
         </div>
         <div className="faq-container" style={{ maxWidth: '800px', margin: '0 auto' }}>
           {faqData.map((item, index) => (
-            <Accordion key={index} style={{ background: '#1e293b', color: '#fefef9', marginBottom: '10px', borderRadius: '10px', border: '1px solid #334155' }}>
-              <AccordionSummary
-                expandIcon={<ExpandMoreIcon style={{ color: '#f9bb2b' }} />}
-                aria-controls={`panel${index}a-content`}
-                id={`panel${index}a-header`}
+            <details
+              key={index}
+              style={{ background: '#1e293b', color: '#fefef9', marginBottom: '10px', borderRadius: '10px', border: '1px solid #334155', padding: '14px 20px' }}
+            >
+              <summary
+                style={{ fontFamily: 'Assistant', fontWeight: 'bold', fontSize: '1.15rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
               >
-                <Typography variant="h6" style={{ fontFamily: 'Assistant', fontWeight: 'bold' }}>{item.question}</Typography>
-              </AccordionSummary>
-              <AccordionDetails style={{ background: 'transparent', color: '#cbd5e1' }}>
-                <Typography>
-                  {item.answer}
-                </Typography>
-              </AccordionDetails>
-            </Accordion>
+                <span>{item.question}</span>
+                <ChevronDown size={20} style={{ color: '#f9bb2b', flexShrink: 0 }} />
+              </summary>
+              <p style={{ color: '#cbd5e1', marginTop: '12px', marginBottom: '4px', lineHeight: 1.65 }}>
+                {item.answer}
+              </p>
+            </details>
           ))}
         </div>
       </section>
