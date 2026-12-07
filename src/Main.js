@@ -4082,6 +4082,7 @@ export default function LandingPage() {
         </button>
       </header>
 
+      <main>
       {/* Hero Section */}
       <section id="hero" className="hero-section">
         <div className="hero-content">
@@ -4877,6 +4878,7 @@ export default function LandingPage() {
 
       {/* Keywords Section */}
       <IndustrySolutions />
+      </main>
 
       <div className='footer'>
         <div id="about" className="about-content">
