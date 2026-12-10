@@ -32,6 +32,10 @@
 
 ## מדריכים ומאמרים מקצועיים
 - [בלוג Bot 10](https://bot-10.com/blog)
+- [בוט קולי שמתחבר ל-Monday, Fireberry ו-HubSpot: אוטומציה מלאה של לידים (2026)](https://bot-10.com/blog/voice-bot-crm-monday-fireberry)
+- [בוט קולי AI למרפאות שיניים וקליניקות אסתטיקה: תיאום תורים 24/7 (2026)](https://bot-10.com/blog/dental-aesthetic-clinic-ai-voice-bot)
+- [בוט קולי שמתחבר ל-Monday, Fireberry ו-HubSpot: אוטומציה מלאה של לידים (2026)](https://bot-10.com/blog/voice-bot-crm-monday-fireberry)
+- [בוט קולי AI למרפאות שיניים וקליניקות אסתטיקה: תיאום תורים 24/7 (2026)](https://bot-10.com/blog/dental-aesthetic-clinic-ai-voice-bot)
 - [איך לבחור סוכן קולי AI בעברית לעסקים בישראל (2026)? המדריך המלא](https://bot-10.com/blog/best-hebrew-ai-voice-agent-guide)
 - [אלטרנטיבה למוקד הודעות ומזכירה וירטואלית בישראל (2026): השוואה מעשית](https://bot-10.com/blog/call-center-alternative-israel)
 - [כמה עולה מענה טלפוני AI וסוכן קולי לעסקים בישראל (2026)? השוואת מחירים מלאה](https://bot-10.com/blog/ai-voice-agent-cost-israel)

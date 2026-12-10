@@ -583,6 +583,158 @@ export const articles = [
         </section>
       </>
     )
+  },
+  {
+    id: 13,
+    slug: 'voice-bot-crm-monday-fireberry',
+    title: 'בוט קולי שמתחבר ל-Monday, Fireberry ו-HubSpot: אוטומציה מלאה של לידים (2026)',
+    summary: 'איך מחברים סוכן קולי AI בעברית ישירות למערכת ה-CRM (Monday, Fireberry, HubSpot, Priority) כדי לחייג ללידים תוך 5 שניות, לעדכן סטטוס אוטומטית ולשמור תמלול וסיכום שיחה.',
+    date: '2026-12-10',
+    readTime: '6 דקות קריאה',
+    category: 'אינטגרציות ו-CRM',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">למה בוט קולי בלי חיבור אמיתי ל-CRM מפספס חצי מהערך?</h2>
+          <p>
+            רוב העסקים בישראל מנהלים לידים ב-<span className="semibold">Monday.com, Fireberry, HubSpot או Priority</span>. כשהטלפון מצלצל או כשליד נכנס מפייסבוק ומגוגל, נציגי המכירות צריכים גם לחייג תוך שניות וגם לתעד מה נאמר בשיחה.
+          </p>
+          <p>
+            <Link to="/outbound-sales" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>הסוכן הקולי של Bot 10</Link> מתחבר דו-כיוונית ל-CRM של העסק: הוא מחייג לליד תוך 5 שניות מרגע יצירת הרשומה, מבצע שיחת סינון בעברית טבעית, קובע פגישה ביומן ומעדכן אוטומטית את כרטיס הליד עם תמלול מלא, סיכום ותגית בשלות.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">מה קורה אוטומטית בכל שיחה מול ה-CRM?</h2>
+          <ul>
+            <li><span className="semibold">טריגר חיוג תוך 5 שניות:</span> כל ליד חדש ב-Monday, Fireberry או HubSpot מפעיל שיחה יוצאת מיידית לפני שהלקוח מתקרר.</li>
+            <li><span className="semibold">עדכון שדות וסטטוסים בזמן אמת:</span> תקציב, תחום עניין, מועד פגישה והערות נכתבים ישירות לעמודות הנכונות ב-CRM.</li>
+            <li><span className="semibold">התראה לוואטסאפ עם סיכום:</span> תוך שניות מסיום השיחה מתקבל סיכום מובנה + הקלטה.</li>
+            <li><span className="semibold">שקיפות במחיר:</span> המסלול החודשי ב-Bot 10 הוא כ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית לעסק (החל מ-₪3,000, תוך 48 שעות). לפרטים מלאים ראו את <Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">שאלות ותשובות על חיבור בוט קולי ל-CRM</h2>
+          <p><span className="semibold">לאילו מערכות CRM Bot 10 מתחבר?</span><br />ל-Monday.com, Fireberry (פיירברי), HubSpot, Salesforce, Priority, Pipedrive, Make ו-Webhooks מותאמים אישית.</p>
+          <p><span className="semibold">האם צריך צוות פיתוח כדי לחבר את המערכת?</span><br />לא. צוות ההנדסה של Bot 10 מבצע את כל החיבורים, בדיקות האיכות והתסריטים במסגרת ההקמה תוך 48 שעות.</p>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 14,
+    slug: 'dental-aesthetic-clinic-ai-voice-bot',
+    title: 'בוט קולי AI למרפאות שיניים וקליניקות אסתטיקה: תיאום תורים 24/7 (2026)',
+    summary: 'איך מרפאות שיניים, רופאים מומחים וקליניקות אסתטיקה בישראל מפסיקים לפספס מטופלים בזמן טיפול באמצעות מזכירה קולית AI שמתאמת תורים ביומן 24/7 ושולחת תזכורות.',
+    date: '2026-12-10',
+    readTime: '5 דקות קריאה',
+    category: 'מרפאות וקליניקות',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">כמה מטופלים מרפאה מפסידה כשהקבלה עסוקה?</h2>
+          <p>
+            במרפאות שיניים ובקליניקות אסתטיקה, צוות הקבלה מטפל במטופלים שכבר נמצאים במקום, בגבייה ובתיאומים. התוצאה: עשרות שיחות בשבוע מגיעות לתא קולי או לא נענות, ומטופל שמחפש תור לשתלים, יישור שיניים או טיפול אסתטי עובר מיד למרפאה הבאה בגוגל.
+          </p>
+          <p>
+            <Link to="/clinics-lawyers" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>המענה הקולי של Bot 10 לקליניקות</Link> עונה לכל מטופל תוך שנייה בעברית טבעית 24/7, מברר את סוג הטיפול המבוקש, בודק זמינות וקובע תור ישירות ביומן המרפאה.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">מה הבוט הקולי עושה עבור מרפאות וקליניקות?</h2>
+          <ul>
+            <li><span className="semibold">תיאום, שינוי וביטול תורים 24/7:</span> גם בערב, בסופי שבוע ובזמן עומס בקבלה.</li>
+            <li><span className="semibold">סינון ומיון לפי סוג טיפול:</span> הבחנה בין ייעוץ ראשוני, שיננית, טיפול דחוף או אסתטיקה רפואית.</li>
+            <li><span className="semibold">הפחתת אי-הגעות (No-Shows):</span> שיחות אישור ותזכורת אוטומטיות יום לפני התור.</li>
+            <li><span className="semibold">עלות צפויה ומשתלמת:</span> מסלול חודשי מכ-₪1,000 לחודש (כולל 600 דקות שיחה) + אפיון והקמה הנדסית חד-פעמית בהתאמה אישית (החל מ-₪3,000). חשבו כמה שווה כל תור שלא פוספס ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון ה-ROI</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">שאלות ותשובות נפוצות למנהלי מרפאות</h2>
+          <p><span className="semibold">האם המענה הקולי נשמע רגוע ומקצועי למטופלים?</span><br />כן. Bot 10 מוגדר בטון רגוע, אדיב ודיסקרטי בעברית טבעית, ומעביר מקרים רפואיים דחופים מיידית לצוות המרפאה.</p>
+          <p><span className="semibold">האם זה מחליף את המזכירה או עוזר לה?</span><br />הסוכן מוריד כ-80% מעומס הטלפונים השוטפים מהקבלה כך שהצוות מתפנה למטופלים במרפאה, ובמקביל מכסה שעות ערב וסופי שבוע.</p>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 13,
+    slug: 'voice-bot-crm-monday-fireberry',
+    title: 'בוט קולי שמתחבר ל-Monday, Fireberry ו-HubSpot: אוטומציה מלאה של לידים (2026)',
+    summary: 'איך לחבר סוכן קולי AI בעברית ישירות ל-Monday.com, Fireberry, HubSpot ו-Priority — חיוג לליד תוך 5 שניות, תמלול וסיכום שיחה אוטומטי ועדכון סטטוס ופגישה ב-CRM.',
+    date: '2026-12-10',
+    readTime: '6 דקות קריאה',
+    category: 'אינטגרציות ו-CRM',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">למה בוט קולי בלי חיבור דו-כיווני ל-CRM מפספס חצי מהערך?</h2>
+          <p>
+            רוב העסקים בישראל מנהלים את הלידים והלקוחות שלהם בתוך <span className="semibold">Monday.com</span>, <span className="semibold">Fireberry (Powerlink)</span>, <span className="semibold">HubSpot</span> או <span className="semibold">Priority</span>. כשנציג מכירות לא מספיק לחזור לליד תוך דקות, או שוכח לתעד את השיחה ב-CRM, העסקה מתקררת ונעלמת.
+          </p>
+          <p>
+            ב-<Link to="/outbound-sales" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>Bot 10</Link>, הסוכן הקולי מתחבר ישירות ל-CRM שלכם דרך API ו-Webhooks (כולל Make): ברגע שליד חדש נכנס ללוח, הבוט מחייג אליו <span className="semibold">תוך 5 שניות</span>, מבצע שיחת אפיון בעברית טבעית, קובע פגישה ביומן ומעדכן אוטומטית את כרטיס הליד ב-CRM.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">מה קורה אוטומטית בכל שיחה שמחוברת ל-CRM?</h2>
+          <ul>
+            <li><span className="semibold">טריגר מיידי מ-Monday / Fireberry / HubSpot:</span> כל ליד חדש מפייסבוק, גוגל או דף נחיתה מפעיל חיוג קולי תוך 5 שניות.</li>
+            <li><span className="semibold">עדכון סטטוס וסינון חכם:</span> הבוט מעדכן אוטומטית עמודות כמו תקציב, תחום עניין, מידת רלוונטיות וסטטוס (נקבעה פגישה / לא ענה / לא רלוונטי).</li>
+            <li><span className="semibold">תמלול, הקלטה וסיכום שיחה:</span> בתוך שניות מסיום השיחה מופיעים בכרטיס הלקוח (ובוואטסאפ) תמלול מלא, הקלטה ותקציר נקודות המפתח.</li>
+            <li><span className="semibold">תיאום פגישה ביומן:</span> סנכרון מלא מול Google Calendar ו-Outlook עם שליחת זימון ללקוח ולנציג.</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">שאלות ותשובות על חיבור בוט קולי ל-CRM</h2>
+          <p><span className="semibold">עם אילו מערכות CRM המערכת של Bot 10 מתממשקת?</span><br />Bot 10 מתממשק ישירות ל-Monday.com, Fireberry, HubSpot, Salesforce, Priority, Zoho ולכל מערכת התומכת ב-Webhook או Make.</p>
+          <p><span className="semibold">כמה עולה בוט קולי עם חיבור ל-CRM?</span><br />המסלול החודשי מתחיל מכ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית לעסק (החל מ-₪3,000). לפרטים מלאים היכנסו ל<Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</p>
+        </section>
+      </>
+    )
+  },
+  {
+    id: 14,
+    slug: 'dental-aesthetic-clinic-ai-voice-bot',
+    title: 'בוט קולי AI למרפאות שיניים וקליניקות אסתטיקה: תיאום תורים 24/7 (2026)',
+    summary: 'איך מרפאות שיניים וקליניקות אסתטיקה מפסיקות לאבד 30% מהפניות הטלפוניות בזמן טיפולים, ומטמיעות מזכירה קולית AI בעברית שקובעת תורים ביומן ומפחיתה ביטולים.',
+    date: '2026-12-10',
+    readTime: '6 דקות קריאה',
+    category: 'קליניקות ורפואה',
+    content: (
+      <>
+        <section style={{ borderColor: '#e0e7ff' }}>
+          <h2 className="indigo">למה מרפאות שיניים וקליניקות אסתטיקה מפסידות עשרות אלפי שקלים על שיחות שלא נענו?</h2>
+          <p>
+            במרפאות שיניים ובקליניקות אסתטיקה, המזכירה עסוקה בקבלת מטופלים, גבייה וניהול התורים הפיזיים — ובינתיים הטלפון מצלצל ללא מענה. מטופל שמתקשר לברר על שתלים, יישור שיניים שקוף, הזרקות או טיפולי לייזר ולא מקבל מענה מיידי, עובר תוך דקה למרפאה הבאה בגוגל.
+          </p>
+          <p>
+            <Link to="/clinics-lawyers" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>המענה הקולי של Bot 10 לקליניקות</Link> עונה לכל מטופל תוך שנייה בעברית נעימה ודיסקרטית 24/7 (גם בערבים ובסופי שבוע), מברר את סוג הטיפול המבוקש וקובע תור ישירות ביומן המרפאה.
+          </p>
+        </section>
+
+        <section style={{ borderColor: '#ede9fe' }}>
+          <h2 className="purple">מה הבוט הקולי מבצע עבור המרפאה?</h2>
+          <ul>
+            <li><span className="semibold">אפיון סוג הטיפול:</span> מבחין בין עזרה ראשונה דחופה, בדיקה וצילום, שתלים, אורתודונטיה או טיפולי אסתטיקה.</li>
+            <li><span className="semibold">תיאום ושינוי תורים בזמן אמת:</span> בודק זמינות אמיתית ביומן הרופא/מטפל ומשריין את התור אוטומטית.</li>
+            <li><span className="semibold">תזכורות ואישורי הגעה:</span> חיוג יזום למטופלים יום לפני התור לצמצום משמעותי של אי-הגעות (No-Shows).</li>
+            <li><span className="semibold">מענה ללידים מקמפיינים תוך 5 שניות:</span> כל מטופל שהשאיר פרטים במודעה בפייסבוק או באינסטגרם מקבל שיחה מיידית בעברית טבעית.</li>
+          </ul>
+        </section>
+
+        <section style={{ borderColor: '#dcfce7' }}>
+          <h2 className="green">שאלות ותשובות למנהלי מרפאות וקליניקות</h2>
+          <p><span className="semibold">האם המטופלים מרגישים בנוח לדבר עם המזכירה הקולית?</span><br />כן. Bot 10 מפיק קול חם, רגוע וטבעי בעברית שוטפת ללא תפריטי "הקש 1", ויודע להעביר מקרים דחופים ישירות לצוות המרפאה.</p>
+          <p><span className="semibold">כמה אפשר לחסוך ולהרוויח במרפאה?</span><br />בדקו כמה שווה כל שיחה שלא נענתה ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון ה-ROI</Link>, עיינו ב<Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים המלא</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</p>
+        </section>
+      </>
+    )
   }
 ];
 

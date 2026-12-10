@@ -4383,8 +4383,33 @@ export default function LandingPage() {
       <section id="demo-video" className="section who-is-it-for-section">
         <div className="content-wrapper">
           <h2 className="section-title scroll-reveal" style={{ marginBottom: '30px' }}>סרטון לדוגמא</h2>
-          <div style={{ textAlign: 'center', margin: '40px 0', width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <div style={{ textAlign: 'center', margin: '40px 0 28px', width: '100%', display: 'flex', justifyContent: 'center' }}>
             <LiteYouTubeEmbed videoId="NUAomkQIMPI" title="ערן ציפל - שיווק דיגיטלי לעסקים מדגים את Bot 10" />
+          </div>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '20px',
+            width: '100%',
+            maxWidth: '1100px',
+            margin: '0 auto'
+          }}>
+            <LiteYouTubeEmbed videoId="Z4ZL7rmwUCA" title="הכירו את BOT10 - עוזר קולי חכם לעסקים" />
+            <LiteYouTubeEmbed videoId="6nNhLIcDXA0" title="שיחה בלייב עם הסוכן הקולי של Bot 10 בשכפול קול אישי" />
+            <LiteYouTubeEmbed videoId="7Mm_A9vtmUs" title="גייסתי את העובד המושלם בפחות משכר מינימום - שיחה ב-60 שניות" />
+            <LiteYouTubeEmbed videoId="dRsPZT0j1j4" title="למי יצא לדבר עם נציגים כאלה? הדגמת בוט קולי Bot 10" />
+          </div>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: '20px',
+            maxWidth: '1000px',
+            margin: '24px auto 0'
+          }}>
+            <LiteYouTubeEmbed videoId="Z4ZL7rmwUCA" title="הכירו את BOT10 - עוזר קולי חכם לעסקים" />
+            <LiteYouTubeEmbed videoId="6nNhLIcDXA0" title="שיחה בלייב עם הסוכן הקולי של Bot10 - שכפול קול" />
+            <LiteYouTubeEmbed videoId="7Mm_A9vtmUs" title="שיחה ב-60 שניות עם העוזר הקולי של Bot 10" />
+            <LiteYouTubeEmbed videoId="dRsPZT0j1j4" title="הדגמת מענה קולי AI לעסקים - Bot 10" />
           </div>
         </div>
       </section >
