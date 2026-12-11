@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Mail, Phone, Linkedin, Share2, Check, Copy, MessageCircle } from 'lucide-react';
 import updatedLogo from './updated_logo.webp?url';
+import LiteYouTubeEmbed from './components/LiteYouTubeEmbed';
 
 // נתוני 9 המאמרים המלאים של הבלוג תחת הדומיין bot-10.com
 export const articles = [
@@ -1063,29 +1064,52 @@ const BlogPage = () => {
       </header>
 
       {!selectedArticle ? (
-        // --- רשימת 9 המאמרים (Grid Cards) ---
-        <div className="articles-grid">
-          {articles.map((article) => (
-            <Link 
-              key={article.id} 
-              to={`/blog/${article.slug}`}
-              className="article-card"
-            >
-              <div>
-                <div className="article-meta">
-                  <span className="article-category">{article.category}</span>
-                  <span>•</span>
-                  <span>{article.readTime}</span>
+        <>
+          {/* --- רשימת המאמרים (Grid Cards) --- */}
+          <div className="articles-grid">
+            {articles.map((article) => (
+              <Link 
+                key={article.id} 
+                to={`/blog/${article.slug}`}
+                className="article-card"
+              >
+                <div>
+                  <div className="article-meta">
+                    <span className="article-category">{article.category}</span>
+                    <span>•</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <h2 className="article-card-title">{article.title}</h2>
+                  <p className="article-card-summary">{article.summary}</p>
                 </div>
-                <h2 className="article-card-title">{article.title}</h2>
-                <p className="article-card-summary">{article.summary}</p>
-              </div>
-              <span className="read-more-btn">
-                קרא את המאמר המלא &larr;
-              </span>
-            </Link>
-          ))}
-        </div>
+                <span className="read-more-btn">
+                  קרא את המאמר המלא &larr;
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* --- סרטוני הדגמה והדרכה --- */}
+          <section style={{ maxWidth: '1200px', margin: '60px auto 20px', padding: '0 20px' }}>
+            <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#fefef9', textAlign: 'center', marginBottom: '12px' }}>
+              סרטוני הדגמה של Bot 10
+            </h2>
+            <p style={{ color: '#94a3b8', textAlign: 'center', marginBottom: '36px', fontSize: '1.05rem' }}>
+              צפו בסוכן הקולי של Bot 10 בפעולה: שיחות הדגמה, שכפול קול אישי ומענה לעסקים
+            </p>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '24px',
+              justifyItems: 'center'
+            }}>
+              <LiteYouTubeEmbed videoId="NUAomkQIMPI" title="ערן ציפל - שיווק דיגיטלי לעסקים מדגים את Bot 10" />
+              <LiteYouTubeEmbed videoId="Z4ZL7rmwUCA" title="הכירו את BOT10 - עוזר קולי חכם לעסקים" />
+              <LiteYouTubeEmbed videoId="7Mm_A9vtmUs" title="גייסתי את העובד המושלם בפחות משכר מינימום - שיחה ב-60 שניות" />
+              <LiteYouTubeEmbed videoId="dRsPZT0j1j4" title="למי יצא לדבר עם נציגים כאלה? הדגמת בוט קולי Bot 10" />
+            </div>
+          </section>
+        </>
       ) : (
         // --- תצוגת מאמר בודד ---
         <div className="single-article-container">
