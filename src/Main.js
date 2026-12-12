@@ -106,7 +106,7 @@ const CustomStyles = () => (
     body {
       font-family: 'Assistant', sans-serif;
       direction: rtl;
-      background: #020408;
+      background: #061028;
       min-height: 100vh;
       overflow-x: hidden;
       color: #fefef9;
@@ -3048,7 +3048,7 @@ const CustomStyles = () => (
       height: 100%;
       z-index: -10;
       overflow: hidden;
-      background: linear-gradient(180deg, #020408 0%, #030818 40%, #061130 80%, #0a1945 100%);
+      background: linear-gradient(135deg, #040814 0%, #0a1d47 38%, #102b66 68%, #040917 100%);
       pointer-events: none;
     }
 
