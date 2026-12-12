@@ -1107,6 +1107,7 @@ const BlogPage = () => {
               <LiteYouTubeEmbed videoId="Z4ZL7rmwUCA" title="הכירו את BOT10 - עוזר קולי חכם לעסקים" />
               <LiteYouTubeEmbed videoId="7Mm_A9vtmUs" title="גייסתי את העובד המושלם בפחות משכר מינימום - שיחה ב-60 שניות" />
               <LiteYouTubeEmbed videoId="dRsPZT0j1j4" title="למי יצא לדבר עם נציגים כאלה? הדגמת בוט קולי Bot 10" />
+              <LiteYouTubeEmbed videoId="1S_Dpy48h6E" title="הדגמת סוכן קולי AI לעסקים - Bot 10" />
             </div>
           </section>
         </>
