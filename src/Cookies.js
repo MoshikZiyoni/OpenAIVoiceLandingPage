@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import './CookiePopup.css';
 
 export default function CookiePopup() {
@@ -53,11 +53,11 @@ export default function CookiePopup() {
       <div className="cookie-popup__content">
         <p id="cookie-title">
           {lang === 'es' ? (
-            <>Al continuar navegando, aceptas el uso de <b>Cookies</b> para analítica y mejorar tu experiencia.</>
+            <>Al continuar navegando, aceptas el uso de <b>Cookies</b> para analítica y mejorar tu experiencia. <Link to="/privacy" style={{ color: '#f9bb2b', textDecoration: 'underline' }}>Política de Privacidad</Link></>
           ) : lang === 'en' ? (
-            <>By continuing to use this site, you agree to our use of <b>Cookies</b> for analytics and user experience.</>
+            <>By continuing to use this site, you agree to our use of <b>Cookies</b> for analytics and user experience. <Link to="/privacy" style={{ color: '#f9bb2b', textDecoration: 'underline' }}>Privacy Policy</Link></>
           ) : (
-            <>המשך השימוש באתר מהווה הסכמה לשימוש בקבצי <b>Cookies</b> לשיפור חווית המשתמש וסטטיסטיקה.</>
+            <>המשך השימוש באתר מהווה הסכמה לשימוש בקבצי <b>Cookies</b> לשיפור חווית המשתמש וסטטיסטיקה. <Link to="/privacy" style={{ color: '#f9bb2b', textDecoration: 'underline' }}>מדיניות פרטיות</Link></>
           )}
         </p>
         <div className="cookie-popup__actions">

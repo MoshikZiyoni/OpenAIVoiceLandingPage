@@ -899,6 +899,7 @@ function InternationalLeadForm({ lang, tForm, sourceSection, selectedPlan, calcu
     notes: ''
   });
   const [errorMsg, setErrorMsg] = useState('');
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -932,6 +933,7 @@ function InternationalLeadForm({ lang, tForm, sourceSection, selectedPlan, calcu
       selectedPlan: selectedPlan || 'General Inquiry',
       sourceSection: sourceSection || `${lang}_landing`,
       calculatorData: calculatorData ? JSON.stringify(calculatorData) : 'Not used',
+      marketingConsent: marketingConsent ? 'Opted in to marketing' : 'No marketing opt-in',
       submittedAt: new Date().toISOString(),
       pageUrl: typeof window !== 'undefined' ? window.location.href : `https://bot-10.com/${lang}`
     };
@@ -1044,6 +1046,20 @@ function InternationalLeadForm({ lang, tForm, sourceSection, selectedPlan, calcu
         />
       </div>
 
+      <label className="lead-consent-label" style={{ marginBottom: '14px', textAlign: 'left' }}>
+        <input
+          type="checkbox"
+          className="lead-consent-checkbox"
+          checked={marketingConsent}
+          onChange={(e) => setMarketingConsent(e.target.checked)}
+        />
+        <span>
+          {lang === 'es'
+            ? 'Acepto recibir actualizaciones, ofertas y contenido comercial de BOT10 por correo electrónico o mensajería (opcional, puedes darte de baja en cualquier momento).'
+            : 'I agree to receive updates, offers, and marketing communications from BOT10 via email or messaging (optional, unsubscribe anytime).'}
+        </span>
+      </label>
+
       {errorMsg && <div className="en-error-text" style={{ marginBottom: '12px' }}>{errorMsg}</div>}
 
       <button
@@ -1055,6 +1071,14 @@ function InternationalLeadForm({ lang, tForm, sourceSection, selectedPlan, calcu
         <Send size={18} />
         <span>{isSubmitting ? tForm.sending : tForm.submit}</span>
       </button>
+
+      <p className="lead-privacy-notice" style={{ marginTop: '12px' }}>
+        {lang === 'es' ? (
+          <>El envío de tus datos es voluntario para atender tu solicitud conforme a nuestra <Link to="/privacy">Política de Privacidad</Link>.</>
+        ) : (
+          <>Submitting your details is voluntary and used to handle your inquiry in accordance with our <Link to="/privacy">Privacy Policy</Link>.</>
+        )}
+      </p>
 
       <div
         style={{
@@ -1780,6 +1804,7 @@ export default function InternationalLanding({ lang = 'en' }) {
             <Link to="/en">{t.footer.enLabel}</Link>
             <Link to="/es">{t.footer.esLabel}</Link>
             <Link to="/">{t.footer.heLabel}</Link>
+            <Link to="/privacy">{lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy'}</Link>
           </div>
         </div>
       </footer>

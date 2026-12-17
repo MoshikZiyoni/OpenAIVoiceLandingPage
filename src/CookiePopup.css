@@ -16,7 +16,7 @@
   opacity: 0;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
   pointer-events: none;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
 }
 
 .cookie-popup.visible {
@@ -58,7 +58,7 @@
   cursor: pointer;
   font-weight: 600;
   font-size: 0.88rem;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   transition: all 0.2s ease;
 }
 

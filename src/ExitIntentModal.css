@@ -13,7 +13,7 @@
   padding: 20px;
   z-index: 10000;
   animation: exitFadeIn 0.3s ease-out;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
 }
 
 @keyframes exitFadeIn {
@@ -144,7 +144,7 @@
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   transition: all 0.2s ease;
   border: none;
 }
@@ -177,7 +177,7 @@
   color: #64748b;
   font-size: 0.85rem;
   cursor: pointer;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   text-decoration: underline;
   transition: color 0.2s;
 }

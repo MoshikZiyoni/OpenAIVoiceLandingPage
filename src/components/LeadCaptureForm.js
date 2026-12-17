@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Send, CheckCircle, ShieldCheck, AlertCircle } from 'lucide-react';
 
 const BUSINESS_FIELDS = [
@@ -27,6 +28,7 @@ export default function LeadCaptureForm({
     businessField: BUSINESS_FIELDS[0]
   });
   const [phoneError, setPhoneError] = useState('');
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -71,6 +73,7 @@ export default function LeadCaptureForm({
       listenedRecordings: listenedRecordings && listenedRecordings.length > 0
         ? listenedRecordings.join(' | ')
         : 'לא נרשמה האזנה',
+      marketingConsent: marketingConsent ? 'מאשר/ת דיוור שיווקי' : 'ללא אישור דיוור שיווקי',
       submittedAt: new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }),
       pageUrl: typeof window !== 'undefined' ? window.location.href : ''
     };
@@ -181,6 +184,18 @@ export default function LeadCaptureForm({
           </div>
         </div>
 
+        <label className="lead-consent-label">
+          <input
+            type="checkbox"
+            className="lead-consent-checkbox"
+            checked={marketingConsent}
+            onChange={(e) => setMarketingConsent(e.target.checked)}
+          />
+          <span>
+            אני מאשר/ת קבלת עדכונים, הצעות ותוכן שיווקי מ-BOT10 בדוא&quot;ל, בהודעות או באמצעים אלקטרוניים (אופציונלי, ניתן להסרה בכל עת).
+          </span>
+        </label>
+
         {submitError && (
           <div className="lead-form-error-banner">
             <AlertCircle size={16} />
@@ -202,6 +217,11 @@ export default function LeadCaptureForm({
             </>
           )}
         </button>
+
+        <p className="lead-privacy-notice">
+          מסירת הפרטים היא מרצונך החופשי לצורך יצירת קשר וטיפול בפנייתך, בהתאם ל
+          <Link to="/privacy">מדיניות הפרטיות</Link> של BOT10.
+        </p>
 
         <div className="lead-microcopy">
           <ShieldCheck size={16} className="shield-icon" />

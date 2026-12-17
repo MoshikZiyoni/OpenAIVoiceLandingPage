@@ -14,7 +14,7 @@
   --en-text-body: #cbd5e1;
   --en-emerald: #10b981;
 
-  font-family: 'Inter', 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'IBM Plex Sans Hebrew', -apple-system, BlinkMacSystemFont, sans-serif;
   direction: ltr;
   text-align: left;
   background-color: var(--en-bg);

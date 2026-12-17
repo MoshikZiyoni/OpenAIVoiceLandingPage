@@ -1,0 +1,212 @@
+.privacy-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top right, rgba(10, 118, 240, 0.14), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(249, 187, 43, 0.08), transparent 40%),
+              #020408;
+  color: #fefef9;
+  font-family: var(--font-body, 'IBM Plex Sans Hebrew', sans-serif);
+  direction: rtl;
+  text-align: right;
+}
+
+.privacy-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.privacy-main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  box-sizing: border-box;
+}
+
+.privacy-card {
+  background: rgba(13, 20, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid rgba(10, 118, 240, 0.75);
+  border-radius: 20px;
+  padding: 44px 42px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(10, 118, 240, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.privacy-header-block {
+  border-bottom: 1px solid rgba(249, 187, 43, 0.25);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.privacy-updated-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display, 'Orbitron', 'IBM Plex Sans Hebrew', sans-serif);
+  background: rgba(249, 187, 43, 0.12);
+  color: #f9bb2b;
+  border: 1px solid rgba(249, 187, 43, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.privacy-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display, 'Orbitron', 'IBM Plex Sans Hebrew', sans-serif);
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #93c5fd 55%, #f9bb2b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.privacy-subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.privacy-section {
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.privacy-section:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.privacy-section h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display, 'Orbitron', 'IBM Plex Sans Hebrew', sans-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f9bb2b;
+  line-height: 1.4;
+}
+
+.privacy-section p {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+  color: #e2e8f0;
+  line-height: 1.8;
+}
+
+.privacy-section p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-section ul,
+.privacy-section ol {
+  margin: 8px 0 12px;
+  padding-right: 22px;
+  padding-left: 0;
+  color: #e2e8f0;
+}
+
+.privacy-section li {
+  margin-bottom: 8px;
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+
+.privacy-section strong {
+  color: #fefef9;
+  font-weight: 700;
+}
+
+.privacy-section a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.privacy-section a:hover {
+  color: #f9bb2b;
+}
+
+.privacy-contact-box {
+  margin-top: 14px;
+  padding: 20px 24px;
+  background: rgba(10, 118, 240, 0.08);
+  border: 1px solid rgba(10, 118, 240, 0.28);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 20px;
+}
+
+.privacy-contact-item {
+  font-size: 1rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.privacy-contact-item strong {
+  color: #f9bb2b;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.privacy-back-wrap {
+  text-align: center;
+  margin-top: 34px;
+}
+
+.privacy-back-link {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 10px;
+  background: rgba(10, 118, 240, 0.16);
+  border: 1px solid rgba(10, 118, 240, 0.45);
+  color: #fefef9;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.privacy-back-link:hover {
+  background: rgba(10, 118, 240, 0.28);
+  border-color: #f9bb2b;
+  color: #f9bb2b;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .privacy-main {
+    padding: 28px 14px 48px;
+  }
+
+  .privacy-card {
+    padding: 26px 20px;
+    border-radius: 16px;
+  }
+
+  .privacy-title {
+    font-size: 1.95rem;
+  }
+
+  .privacy-section h2 {
+    font-size: 1.25rem;
+  }
+
+  .privacy-section p,
+  .privacy-section li {
+    font-size: 0.98rem;
+  }
+}

@@ -711,7 +711,7 @@ const BlogPage = () => {
     }
 
     body {
-      font-family: 'Assistant', sans-serif;
+      font-family: 'IBM Plex Sans Hebrew', sans-serif;
       margin: 0;
       padding: 0;
       background-color: #020408;
@@ -1235,7 +1235,7 @@ const BlogPage = () => {
             paddingTop: '30px',
             opacity: '0.6'
           }}>
-            <p>© 2026 Bot 10. כל הזכויות שמורות. | <Link to="/accessibility" style={{ color: '#fefef9', textDecoration: 'underline' }}>הצהרת נגישות</Link> | <Link to="/" style={{ color: '#fefef9', textDecoration: 'underline', marginRight: '10px' }}>חזרה לדף הבית</Link></p>
+            <p>© 2026 Bot 10. כל הזכויות שמורות. | <Link to="/accessibility" style={{ color: '#fefef9', textDecoration: 'underline' }}>הצהרת נגישות</Link> | <Link to="/privacy" style={{ color: '#fefef9', textDecoration: 'underline' }}>מדיניות פרטיות</Link> | <Link to="/" style={{ color: '#fefef9', textDecoration: 'underline', marginRight: '10px' }}>חזרה לדף הבית</Link></p>
           </div>
         </div>
       </footer>

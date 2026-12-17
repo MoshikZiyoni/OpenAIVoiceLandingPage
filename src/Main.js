@@ -104,7 +104,7 @@ const CustomStyles = () => (
     }
 
     body {
-      font-family: 'Assistant', sans-serif;
+      font-family: 'IBM Plex Sans Hebrew', sans-serif;
       direction: rtl;
       background: #061028;
       min-height: 100vh;
@@ -1274,7 +1274,7 @@ const CustomStyles = () => (
       border-radius: 12px;
       font-size: 1rem;
       transition: all 0.3s ease;
-      font-family: 'Assistant', sans-serif;
+      font-family: 'IBM Plex Sans Hebrew', sans-serif;
       background: rgba(255, 255, 255, 0.04);
       color: #fefef9;
     }
@@ -1518,7 +1518,7 @@ const CustomStyles = () => (
     }
 
     .MuiAccordionSummary-content {
-      font-family: 'Assistant', sans-serif !important;
+      font-family: 'IBM Plex Sans Hebrew', sans-serif !important;
       font-size: 1.15rem !important;
       font-weight: 700 !important;
       color: #fefef9 !important;
@@ -1526,7 +1526,7 @@ const CustomStyles = () => (
 
     .MuiAccordionDetails-root {
       padding: 24px !important;
-      font-family: 'Assistant', sans-serif !important;
+      font-family: 'IBM Plex Sans Hebrew', sans-serif !important;
       font-size: 1.05rem !important;
       line-height: 1.7 !important;
       color: var(--text-body) !important;
@@ -3913,7 +3913,7 @@ export default function LandingPage() {
 
 
   return (
-    <div style={{ fontFamily: 'Assistant, sans-serif', direction: 'rtl', position: 'relative' }}>
+    <div style={{ fontFamily: "'IBM Plex Sans Hebrew', sans-serif", direction: 'rtl', position: 'relative' }}>
       <Helmet>
         <title>Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</title>
         <meta name="description" content="בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי וטקסטואלי שמאומן על העסק שלך, מסנן לידים קרים, קובע פגישות ביומן ומסתנכרן אוטומטית ל-CRM שלך." />
@@ -4863,7 +4863,7 @@ export default function LandingPage() {
               style={{ background: '#1e293b', color: '#fefef9', marginBottom: '10px', borderRadius: '10px', border: '1px solid #334155', padding: '14px 20px' }}
             >
               <summary
-                style={{ fontFamily: 'Assistant', fontWeight: 'bold', fontSize: '1.15rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
+                style={{ fontFamily: 'IBM Plex Sans Hebrew', fontWeight: 'bold', fontSize: '1.15rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
               >
                 <span>{item.question}</span>
                 <ChevronDown size={20} style={{ color: '#f9bb2b', flexShrink: 0 }} />
@@ -5098,6 +5098,11 @@ export default function LandingPage() {
                 <li>
                   <Link to="/accessibility" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.92rem' }}>
                     הצהרת נגישות
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.92rem' }}>
+                    מדיניות פרטיות
                   </Link>
                 </li>
               </ul>

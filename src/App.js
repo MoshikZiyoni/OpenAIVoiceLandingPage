@@ -8,6 +8,7 @@ import AccessibilityButton from './AccessibilityButton';
 
 // Code-split secondary routes and non-critical modals
 const Accessiblilty = lazy(() => import('./Accessibility'));
+const PrivacyPolicy = lazy(() => import('./PrivacyPolicy'));
 const MissedCallCalculator = lazy(() => import('./MissedCall'));
 const BlogPage = lazy(() => import('./Blog'));
 const EnterpriseCostCalculator = lazy(() => import('./SalarySavingsCalculator'));
@@ -38,6 +39,7 @@ function App() {
               <Route path="/clinics-lawyers" element={<ClinicsLawyers />} />
               <Route path="/outbound-sales" element={<OutboundSales />} />
               <Route path="/accessibility" element={<Accessiblilty />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPage />} />
               <Route path="/roi-calculator" element={<MissedCallCalculator />} />

@@ -46,6 +46,13 @@ export default function Contact() {
           </Link>
         </div>
       </main>
+
+      <footer className="landing-footer">
+        <div className="landing-footer-bottom">
+          <Link to="/">דף הבית</Link> | <Link to="/accessibility">הצהרת נגישות</Link> |{' '}
+          <Link to="/privacy">מדיניות פרטיות</Link> | © {new Date().getFullYear()} BOT10. כל הזכויות שמורות.
+        </div>
+      </footer>
     </div>
   );
 }

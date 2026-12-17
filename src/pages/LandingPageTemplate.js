@@ -381,7 +381,7 @@ export default function LandingPageTemplate({
           <Link to="/blog" style={{ color: '#94a3b8', textDecoration: 'none' }}>בלוג</Link>
         </div>
         <div className="landing-footer-bottom">
-          <Link to="/">דף הבית של Bot 10</Link> | <Link to="/accessibility">הצהרת נגישות</Link> | <Link to="/contactform">יצירת קשר</Link> | © {new Date().getFullYear()} Bot 10 AI. כל הזכויות שמורות.
+          <Link to="/">דף הבית של Bot 10</Link> | <Link to="/accessibility">הצהרת נגישות</Link> | <Link to="/privacy">מדיניות פרטיות</Link> | <Link to="/contactform">יצירת קשר</Link> | © {new Date().getFullYear()} Bot 10 AI. כל הזכויות שמורות.
         </div>
       </footer>
 

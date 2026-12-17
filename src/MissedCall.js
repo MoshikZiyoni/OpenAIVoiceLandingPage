@@ -62,7 +62,7 @@ const MissedCallCalculator = () => {
 
   // --- STYLES ---
   const wrapperStyle = {
-    fontFamily: '"Assistant", sans-serif',
+    fontFamily: '"IBM Plex Sans Hebrew", sans-serif',
     padding: isMobile ? '20px 10px' : '60px 20px',
     direction: 'rtl',
     background: '#020408',

@@ -84,7 +84,7 @@ const EnterpriseCostCalculator = () => {
     // --- STYLES ---
     const styles = {
         wrapper: {
-            fontFamily: '"Assistant", sans-serif',
+            fontFamily: '"IBM Plex Sans Hebrew", sans-serif',
             padding: isMobile ? '20px 10px' : '40px 20px',
             direction: 'rtl',
             background: THEME.bg,

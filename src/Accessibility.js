@@ -6,7 +6,7 @@ const CustomStyles = () => (
   <style>{`
     body {
       direction: rtl;
-      font-family: 'Assistant', sans-serif;
+      font-family: 'IBM Plex Sans Hebrew', sans-serif;
       background-color: #fefef9;
     }
     .container {
@@ -116,7 +116,10 @@ export default function AccessibilityPage() {
         <h2>תאריך עדכון ההצהרה</h2>
         <p>הצהרת הנגישות עודכנה לאחרונה בתאריך: 10.04.2025.</p>
 
-        <Link to="/" className="footer-link">חזרה לדף הבית</Link>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', flexWrap: 'wrap', marginTop: '40px' }}>
+          <Link to="/" className="footer-link" style={{ marginTop: 0 }}>חזרה לדף הבית</Link>
+          <Link to="/privacy" className="footer-link" style={{ marginTop: 0 }}>מדיניות פרטיות</Link>
+        </div>
       </div>
     </div>
   );

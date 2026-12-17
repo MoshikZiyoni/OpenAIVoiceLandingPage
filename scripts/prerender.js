@@ -89,7 +89,7 @@ function generateBodyHtml(h1, subtitle, sections = [], faq = [], lang = 'he') {
       </div>
 
       <footer style="margin-top: 50px; padding-top: 25px; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #94a3b8; text-align: center;">
-        <p>${isEs ? '© 2026 Bot 10 AI - Agentes de Voz IA Llave en Mano | Email: bot10.info@gmail.com' : isEn ? '© 2026 Bot 10 AI - Done-For-You AI Voice Agents & 24/7 Receptionist | Email: bot10.info@gmail.com' : '© 2026 Bot 10 AI - סוכן קולי AI ובוט שיחות לעסקים בישראל. טלפון: 052-6134734 | אימייל: bot10.info@gmail.com'}</p>
+        <p>${isEs ? '© 2026 Bot 10 AI - Agentes de Voz IA Llave en Mano | Email: bot10.info@gmail.com | <a href="/privacy" style="color:#64748b;">Política de Privacidad</a>' : isEn ? '© 2026 Bot 10 AI - Done-For-You AI Voice Agents & 24/7 Receptionist | Email: bot10.info@gmail.com | <a href="/privacy" style="color:#64748b;">Privacy Policy</a>' : '© 2026 Bot 10 AI - סוכן קולי AI ובוט שיחות לעסקים בישראל. טלפון: 052-6134734 | אימייל: bot10.info@gmail.com | <a href="/accessibility" style="color:#64748b;">הצהרת נגישות</a> | <a href="/privacy" style="color:#64748b;">מדיניות פרטיות</a>'}</p>
       </footer>
     </main>
   `;
@@ -578,6 +578,20 @@ const PAGES = [
       {
         title: 'מחויבות להנגשה דיגיטלית',
         text: 'האתר נבנה בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013 ולהנחיות התקן הישראלי ת"י 5568 ברמת AA.'
+      }
+    ]
+  },
+  {
+    route: 'privacy',
+    title: 'מדיניות פרטיות | BOT10',
+    description: 'מדיניות הפרטיות של BOT10 – מידע על איסוף, שימוש, אבטחה ושמירת מידע באתר ובשירותי הסוכנים הקוליים מבוססי הבינה המלאכותית.',
+    canonical: 'https://bot-10.com/privacy',
+    h1: 'מדיניות פרטיות',
+    subtitle: 'עודכן לאחרונה: 17.12.2026. מדיניות זו מפרטת כיצד BOT10 אוספת, משתמשת, מעבדת, שומרת ומגנה על מידע אישי באתר https://bot-10.com ובשירותי הסוכנים הקוליים.',
+    sections: [
+      {
+        title: 'עיקרי מדיניות הפרטיות של BOT10',
+        text: 'BOT10 פועלת בהתאם לחוק הגנת הפרטיות, התשמ"א-1981 (לרבות תיקון 13), תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017, ותקנות העברת מידע אל מחוץ לגבולות המדינה. לשאלות ובקשות בנושאי פרטיות ניתן לפנות לדוא"ל bot10.info@gmail.com או לטלפון 052-6134734.'
       }
     ]
   }

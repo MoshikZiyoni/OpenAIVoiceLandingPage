@@ -9,7 +9,7 @@
 
 body {
   margin: 0;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   direction: rtl;
   background-color: #061028;
   color: #fefef9;
@@ -321,7 +321,7 @@ body {
   border-radius: 10px;
   font-size: 1rem;
   color: #ffffff;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   direction: rtl;
   outline: none;
   transition: all 0.25s ease;
@@ -373,7 +373,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   box-shadow: 0 6px 20px rgba(249, 187, 43, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   margin-top: 6px;
@@ -403,6 +403,39 @@ body {
 .lead-microcopy .shield-icon {
   color: #10b981;
   flex-shrink: 0;
+}
+
+.lead-consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.lead-consent-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: #f9bb2b;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.lead-privacy-notice {
+  margin: 10px 0 4px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.lead-privacy-notice a {
+  color: #f9bb2b;
+  text-decoration: underline;
 }
 
 .lead-form-error-banner {
@@ -644,7 +677,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   text-decoration: none;
   transition: all 0.25s ease;
 }
@@ -731,7 +764,7 @@ body {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   transition: all 0.25s ease;
 }
 
@@ -887,7 +920,7 @@ body {
   font-weight: 600;
   padding: 4px 10px;
   cursor: pointer;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   transition: all 0.2s ease;
 }
 
@@ -1434,7 +1467,7 @@ body {
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   box-shadow: 0 4px 15px rgba(249, 187, 43, 0.35);
 }
 
@@ -1456,7 +1489,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
 }
 
 .sticky-wa-icon {
@@ -1519,7 +1552,7 @@ body {
   min-height: 100vh;
   background: #020408;
   color: #fefef9;
-  font-family: 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
   direction: rtl;
 }
 
