@@ -23,6 +23,9 @@ import doritgilad from './dorit_gilad.mp3?url';
 import riski from './riski.mp3?url';
 import mashcanta_record from './Mashcanta.mp3?url';
 import cloneVoice from './clone_voice.mp3?url';
+import nextgenReschedule from './nextgen_reschedule_meeting.mp3?url';
+import nextgenTravel from './nextgen_travel_cruise.mp3?url';
+import nextgenInsurance from './nextgen_insurance_verification.mp3?url';
 //Import Images
 import updatedLogo from './new_logo_white.webp?url';
 import power from './power.webp';
@@ -3784,6 +3787,42 @@ export default function LandingPage() {
 
 
 
+  const nextGenRecordings = [
+    {
+      title: "מזכירה קולית AI – ניהול פניות ושינוי מועד פגישת חתימה",
+      description: "שיחה טבעית בעברית שוטפת שבה העוזרת הקולית מאתרת את פרטי הפונה, מבררת את מהות הבקשה, מתעדת את המועד המבוקש (24 בדצמבר) ומעבירה את הפנייה לצוות כבקשה דחופה.",
+      audioSrc: nextgenReschedule,
+      badge: "הקלטות מהדור החדש",
+      tags: [
+        "🎙️ קול נשי טבעי וזורם",
+        "📅 שינוי מועד פגישת חתימה",
+        "⚡ העברת פנייה דחופה לצוות"
+      ]
+    },
+    {
+      title: "סוכן תיירות וקרוזים AI – התאמת מסלול, בדיקת זמינות ושליחה לוואטסאפ",
+      description: "הסוכן הקולי מברר יעדים ותאריכים מבוקשים, בודק זמינות לתאילנד באוגוסט, מציע חלופה מדויקת של קרוז 20 יום במזרח אסיה כולל מחיר ופרטים, ומציע שליחת מסלול והרשמה ישירות בוואטסאפ.",
+      audioSrc: nextgenTravel,
+      badge: "הקלטות מהדור החדש",
+      tags: [
+        "🌍 התאמת טיולים וקרוזים",
+        "🔍 בדיקת זמינות ותאריכים",
+        "💬 שליחת מסלול והרשמה בוואטסאפ"
+      ]
+    },
+    {
+      title: "סוכן ביטוח ופיננסים AI – אימות עסקה, הקראת פוליסה והצהרת בריאות",
+      description: "שיחה יוצאת מתקדמת הכוללת אימות תעודת זהות ותאריך לידה, הקראת סכומי ביטוח ופרמיות, אישור חתימה על טפסים, וביצוע שאלון הצהרת בריאות מלא לפני הפקת הפוליסה.",
+      audioSrc: nextgenInsurance,
+      badge: "הקלטות מהדור החדש",
+      tags: [
+        "🛡️ אימות זהות ועסקה",
+        "📋 הצהרת בריאות מלאה בשיחה",
+        "✅ אישור הפקת פוליסה אוטומטי"
+      ]
+    }
+  ];
+
   const recordings = [
     {
       title: "👑 שכפול קול בלעדי - הדגל שלנו (שיחת סינון והדגמה חיה)",
@@ -4833,6 +4872,67 @@ export default function LandingPage() {
         <p style={{ textAlign: 'center', fontSize: '1.2rem', color: '#cbd5e1', marginBottom: '50px', maxWidth: '800px', margin: '0 auto 50px' }}>
           הקלטות אמיתיות במגוון קולות שהבוט שלנו מבצע. שימו לב לטבעיות ולמקצועיות.
         </p>
+
+        {/* Next Generation Recordings Sub-section */}
+        <div style={{
+          maxWidth: '900px',
+          margin: '0 auto 28px',
+          padding: '18px 24px',
+          borderRadius: '16px',
+          background: 'linear-gradient(135deg, rgba(10, 118, 240, 0.14), rgba(249, 187, 43, 0.08))',
+          border: '1px solid rgba(249, 187, 43, 0.35)',
+          textAlign: 'center'
+        }}>
+          <div style={{
+            display: 'inline-block',
+            padding: '4px 14px',
+            borderRadius: '999px',
+            background: 'rgba(249, 187, 43, 0.18)',
+            color: '#f9bb2b',
+            fontWeight: 700,
+            fontSize: '0.88rem',
+            marginBottom: '8px'
+          }}>
+            ⚡ הדור החדש של הסוכנים הקוליים
+          </div>
+          <h3 style={{
+            margin: '0 0 6px',
+            fontSize: '1.65rem',
+            fontWeight: 800,
+            color: '#fefef9'
+          }}>
+            הקלטות מהדור החדש
+          </h3>
+          <p style={{ margin: 0, color: '#cbd5e1', fontSize: '1rem' }}>
+            שיחות מלאות ואמיתיות באיכות קול מתקדמת, אינטונציה טבעית והבנת הקשר בזמן אמת
+          </p>
+        </div>
+
+        <div className="recordings-grid" style={{ marginBottom: '56px' }}>
+          {nextGenRecordings.map((recording, index) => (
+            <AudioPlayer
+              key={`nextgen-${index}`}
+              title={recording.title}
+              description={recording.description}
+              audioSrc={recording.audioSrc}
+              badge={recording.badge}
+              tags={recording.tags}
+              style={{ animationDelay: `${index * 0.1 + 0.2}s` }}
+              onTrackPlay={handleTrackPlay}
+            />
+          ))}
+        </div>
+
+        <h3 style={{
+          textAlign: 'center',
+          fontSize: '1.35rem',
+          fontWeight: 700,
+          color: '#e2e8f0',
+          margin: '0 0 28px'
+        }}>
+          הקלטות נוספות במגוון תחומים
+        </h3>
+
         <div className="recordings-grid">
           {recordings.map((recording, index) => (
             <AudioPlayer
