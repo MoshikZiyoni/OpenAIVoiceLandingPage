@@ -1,25 +1,21 @@
 import React from 'react';
 import {
-  ShieldCheck,
   BarChart3,
   CheckCircle2,
-  AlertTriangle,
   ArrowLeft,
   PhoneCall,
-  Building2,
-  Clock,
-  TrendingUp
+  Building2
 } from 'lucide-react';
 
 const KPI_TILES = [
   {
-    value: '11,400+',
+    value: '11,000+',
     label: 'שיחות ייצור מאומתות',
-    sub: '12,800+ דקות שיחה פעילות במוקדים אמיתיים',
+    sub: 'אלפי שעות דיבור במוקדים וארגונים פעילים בישראל',
     accent: 'gold'
   },
   {
-    value: '45.3%',
+    value: '45%+',
     label: 'שיחות מחוץ לשעות המוקד',
     sub: 'ערבים וסופ״ש שנענו מיד במקום לאבד לקוחות',
     accent: 'teal'
@@ -27,57 +23,57 @@ const KPI_TILES = [
   {
     value: '100%',
     label: 'בקרת איכות ורגולציה (QA)',
-    sub: 'בדיקת 11 נקודות בכל שיחה — לעומת 1%–2% במוקד אנושי',
+    sub: 'ביקורת אוטומטית לכל שיחה — לעומת 1%–2% במוקד אנושי',
     accent: 'green'
   },
   {
-    value: '₪150K+',
-    label: 'עלות שנתית של משרת מוקד',
-    sub: '₪12K–₪14K/חודש עלות מעביד למשמרת אחת בלבד',
+    value: '₪12K–₪14K',
+    label: 'עלות מעביד חודשית לנציג',
+    sub: '₪150K+ בשנה למשמרת אחת — לעומת חיסכון של עשרות אחוזים עם Bot 10',
     accent: 'amber'
   }
 ];
 
 const CASE_STUDIES = [
   {
-    company: 'בשביל הזהב',
-    sector: 'תיירות וקרוזים · שיחות נכנסות 24/7',
-    metric: '6,397',
-    metricLabel: 'שיחות נכנסות ב-7.5 חודשים (99.6% השלמה)',
+    company: 'חברת תיירות וקרוזים מובילה',
+    sector: 'מוקד שיחות נכנסות 24/7',
+    metric: '6,000+',
+    metricLabel: 'שיחות נכנסות בחצי שנה+ (מעל 99% השלמה)',
     description:
-      'עד 1,219 שיחות בחודש שיא (יוני–אוגוסט מעל 1,000 בחודש) ו-3,642 לקוחות ייחודיים. 45.3% מהשיחות (2,896 שיחות) נענו מחוץ לשעות המוקד — ערבים, שישי-שבת ובוקר מוקדם.',
+      'מעל 45% מהפניות נענו מחוץ לשעות הפעילות (ערבים וסופ״ש) ללא המתנה. הסוכן הקולי שולף מידע בזמן אמת מקטלוג טיולים חי, מתאים מסלולים ושולח הצעות ישירות לוואטסאפ.',
     highlights: [
-      'שליפה חיה מתוך קטלוג של 152 טיולים וקרוזים',
-      'סנכרון מלא מול Monday.com ושליחת מסלול בוואטסאפ',
-      'הקלטה, תמלול ודוח מרוכז לנציגי המכירות'
+      'שליפה חיה מתוך מאגר טיולים וקרוזים מתעדכן',
+      'סנכרון אוטומטי מלא למערכת ניהול הלידים ולוואטסאפ',
+      'הקלטה, תמלול ודוח מרוכז לצוותי המכירות'
     ],
     accent: 'teal'
   },
   {
-    company: 'ניוקום',
-    sector: 'ביטוח ורגולציה · יוצאות + נכנסות + Follow-Up',
-    metric: '~900',
-    metricLabel: 'שיחות ביטוח אמיתיות · 100% ביקורת QA',
+    company: 'גוף מוביל בענף הביטוח והפיננסים',
+    sector: 'שיחות יוצאות, נכנסות, Follow-Up ו-QA',
+    metric: '100%',
+    metricLabel: 'בקרת איכות ורגולציה בכל שיחה',
     description:
-      'מערך מלא של שיחות יוצאות ונכנסות (815 יוצאות + 79 נכנסות) עם Follow-Up אוטומטי שמכבד שעות עסקים, שבתות וחגים — וביקורת ציות רגולטורית על כל שיחה ושיחה.',
+      'מערך משולב של שיחות יוצאות ונכנסות עם מנגנון Follow-Up אוטומטי המכבד שעות עסקים, שבתות וחגים — כולל אימות זהות לקוח, הצהרות בריאות וביקורת ציות אוטומטית מלאה.',
     highlights: [
-      'צ׳קליסט QA של 11 נקודות: ת״ז, הצהרת בריאות ואישור עסקה',
-      'חיוג חוזר חכם לשיחות ללא מענה או תפוס',
-      'גיבוי הקלטות מאובטח ב-S3 ודוחות HTML למנהלים'
+      'ביקורת QA אוטומטית על 100% מהשיחות לפי נהלי הארגון',
+      'חיוג חוזר חכם לשיחות ללא מענה או תפוס בשעות מותרות בלבד',
+      'גיבוי הקלטות מאובטח בענן מבודד ודוחות למנהלים'
     ],
     accent: 'green'
   },
   {
-    company: 'גפן ביטוחים',
-    sector: 'סוכנות ביטוח · מענה מיידי ללידים',
+    company: 'סוכנות ביטוח פעילה',
+    sector: 'מענה מיידי והמרת לידים 24/7',
     metric: '+35%',
     metricLabel: 'עלייה בסגירת פוליסות',
     description:
-      'עלייה מאומתת של 35% בסגירת פוליסות הודות למענה מיידי ללידים שהגיעו מחוץ לשעות הפעילות, סינון צרכים אוטומטי והעברת לקוחות בשלים ישירות לסוכנים.',
+      'עלייה מתועדת בסגירת פוליסות הודות למענה קולי מיידי ללידים שמגיעים מחוץ לשעות הפעילות, סינון צרכים אוטומטי והעברת לקוחות בשלים ישירות לסוכנים.',
     highlights: [
       'אפס המתנה ללידים שמגיעים בערב ובסופי שבוע',
-      'סינון ראשוני ואיסוף פרטים לפני חזרת הסוכן',
-      'הגדלת החזר ההשקעה (ROI) על תקציב השיווק'
+      'אימות נתונים וסינון מקדים לפני חזרת הסוכן',
+      'הגדלת החזר ההשקעה (ROI) על תקציבי השיווק'
     ],
     accent: 'gold'
   }
@@ -96,7 +92,7 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
             לא הבטחות במצגת — תוצאות שמנהלי מוקדים ומנכ״לים רואים בשורה התחתונה
           </h2>
           <p className="enterprise-subtitle">
-            הנתונים הבאים לקוחים ישירות ממערכות חיות של Bot 10 הפועלות היום בתיירות, ביטוח ומוקדי שירות — בשיחות נכנסות, שיחות יוצאות ומערכי Follow-Up אוטומטיים.
+            נתונים מצרפיים ממערכות חיות של Bot 10 הפועלות היום בתיירות, ביטוח ומוקדי שירות — בשיחות נכנסות, שיחות יוצאות ומערכי Follow-Up אוטומטיים.
           </p>
         </div>
 
@@ -115,76 +111,7 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
           ))}
         </div>
 
-        {/* Real Israeli Rep Cost Comparison Box */}
-        <div className="enterprise-cost-box scroll-reveal">
-          <div className="enterprise-cost-header">
-            <div className="enterprise-cost-pill">
-              <TrendingUp size={15} />
-              <span>השוואה כלכלית ריאלית לשוק הישראלי</span>
-            </div>
-            <h3 className="enterprise-cost-title">
-              החשבון האמיתי: כמה באמת עולה נציג מוקד היום בישראל?
-            </h3>
-          </div>
-
-          <div className="enterprise-cost-grid">
-            <div className="enterprise-cost-col human">
-              <div className="enterprise-cost-col-head">
-                <AlertTriangle size={20} className="cost-icon-warn" />
-                <span>נציג מוקד אנושי / מיקור חוץ (המצב הקיים)</span>
-              </div>
-              <div className="enterprise-cost-price warn">
-                ₪12,000–₪14,000 <small>/ חודש למשרה</small>
-              </div>
-              <div className="enterprise-cost-yearly">
-                ₪144,000–₪168,000 בשנה עלות מעביד מלאה למשמרת אחת בלבד
-              </div>
-              <ul className="enterprise-cost-list">
-                <li>
-                  <Clock size={16} className="cost-bullet-warn" />
-                  <span>שכר ברוטו + פנסיה/סוציאליות (~25–30%) + עמדה, טלפוניה, הכשרה ותחלופה</span>
-                </li>
-                <li>
-                  <Clock size={16} className="cost-bullet-warn" />
-                  <span>כיסוי 24/7 (ערבים + סופ״ש) עולה ₪35,000–₪50,000+ לחודש</span>
-                </li>
-                <li>
-                  <Clock size={16} className="cost-bullet-warn" />
-                  <span>שיחה אחת בכל רגע, תורים בשעות שיא ודגימת QA של 1%–2% בלבד</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="enterprise-cost-col bot10">
-              <div className="enterprise-cost-col-head">
-                <ShieldCheck size={20} className="cost-icon-good" />
-                <span>תשתית Bot 10 לארגונים (החלופה ההנדסית)</span>
-              </div>
-              <div className="enterprise-cost-price good">
-                חיסכון ₪120,000–₪220,000+ <small>/ שנה</small>
-              </div>
-              <div className="enterprise-cost-yearly good">
-                מול גיוס נציגים נוספים או מוקד מיקור חוץ בהיקף של 1,000+ שיחות בחודש
-              </div>
-              <ul className="enterprise-cost-list">
-                <li>
-                  <CheckCircle2 size={16} className="cost-bullet-good" />
-                  <span>מכסה את כל 45% השיחות מחוץ לשעות הפעילות + שיחות מקביליות ללא תור 24/7/365</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} className="cost-bullet-good" />
-                  <span>אינטגרציה דו-כיוונית ל-CRM/ERP + שיחות נכנסות, יוצאות ו-Follow-Up אוטומטי</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} className="cost-bullet-good" />
-                  <span>100% תמלול, הקלטה וביקורת רגולציה אוטומטית בכל שיחה ושיחה</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* 3 Verified Production Case Studies */}
+        {/* 3 NDA-Safe Anonymized Case Studies */}
         <div className="enterprise-cases-grid">
           {CASE_STUDIES.map((cs, idx) => (
             <article
@@ -220,7 +147,7 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
         </div>
 
         <p className="enterprise-footnote">
-          * הנתונים המספריים מבוססים על רשומות מערכות ייצור פעילות של Bot 10 (עד דצמבר 2026). הערכות החיסכון הכספי מחושבות לפי עלויות מעביד מקובלות לנציגי מוקד בישראל ובהתאם להיקף הפעילות.
+          * מטעמי סודיות עסקית (NDA), שמות לקוחות ונתונים מפורטים מוצגים בפגישת אפיון בלבד. נתוני הפעילות מבוססים על מערכות ייצור חיות של Bot 10.
         </p>
 
         {/* Bottom CTA Row */}
@@ -230,12 +157,12 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
             className="cta-button btn-shimmer enterprise-primary-cta"
             onClick={() => onOpenLeadModal && onOpenLeadModal('enterprise_impact_cta')}
           >
-            <span>תאמו פגישת אפיון ובניית מודל חיסכון לארגון שלכם</span>
+            <span>תאמו פגישת אפיון ובניית מודל חיסכון</span>
             <ArrowLeft size={19} />
           </button>
           <a href="#try-bot-live" className="cta-button-secondary enterprise-secondary-cta">
             <PhoneCall size={18} />
-            <span>או בדקו את המערכת בשיחה חיה עכשיו (30 שנ׳)</span>
+            <span>או בדקו את המערכת בשיחה חיה עכשיו</span>
           </a>
         </div>
       </div>

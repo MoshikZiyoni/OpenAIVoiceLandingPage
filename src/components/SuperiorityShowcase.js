@@ -30,7 +30,7 @@ const ENTERPRISE_PILLARS = [
     bullets: [
       'אימות זהות לקוח מאובטח בשיחה (ת״ז + תאריך לידה)',
       'ביקורת QA אוטומטית על 100% מהשיחות מול צ׳קליסט רגולטורי',
-      'הקלטות מוגנות בענן מבודד (S3) וגיבוי מסודר למנהלים',
+      'הקלטות ותיעוד מוגנים בענן מבודד וגיבוי מסודר למנהלים',
       'חוקיות קשיחה לשעות עסקים, שבתות וחגים ללא חריגות'
     ]
   },
@@ -66,7 +66,8 @@ const ENTERPRISE_PILLARS = [
 
 export default function SuperiorityShowcase({ onOpenLeadModal }) {
   return (
-    <section id="why-number-one" className="superiority-section" dir="rtl">
+    <section id="why-number-one" className="superiority-section" dir="rtl" style={{ position: 'relative' }}>
+      <span id="features" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }} />
       <div className="superiority-inner">
         <div className="superiority-header scroll-reveal">
           <div className="superiority-badge">

@@ -1447,25 +1447,46 @@ body {
 
 .sticky-mobile-bar-inner {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   max-width: 600px;
   margin: 0 auto;
 }
 
+.sticky-cta-bot {
+  flex: 1.4 1 0;
+  min-width: 0;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.38));
+  color: #ecfdf5;
+  border: 1.5px solid #10b981;
+  border-radius: 12px;
+  padding: 12px 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
 .sticky-cta-main {
-  flex: 2 1 0;
+  flex: 1.4 1 0;
   min-width: 0;
   background: linear-gradient(135deg, #f9bb2b 0%, #e0a31a 100%);
   color: #0b0f19;
   border: none;
   border-radius: 12px;
-  padding: 13px 12px;
-  font-size: 0.98rem;
+  padding: 12px 8px;
+  font-size: 0.88rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
   cursor: pointer;
   font-family: 'IBM Plex Sans Hebrew', sans-serif;
   box-shadow: 0 4px 15px rgba(249, 187, 43, 0.35);
@@ -1476,20 +1497,32 @@ body {
 }
 
 .sticky-cta-whatsapp {
-  flex: 1 1 0;
+  flex: 0.9 1 0;
   min-width: 0;
   background: #15803d;
   color: #ffffff;
   text-decoration: none;
   border-radius: 12px;
-  padding: 13px 8px;
-  font-size: 0.95rem;
+  padding: 12px 8px;
+  font-size: 0.86rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
   font-family: 'IBM Plex Sans Hebrew', sans-serif;
+}
+
+@media (max-width: 400px) {
+  .sticky-cta-whatsapp {
+    flex: 0 0 46px;
+    padding: 12px 0;
+  }
+
+  .sticky-wa-label {
+    display: none;
+  }
 }
 
 .sticky-wa-icon {
@@ -1955,25 +1988,72 @@ body {
 
 
 /* ==========================================================================
-   HOMEPAGE UPGRADE: LIVE BOT CALL WIDGET, SPEED STRIP & SUPERIORITY SHOWCASE
+   HOMEPAGE UPGRADE: LIVE BOT CALL WIDGET, SPEED STRIP, FLOATING DOCK & SHOWCASE
    ========================================================================== */
 
-.nav-live-bot-pill {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(249, 187, 43, 0.18)) !important;
-  border: 1px solid rgba(16, 185, 129, 0.55) !important;
-  color: #fefef9 !important;
-  padding: 7px 14px !important;
-  border-radius: 999px !important;
-  font-weight: 800 !important;
+.floating-bot-cta {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+  color: #ecfdf5;
+  border: 1.5px solid #34d399;
+  padding: 12px 22px;
+  border-radius: 50px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 18px rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.98rem;
   white-space: nowrap;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.nav-live-bot-pill:hover {
-  transform: translateY(-1px);
-  border-color: #f9bb2b !important;
-  box-shadow: 0 0 24px rgba(249, 187, 43, 0.35);
+.floating-bot-cta:hover {
+  transform: scale(1.05);
+  border-color: #f9bb2b;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 24px rgba(52, 211, 153, 0.55);
+}
+
+.floating-bot-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  animation: liveBotPulseDot 1.8s infinite;
+  flex-shrink: 0;
+}
+
+.recordings-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.recordings-expand-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(249, 187, 43, 0.45);
+  color: #f9bb2b;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.recordings-expand-btn:hover {
+  background: rgba(249, 187, 43, 0.14);
+  border-color: #f9bb2b;
+  transform: translateY(-2px);
+}
+
+.demo-video-compact {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Hero Speed / Emotion Strip */
@@ -2022,7 +2102,7 @@ body {
 
 /* Live Bot Outbound Call Widget */
 .live-bot-section {
-  padding: 50px 20px 40px;
+  padding: 36px 20px 30px;
   max-width: 960px;
   margin: 0 auto;
   position: relative;
@@ -2535,7 +2615,7 @@ body {
 
 /* Superiority Showcase (Sub-Second Speed & Human Emotions) */
 .superiority-section {
-  padding: 70px 20px 60px;
+  padding: 52px 20px 44px;
   max-width: 1200px;
   margin: 0 auto;
   position: relative;
@@ -2885,7 +2965,7 @@ body {
 
 /* Enterprise Impact & Verified Production Proof Section */
 .enterprise-impact-section {
-  padding: 72px 20px 64px;
+  padding: 52px 20px 44px;
   max-width: 1240px;
   margin: 0 auto;
   position: relative;
@@ -2979,124 +3059,6 @@ body {
   color: #94a3b8;
   line-height: 1.45;
 }
-
-/* Real Israeli Rep Cost Comparison Box */
-.enterprise-cost-box {
-  background: linear-gradient(155deg, rgba(12, 20, 42, 0.92), rgba(7, 12, 26, 0.96));
-  border: 1.5px solid rgba(249, 187, 43, 0.3);
-  border-radius: 26px;
-  padding: 34px 28px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-}
-
-.enterprise-cost-header {
-  text-align: center;
-  margin-bottom: 26px;
-}
-
-.enterprise-cost-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 15px;
-  border-radius: 999px;
-  background: rgba(249, 187, 43, 0.14);
-  border: 1px solid rgba(249, 187, 43, 0.38);
-  color: #f9bb2b;
-  font-size: 0.84rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.enterprise-cost-title {
-  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
-  font-weight: 800;
-  color: #fefef9;
-  margin: 0;
-}
-
-.enterprise-cost-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.enterprise-cost-col {
-  border-radius: 20px;
-  padding: 24px 22px;
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.enterprise-cost-col.human {
-  background: rgba(239, 68, 68, 0.07);
-  border: 1px solid rgba(248, 113, 113, 0.32);
-}
-
-.enterprise-cost-col.bot10 {
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(52, 211, 153, 0.38);
-}
-
-.enterprise-cost-col-head {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 1rem;
-  font-weight: 800;
-  color: #fefef9;
-}
-
-.cost-icon-warn { color: #f87171; flex-shrink: 0; }
-.cost-icon-good { color: #34d399; flex-shrink: 0; }
-
-.enterprise-cost-price {
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-.enterprise-cost-price small {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #cbd5e1;
-}
-
-.enterprise-cost-price.warn { color: #fca5a5; }
-.enterprise-cost-price.good { color: #6ee7b7; }
-
-.enterprise-cost-yearly {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #fecaca;
-}
-
-.enterprise-cost-yearly.good {
-  color: #a7f3d0;
-}
-
-.enterprise-cost-list {
-  list-style: none;
-  padding: 0;
-  margin: 4px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.enterprise-cost-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 0.92rem;
-  color: #e2e8f0;
-  line-height: 1.5;
-}
-
-.cost-bullet-warn { color: #f87171; flex-shrink: 0; margin-top: 3px; }
-.cost-bullet-good { color: #34d399; flex-shrink: 0; margin-top: 3px; }
 
 /* 3 Verified Case Study Cards */
 .enterprise-cases-grid {
@@ -3443,28 +3405,16 @@ body {
   .superiority-enterprise-grid {
     grid-template-columns: 1fr;
   }
-
-  .enterprise-cost-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 768px) {
   .enterprise-impact-section {
-    padding: 48px 14px 44px;
+    padding: 40px 14px 36px;
   }
 
   .enterprise-kpi-grid {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-
-  .enterprise-cost-box {
-    padding: 24px 16px;
-  }
-
-  .enterprise-cost-col {
-    padding: 20px 16px;
   }
 
   .enterprise-primary-cta,

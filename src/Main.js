@@ -11,7 +11,7 @@ import IndustrySolutions from './components/IndustrySolutions';
 import LiveBotCallWidget from './components/LiveBotCallWidget';
 import SuperiorityShowcase from './components/SuperiorityShowcase';
 import EnterpriseImpactSection from './components/EnterpriseImpactSection';
-import { Phone, Database, Play, Pause, Mail, MessageSquare, Star, Users, BarChart3, Clock, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, Linkedin, ShieldCheck, Cpu, TrendingUp } from 'lucide-react';
+import { Phone, Play, Pause, Mail, BarChart3, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Import audio files
@@ -31,12 +31,10 @@ import nextgenTravel from './nextgen_travel_cruise.mp3?url';
 import nextgenInsurance from './nextgen_insurance_verification.mp3?url';
 //Import Images
 import updatedLogo from './new_logo_white.webp?url';
-import power from './power.webp';
 import how_it from './how_it.webp'
 import record_image from './recored_image.webp'
 import other_logo from './other_logo.webp'
 import qa_logo from './qa.webp'
-import leaveDetailes from './leave_details.webp'
 import bshvilLogo from './bshvilLogo.webp'
 import dashboardPreview from './dashboardPreview.webp'
 import combinedDashboard from './combined_dashboard.webp'
@@ -476,7 +474,7 @@ const CustomStyles = () => (
       top: 0;
       left: 0;
       width: 100%;
-      padding: 16px 40px;
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -492,7 +490,7 @@ const CustomStyles = () => (
       -webkit-backdrop-filter: blur(20px);
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 10px 40px;
+      padding: 10px 28px;
     }
     
     .header-logo {
@@ -505,16 +503,24 @@ const CustomStyles = () => (
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      align-items: center;
+      gap: 18px;
       list-style: none;
       direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      flex-shrink: 0;
     }
 
     .nav-links a {
-      color: rgba(254, 254, 249, 0.7);
+      color: rgba(254, 254, 249, 0.78);
       text-decoration: none;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.94rem;
+      white-space: nowrap;
       position: relative;
       transition: color 0.3s ease;
       letter-spacing: -0.01em;
@@ -602,7 +608,7 @@ const CustomStyles = () => (
        ======================================== */
     .hero-section {
       color: #fefef9;
-      padding: 160px 20px 100px;
+      padding: 125px 20px 56px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -790,14 +796,14 @@ const CustomStyles = () => (
        SECTIONS
        ======================================== */
     .section {
-      padding: 120px 20px;
+      padding: 64px 20px;
       max-width: 1200px;
       margin: 0 auto;
       position: relative;
     }
 
     .section-full-width {
-      padding: 120px 0;
+      padding: 64px 0;
       width: 100%;
       position: relative;
     }
@@ -1820,7 +1826,7 @@ const CustomStyles = () => (
     /* ========================================
        MOBILE NAV / RESPONSIVE
        ======================================== */
-    @media (max-width: 992px) {
+    @media (max-width: 1140px) {
         .nav-links {
             position: fixed;
             top: 0;
@@ -3613,6 +3619,7 @@ export default function LandingPage() {
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [calculatorData, setCalculatorData] = useState(null);
   const [listenedRecordings, setListenedRecordings] = useState([]);
+  const [showAllRecordings, setShowAllRecordings] = useState(false);
 
   const handleTrackPlay = (title) => {
     setListenedRecordings(prev => prev.includes(title) ? prev : [...prev, title]);
@@ -3726,41 +3733,8 @@ export default function LandingPage() {
 
   // Set document title for SEO
   useEffect(() => {
-    document.title = 'Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף';
+    document.title = 'Bot 10 | סוכן קולי AI בעברית ובוט קולי לארגונים ועסקים 24/7 — מענה קולי חכם';
   }, []);
-
-  const features = [
-    {
-      icon: Clock,
-      title: "מהירות < 1 שניה ואנושיות — כסטנדרט בסיס",
-      description: "תגובה בזמן אמת (0.5–0.8 שנ׳), רגשות, צחוקים, נשימות וטיפול בקטיעות (Barge-In). מבחינתנו ב-2027 זה הבייסיק — ומשם מתחיל היתרון הארגוני."
-    },
-    {
-      icon: ShieldCheck,
-      title: "אבטחת מידע, אימות זהות ו-100% בקרת איכות (QA)",
-      description: "אימות ת״ז ותאריך לידה בשיחה, ביקורת QA אוטומטית על 100% מהשיחות מול צ׳קליסט רגולטורי, הקלטות מוגנות ב-S3 וחוקיות קשיחה לשבתות וחגים."
-    },
-    {
-      icon: RefreshCw,
-      title: "שיחות נכנסות, יוצאות ומערך Follow-Up חכם",
-      description: "ניהול מלא של כל ערוצי השיחה — מענה מיידי לנכנסות, חיוג יוצא אוטומטי ו-Follow-Up שמכבד שעות עסקים עד שהלקוח עונה."
-    },
-    {
-      icon: Cpu,
-      title: "הנדסה מותאמת לתהליכי הליבה (ERP / CRM / מרכזייה)",
-      description: "לא מוצר מדף גנרי. צוות המייסדים ההנדסי תופר חיבורים דו-כיווניים ל-Priority, Salesforce, Monday, Fireberry, קטלוגים חיים ו-API פנימי."
-    },
-    {
-      icon: TrendingUp,
-      title: "יעילות 1:10 וכיסוי מלא של 45% השיחות מחוץ לשעות",
-      description: "הורדת עומסים משעות שיא, מענה מיידי ל-45.3% מהפניות שמגיעות בערבים ובסופ״ש, וחיסכון ישיר של מאות אלפי שקלים בעלויות מוקד ומיקור חוץ."
-    },
-    {
-      icon: BarChart3,
-      title: "דשבורד ניהול, ציוני AI לכל שיחה ודוחות אקסל",
-      description: "שליטה מלאה למנכ״לים ומנהלי מוקדים: ציון איכות אוטומטי (0–100) וסנטימנט לכל שיחה, האזנה בלחיצה, התראות חריגה וייצוא מלא לאקסל."
-    }
-  ];
 
   const howItWorksSteps = [
     {
@@ -3913,11 +3887,11 @@ export default function LandingPage() {
   const faqData = [
     {
       question: "איך Bot 10 מטפל באבטחת מידע, פרטיות ורגולציה בארגונים גדולים?",
-      answer: "המערכת נבנית מראש לסטנדרט ארגוני: אימות זהות לקוח מאובטח בשיחה (תעודת זהות + תאריך לידה), ביקורת QA רגולטורית אוטומטית על 100% מהשיחות מול צ׳קליסט מוגדר (כמו הצהרות בריאות ואישורי עסקה), גיבוי הקלטות מאובטח בענן מבודד (S3) וחוקיות קשיחה לשעות פעילות, שבתות וחגים."
+      answer: "המערכת נבנית מראש לסטנדרט ארגוני: אימות זהות לקוח מאובטח בשיחה (תעודת זהות + תאריך לידה), ביקורת QA רגולטורית אוטומטית על 100% מהשיחות מול צ׳קליסט מוגדר (כמו הצהרות בריאות ואישורי עסקה), גיבוי הקלטות מאובטח בענן מבודד וחוקיות קשיחה לשעות פעילות, שבתות וחגים."
     },
     {
       question: "במה Bot 10 שונה מבוטים זולים או מוצרי מדף אחרים בשוק?",
-      answer: "בוטי מדף מתחרים רק על מהירות או מחיר נמוך לעסקים קטנים. אצלנו מהירות תגובה של פחות משנייה ורגש אנושי הם רק הבסיס של 2027. ההבדל האמיתי הוא בהנדסה מותאמת אישית על ידי המייסדים (ניסיון Fortune-500 ו-NLP), חיבור עמוק ל-ERP/CRM/מרכזייה ו-API פנימי, בקרת איכות של 100% ותוצאות עסקיות מאומתות ביותר מ-11,400 שיחות ייצור."
+      answer: "בוטי מדף מתחרים רק על מהירות או מחיר נמוך לעסקים קטנים. אצלנו מהירות תגובה של פחות משנייה ורגש אנושי הם רק הבסיס של 2027. ההבדל האמיתי הוא בהנדסה מותאמת אישית על ידי המייסדים (ניסיון Fortune-500 ו-NLP), חיבור עמוק ל-ERP/CRM/מרכזייה ו-API פנימי, בקרת איכות של 100% ותוצאות מאומתות ביותר מ-11,000 שיחות ייצור."
     },
     {
       question: "כמה מהר הבוט עונה בשיחה? האם יש דיליי כמו בבוטים אחרים?",
@@ -3925,43 +3899,19 @@ export default function LandingPage() {
     },
     {
       question: "האם הבוט באמת מביע רגשות ונשמע כמו בן אדם?",
-      answer: "כן! הבוט שלנו תומך ברגשות, צחוקים, נשימות טבעיות, היסוסים ספונטניים ואינטונציה חיה בעברית מדוברת. הוא לא מקריא טקסט מונוטוני, אלא מתאים את הטון והקצב ללקוח ומתנהג ממש כמו נציג אנושי מוביל. אפשר לנסות את זה בעצמכם למעלה בכפתור 'דברו עם הבוט'."
+      answer: "כן! הבוט שלנו תומך ברגשות, צחוקים, נשימות טבעיות, היסוסים ספונטניים ואינטונציה חיה בעברית מדוברת. הוא לא מקריא טקסט מונוטוני, אלא מתאים את הטון והקצב ללקוח ומתנהג ממש כמו נציג אנושי מוביל. אפשר לנסות את זה בעצמכם בכפתור 'דברו עם הבוט' בתחתית המסך."
     },
     {
       question: "האם ניתן להשתמש בקול שלי או של נציג מהעסק (שכפול קול)?",
-      answer: "בהחלט! אנו מתמחים בטכנולוגיית שכפול קול (Voice Cloning) מתקדמת ביותר ברמה בינלאומית. נוכל לדגום את הקול שלכם או של נציג מטעמכם, ולהטמיע אותו בבוט כך שהלקוחות שלכם ישמעו אתכם ישירות – בטבעיות, חום ורהיטות מושלמת (שמעו את הדוגמה הראשית שלנו בהקלטות למעלה!)."
+      answer: "בהחלט! אנו מתמחים בטכנולוגיית שכפול קול (Voice Cloning) מתקדמת ביותר ברמה בינלאומית. נוכל לדגום את הקול שלכם או של נציג מטעמכם, ולהטמיע אותו בבוט כך שהלקוחות שלכם ישמעו אתכם ישירות – בטבעיות, חום ורהיטות מושלמת."
     },
     {
-      question: "איך הבוט יודע לענות על העסק הספציפי שלי?",
-      answer: "אנו מבצעים אפיון מעמיק ומלמדים את הבוט על העסק שלכם ואת המטרה שלכם. הבוט יכול להתחבר למאגרי מידע שלכם, כך שהוא עונה מתוך מידע אמיתי של העסק."
-    },
-    {
-      question: "מה קורה אם הלקוח מבקש לדבר עם נציג אמיתי?",
-      answer: "כחלק מהשירות, הבוט יאומן לתאם שיחה חוזרת עם הליד שלכם. המטרה היא לעבוד בשילוב, לא להחליף לגמרי את האנשים."
+      question: "האם אתם מתחברים ל-CRM, ERP ולמרכזייה הקיימת בארגון?",
+      answer: "כן. Bot 10 מתממשק דו-כיוונית למרכזיות טלפוניה, בסיסי נתונים, מערכות CRM ו-ERP מובילות (Priority, Salesforce, Monday, HubSpot, Fireberry) ו-API פנימי מותאם."
     },
     {
       question: "תוך כמה זמן אפשר להפעיל את העוזר הקולי?",
-      answer: "תהליך ההטמעה משתנה בהתאם למורכבות הבוט ולמשך זמן סביבת הטסטים. ככל שנרצה שהוא יעבוד באופן 'מושלם' יותר, משך ההטמעה יהיה ארוך יותר. ברוב המקרים, שבועיים הטמעה ואתם באוויר!"
-    },
-    {
-      question: "האם אתם מתחברים ל-CRM?",
-      answer: "כמובן, נוכל להתחבר לבסיסי מידע ומערכות ניהול לקוחות אשר יש להן יכולות התממשקות."
-    },
-    {
-      question: "האם ניתן לשנות חבילה במהלך השירות?",
-      answer: "וודאי, נתאם אתכם פגישת אפיון וכל ההתאמות הנדרשות יבוצעו כנדרש."
-    },
-    {
-      question: "האם ניתן לרכוש דקות שיחה נוספות?",
-      answer: "אכן כן! במידה ונגמרו לכם דקות השיחה ניתן לרכוש דקות בתוספת תשלום יחסית למספר הדקות."
-    },
-    {
-      question: "האם ניתן לרכוש מספר נוסף כדי ששיחות יתבצעו במקביל?",
-      answer: "בהחלט. ניתן לרכוש כמות מספרים כנדרש ולחברה אל אותו הבוט שכבר הטמענו."
-    },
-    {
-      question: "במידה ואני עסק של אדם אחד, איזה סוג חבילה הכי מתאימה לי?",
-      answer: "בהתאם לכך, מומלץ להתחיל מהחבילה הבסיסית וללמוד ממנה את קצב גדילת הלידים ויכולת התפוקה שלך לעמוד בהם. במידה ותצטרך, תמיד נוכל לשנות עבורך חבילה."
+      answer: "תהליך ההטמעה משתנה בהתאם למורכבות התהליכים ולבדיקות האיכות והציות. ברוב המקרים, תוך כשבועיים של אפיון, חיבורים וטסטים — המערכת עולה לאוויר בצורה מדויקת ומבוקרת."
     }
   ];
 
@@ -3985,9 +3935,9 @@ export default function LandingPage() {
   return (
     <div style={{ fontFamily: "'IBM Plex Sans Hebrew', sans-serif", direction: 'rtl', position: 'relative' }}>
       <Helmet>
-        <title>Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף</title>
-        <meta name="description" content="לא רק הכי מהיר (&lt; 1 שניה) והכי אנושי — תשתית AI קולית לארגונים ומוקדים בישראל. מעל 11,400 שיחות ייצור מאומתות, 100% בקרת רגולציה (QA), חיבור מלא ל-CRM/ERP וחיסכון של מאות אלפי שקלים בעלויות מוקד." />
-        <meta name="keywords" content="תשתית AI קולית לארגונים, סוכן קולי AI למוקדים, בוט קולי לעסקים וארגונים, מענה טלפוני אוטומטי, בקרת איכות QA אוטומטית, אימות זהות לקוח, שכפול קול אישי, Voice Cloning בעברית, סינון לידים טלפוני, בוט שיחות יוצאות, Follow-Up אוטומטי, סנכרון CRM ERP" />
+        <title>Bot 10 | סוכן קולי AI בעברית ובוט קולי לארגונים ועסקים 24/7 — מענה קולי חכם</title>
+        <meta name="description" content="מחפשים סוכן קולי AI בעברית או בוט קולי לארגון ולמוקד? Bot 10 מספק מענה טלפוני אוטומטי 24/7, מזכירה קולית, שיחות יוצאות ו-Follow-Up, אבטחת מידע, 100% בקרת איכות וחיבור ל-CRM/ERP — מהירות מתחת לשנייה וקול אנושי כסטנדרט." />
+        <meta name="keywords" content="סוכן קולי AI, סוכן קולי בעברית, בוט קולי, בוט קולי בעברית, מזכירה קולית AI, מענה טלפוני אוטומטי, בוט מכירות, סוכן קולי לעסק, סוכן קולי למרכזיה, מענה קולי AI, נציג וירטואלי, בוט שירות לקוחות, Bot 10" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <link rel="canonical" href="https://bot-10.com/" />
@@ -3995,18 +3945,18 @@ export default function LandingPage() {
         <link rel="alternate" hrefLang="en" href="https://bot-10.com/en" />
         <link rel="alternate" hrefLang="es" href="https://bot-10.com/es" />
         <link rel="alternate" hrefLang="x-default" href="https://bot-10.com/" />
-        <meta property="og:title" content="Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף" />
-        <meta property="og:description" content="מעל 11,400 שיחות ייצור מאומתות, 100% בקרת רגולציה (QA), חיבור מלא ל-CRM/ERP, מהירות מתחת לשנייה ורגש אנושי כסטנדרט בסיס של 2027." />
+        <meta property="og:title" content="Bot 10 | סוכן קולי AI בעברית ובוט קולי לארגונים ועסקים 24/7 — מענה קולי חכם" />
+        <meta property="og:description" content="מחפשים סוכן קולי AI בעברית או בוט קולי לארגון ולמוקד? מענה טלפוני אוטומטי 24/7, 100% בקרת איכות ורגולציה, חיבור מלא ל-CRM/ERP ומהירות מתחת לשנייה כסטנדרט." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://bot-10.com/" />
         <meta property="og:image" content="https://bot-10.com/logo-og.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="he_IL" />
-        <meta property="og:site_name" content="Bot 10 - תשתיות AI קוליות לארגונים ומוקדים" />
+        <meta property="og:site_name" content="Bot 10 - סוכן קולי AI ובוט קולי לארגונים ועסקים" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף" />
-        <meta name="twitter:description" content="מעל 11,400 שיחות ייצור מאומתות, 100% בקרת רגולציה (QA) וחיבור מלא ל-CRM/ERP — מהירות ואנושיות זה רק הבסיס של 2027." />
+        <meta name="twitter:title" content="Bot 10 | סוכן קולי AI בעברית ובוט קולי לארגונים ועסקים 24/7 — מענה קולי חכם" />
+        <meta name="twitter:description" content="סוכן קולי AI בעברית ובוט קולי לארגונים ועסקים: מענה טלפוני אוטומטי 24/7, 100% בקרת איכות וחיבור ל-CRM/ERP." />
         <meta name="twitter:image" content="https://bot-10.com/logo-og.jpg" />
       </Helmet>
 
@@ -4081,8 +4031,7 @@ export default function LandingPage() {
         </div>
         <nav>
           <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
-            <li><a href="#try-bot-live" className="nav-live-bot-pill" onClick={() => setIsMenuOpen(false)}>📞 דברו עם הבוט</a></li>
-            <li><a href="#enterprise-impact" onClick={() => setIsMenuOpen(false)}>תוצאות ומספרים</a></li>
+            <li><a href="#enterprise-impact" onClick={() => setIsMenuOpen(false)}>תוצאות</a></li>
             <li className="nav-dropdown">
               <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 פתרונות לפי ענף ▾
@@ -4095,12 +4044,10 @@ export default function LandingPage() {
                 <li><Link to="/outbound-sales">מוקד מכירות ושיחות יוצאות</Link></li>
               </ul>
             </li>
-            <li><a href="#why-number-one" onClick={() => setIsMenuOpen(false)}>יתרון ארגוני</a></li>
-            <li><a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>איך זה עובד?</a></li>
-            <li><a href="#recordings" onClick={() => setIsMenuOpen(false)}>דוגמאות קוליות</a></li>
+            <li><a href="#why-number-one" onClick={() => setIsMenuOpen(false)}>יתרונות</a></li>
+            <li><a href="#recordings" onClick={() => setIsMenuOpen(false)}>הקלטות</a></li>
             <li><Link to="/roi-calculator" onClick={() => setIsMenuOpen(false)}>מחשבון ROI</Link></li>
-            <li><a href="#pricing" onClick={() => setIsMenuOpen(false)}>חבילות ומחירים</a></li>
-            <li><a href="#faq" onClick={() => setIsMenuOpen(false)}>שאלות ותשובות</a></li>
+            <li><a href="#pricing" onClick={() => setIsMenuOpen(false)}>חבילות</a></li>
             <li><Link to="/blog" onClick={() => setIsMenuOpen(false)}>בלוג AI</Link></li>
             <li style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
               <Link
@@ -4110,11 +4057,11 @@ export default function LandingPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  padding: '6px 12px',
+                  padding: '5px 10px',
                   borderRadius: '999px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
                   background: 'rgba(255, 255, 255, 0.06)',
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
                   fontWeight: 700
                 }}
                 title="Switch to English"
@@ -4127,11 +4074,11 @@ export default function LandingPage() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  padding: '6px 12px',
+                  padding: '5px 10px',
                   borderRadius: '999px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
                   background: 'rgba(255, 255, 255, 0.06)',
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
                   fontWeight: 700
                 }}
                 title="Cambiar a Español"
@@ -4139,7 +4086,7 @@ export default function LandingPage() {
                 ES
               </Link>
             </li>
-            <li><a href="#contact" className="nav-cta-highlight" onClick={() => setIsMenuOpen(false)}>צור קשר <Mail size={16} /></a></li>
+            <li><a href="#contact" className="nav-cta-highlight" onClick={() => setIsMenuOpen(false)}>צור קשר <Mail size={15} /></a></li>
           </ul>
         </nav>
         <button
@@ -4164,9 +4111,9 @@ export default function LandingPage() {
               <span>🛡️ תשתית AI קולית לארגונים ומוקדים • מהירות &lt; 1 שנ׳ ואנושיות מלאה כסטנדרט בסיס • התאמה הנדסית מלאה</span>
             </div>
             <img src={updatedLogo} alt="Bot 10 - תשתית AI קולית לארגונים ומוקדים בעברית 24/7" className="logo-image" width={400} height={566} style={{ width: 'auto', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} fetchPriority="high" />
-            <h1 className="main-title">לא רק הכי מהיר והכי אנושי — תשתית AI קולית שתפורה לתהליכים, לאבטחה ולתוצאות של הארגון שלך</h1>
+            <h1 className="main-title">סוכן קולי AI לארגונים ועסקים: לא רק הכי מהיר והכי אנושי — תשתית שתפורה לתהליכים, לאבטחה ולתוצאות שלך</h1>
             <p className="subtitle">
-              מהירות תגובה של פחות משנייה וקול אנושי עם רגשות? מבחינתנו ב-2027 זה הבייסיק. היתרון של Bot 10 הוא בהבנה עסקית, הנדסה מותאמת לתהליכי הליבה שלכם (CRM, ERP ומרכזיות), אבטחת מידע ו-100% בקרת איכות — וחיסכון מדיד של מאות אלפי שקלים בעלויות המוקד.
+              בוט קולי בעברית ומענה טלפוני אוטומטי 24/7 עם מהירות תגובה של פחות משנייה ורגשות אנושיים? מבחינתנו ב-2027 זה הבייסיק. היתרון של Bot 10 הוא בהנדסה מותאמת למרכזייה, ל-CRM ול-ERP, אבטחת מידע ו-100% בקרת איכות — וחיסכון מדיד בעלויות המוקד.
             </p>
             <div className="hero-speed-strip" aria-label="יתרונות מרכזיים של Bot 10">
               <div className="hero-speed-pill">
@@ -4174,8 +4121,8 @@ export default function LandingPage() {
                 <span className="hero-speed-pill-lbl">סטנדרט בסיס ב-2027 — ללא דיליי</span>
               </div>
               <div className="hero-speed-pill">
-                <span className="hero-speed-pill-val">📊 11,400+ שיחות ייצור</span>
-                <span className="hero-speed-pill-lbl">99.6% השלמה · 45% מחוץ לשעות המוקד</span>
+                <span className="hero-speed-pill-val">📊 11,000+ שיחות ייצור</span>
+                <span className="hero-speed-pill-lbl">99%+ השלמה · 45%+ מחוץ לשעות המוקד</span>
               </div>
               <div className="hero-speed-pill">
                 <span className="hero-speed-pill-val">🛡️ אבטחה + 100% QA</span>
@@ -4204,20 +4151,6 @@ export default function LandingPage() {
             {/* Above-the-fold Hero Audio Player */}
             <div id="hero-flagship-player" style={{ width: '100%' }}>
               <HeroAudioPlayer audioSrc={cloneVoice} onPlayTrack={handleTrackPlay} />
-            </div>
-
-            {/* Quick Hero Mini-Form */}
-            <div style={{ marginTop: '20px', width: '100%' }}>
-              <LeadCaptureForm
-                sourceSection="hero_mini_form"
-                selectedPlan={selectedPlan}
-                calculatorData={calculatorData}
-                listenedRecordings={listenedRecordings}
-                title="רוצים לבדוק איך Bot 10 יפתור עומסים ויחסוך עלויות בארגון שלכם?"
-                subtitle="השאירו פרטים לשיחת אפיון קצרה עם המייסדים — נבנה תסריט ראשוני ומודל חיסכון מותאם למוקד ולמערכות שלכם."
-                submitButtonText="תאמו לי שיחת אפיון והדגמה לארגון ←"
-                compact={true}
-              />
             </div>
           </div>
 
@@ -4314,41 +4247,62 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Enterprise Impact & Real Production Metrics */}
+      {/* Live Bot Outbound Call Widget (Telnyx Verify SMS OTP) */}
+      <LiveBotCallWidget onOpenLeadModal={(source) => handleOpenLeadModal(source)} />
+
+      {/* Enterprise Impact & NDA-Safe Anonymized Production Metrics */}
       <EnterpriseImpactSection onOpenLeadModal={handleOpenLeadModal} />
 
       {/* Two-Layer Superiority Showcase (2027 Baseline + Enterprise Security & Engineering) */}
       <SuperiorityShowcase onOpenLeadModal={handleOpenLeadModal} />
 
-      {/* Live Bot Outbound Call Widget (Telnyx Verify SMS OTP) */}
-      <LiveBotCallWidget onOpenLeadModal={(source) => handleOpenLeadModal(source)} />
-
-      {/* Features Section - Glassmorphism */}
-      <section id="features" className="section">
-        <h2 className="section-title scroll-reveal">למה Bot 10?</h2>
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={power} alt="למה לבחור ב-Bot 10? יתרונות העוזר הקולי שלנו" className='logo-image' style={{ maxHeight: '120px' }} loading="lazy" decoding="async" />
+      {/* Comparison Section */}
+      <section className="section comparison-section">
+        <h2 className="section-title scroll-reveal">השוואה שקופה: Bot 10 מול נציג אנושי ומתחרים</h2>
+        <div className="comparison-table-container">
+          <table className="comparison-table">
+            <thead>
+              <tr>
+                <th style={{ color: '#fefef9' }}>פרמטר</th>
+                <th style={{ background: 'rgba(255,255,255,0.08)', color: '#cbd5e1' }}>נציג מוקד אנושי</th>
+                <th style={{ background: 'rgba(239, 68, 68, 0.14)', color: '#fca5a5' }}>בוטים מתחרים (מוצר מדף)</th>
+                <th style={{ background: 'rgba(249, 187, 43, 0.2)', color: '#f9bb2b', border: '1px solid #f9bb2b' }}>Bot 10 🏆 (תשתית ארגונית)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisonData.map((row, index) => (
+                <tr key={index}>
+                  <td style={{ color: '#fefef9', fontWeight: 700 }}>{row.feature}</td>
+                  <td className="human-cell" style={{ color: '#cbd5e1', background: 'rgba(255,255,255,0.04)' }}>{row.human}</td>
+                  <td className="competitor-cell" style={{ color: '#fca5a5', background: 'rgba(239, 68, 68, 0.06)' }}>{row.competitor}</td>
+                  <td className="bot-cell" style={{ color: '#fefef9', background: 'rgba(249, 187, 43, 0.08)', fontWeight: 700 }}>{row.bot}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <div className="features-grid">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="feature-card glass-card scroll-reveal-scale"
-              data-delay={`${index * 0.1}`}
-            >
-              <div className="feature-icon">
-                <feature.icon size={36} />
-              </div>
-              <h3 className="feature-title">{feature.title}</h3>
-              <p className="feature-description">{feature.description}</p>
-            </div>
-          ))}
+        <div style={{ textAlign: 'center', margin: '28px 0 0', width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <span>רוצים לבדוק לפי הנתונים שלכם?</span>
+          <Link
+            to="/cost-calculator"
+            style={{
+              fontSize: '1rem',
+              fontWeight: '700',
+              color: '#f9bb2b',
+              textDecoration: 'none',
+              borderBottom: '2px solid #f9bb2b'
+            }}
+          >
+            חישוב ROI - כמה תחסכו בחודש?
+          </Link>
         </div>
-      </section>
+      </section >
 
-      {/* Dashboard Section - NEW */}
-      <section className="section" style={{ padding: '80px 20px', color: '#fff' }}>
+      {/* Interactive Savings / ROI Calculator Widget */}
+      <UpgradedRoiCalculator onCtaClick={handleCalculatorCta} />
+
+      {/* Dashboard & Control Section */}
+      <section className="section" style={{ color: '#fff' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <h2 className="section-title scroll-reveal" style={{ textAlign: 'center', marginBottom: '10px' }}>שליטה מלאה ומעקב חכם בידיים שלכם</h2>
           <p className="scroll-reveal" style={{ maxWidth: '750px', margin: '0 auto 50px', fontSize: '1.15rem', color: '#cbd5e1', textAlign: 'center', lineHeight: '1.7' }}>
@@ -4501,76 +4455,8 @@ export default function LandingPage() {
         </div>
       </section >
 
-      {/* Comparison Section */}
-      {/* Comparison Section */}
-      <section className="section comparison-section">
-        <h2 className="section-title scroll-reveal">השוואה שקופה: Bot 10 מול נציג אנושי ומתחרים</h2>
-        <div className="comparison-table-container">
-          <table className="comparison-table">
-            <thead>
-              <tr>
-                <th style={{ color: '#fefef9' }}>פרמטר</th>
-                <th style={{ background: 'rgba(255,255,255,0.08)', color: '#cbd5e1' }}>נציג מוקד אנושי</th>
-                <th style={{ background: 'rgba(239, 68, 68, 0.14)', color: '#fca5a5' }}>בוטים מתחרים (מוצר מדף)</th>
-                <th style={{ background: 'rgba(249, 187, 43, 0.2)', color: '#f9bb2b', border: '1px solid #f9bb2b' }}>Bot 10 🏆 (תשתית ארגונית)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparisonData.map((row, index) => (
-                <tr key={index}>
-                  <td style={{ color: '#fefef9', fontWeight: 700 }}>{row.feature}</td>
-                  <td className="human-cell" style={{ color: '#cbd5e1', background: 'rgba(255,255,255,0.04)' }}>{row.human}</td>
-                  <td className="competitor-cell" style={{ color: '#fca5a5', background: 'rgba(239, 68, 68, 0.06)' }}>{row.competitor}</td>
-                  <td className="bot-cell" style={{ color: '#fefef9', background: 'rgba(249, 187, 43, 0.08)', fontWeight: 700 }}>{row.bot}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div style={{ textAlign: 'center', margin: '40px 0', width: '100%', display: 'flex', justifyContent: 'center' }}>
-          נסו את המחשבון שלנו
-
-          <Link
-            to="/cost-calculator"
-            style={{
-              fontSize: '1rem',
-              fontWeight: '700',
-              color: '#f9bb2b',
-              textDecoration: 'none',
-              borderBottom: '2px solid #f9bb2b'
-            }}
-          >
-            🤔 חישוב ROI - כמה תחסכו בחודש?
-          </Link>
-        </div>
-      </section >
-
-      <section id="demo-video" className="section who-is-it-for-section">
-        <div className="content-wrapper">
-          <h2 className="section-title scroll-reveal" style={{ marginBottom: '30px' }}>סרטון לדוגמא</h2>
-          <div style={{ textAlign: 'center', margin: '40px 0', width: '100%', display: 'flex', justifyContent: 'center' }}>
-            <LiteYouTubeEmbed videoId="6nNhLIcDXA0" title="שיחה בלייב עם הסוכן הקולי של Bot 10 בשכפול קול אישי" />
-          </div>
-        </div>
-      </section >
-
-      {/* Interactive Savings / ROI Calculator Widget */}
-      <UpgradedRoiCalculator onCtaClick={handleCalculatorCta} />
-
-      {/* Who is it for Section */}
-      <section id="who-is-it-for" className="section who-is-it-for-section">
-        <div className="content-wrapper">
-          <h2 className="section-title scroll-reveal" style={{ marginBottom: '30px' }}>למי זה מתאים?</h2>
-          <Users size={80} className="section-icon" />
-          <p className="description">
-            הפתרון שלנו בנוי בראש ובראשונה עבור <span className="highlight">ארגונים גדולים, חברות ביטוח ופיננסים, רשתות תיירות ומוקדי שירות ומכירות</span> המטפלים במאות עד אלפי שיחות בחודש ודורשים <span className="highlight">אבטחה, התאמה הנדסית מלאה</span> וחיסכון אמיתי בעלויות המוקד.
-            בנוסף, אנו מלווים גם <span className="highlight">עסקים צומחים עתירי פניות</span> שרוצים לוודא שאף <span className="highlight">לקוח פוטנציאלי</span> לא נשאר ללא מענה.
-          </p>
-        </div>
-      </section>
-
       {/* Scenario Flow Diagram Section */}
-      <section className="section scroll-reveal" style={{ padding: '60px 20px' }}>
+      <section className="section scroll-reveal" style={{ padding: '56px 20px' }}>
         <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
           <h2 className="section-title">איך זה עובד בפועל? תרשים זרימה</h2>
           <p style={{ maxWidth: '700px', margin: '0 auto 30px', fontSize: '1.2rem', color: '#cbd5e1' }}>
@@ -4745,110 +4631,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Services Section (Moved above Pricing) */}
-      <section id="services" className="section" style={{ position: 'relative' }}>
-        <span id="solutions" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }}></span>
-        <div className="services-card-container" style={{
-          background: 'rgba(255, 255, 255, 0.05)',
-          backdropFilter: 'blur(10px)',
-          borderRadius: '30px',
-          padding: '60px 40px',
-          margin: '0 auto 60px',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.2)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          maxWidth: '1200px'
-        }}>
-          <h3 style={{
-            fontSize: '2.5rem',
-            fontWeight: '800',
-            textAlign: 'center',
-            marginBottom: '50px',
-            color: '#fefef9'
-          }}>
-            השירותים שלנו
-          </h3>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-            gap: '40px'
-          }}>
-            <div style={{ textAlign: 'center', padding: '10px' }}>
-              <div className="service-icon-hover" style={{
-                width: '80px', height: '80px', background: '#fef3c7', color: '#d97706',
-                borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px'
-              }}>
-                <Star size={40} />
-              </div>
-              <h4 style={{ fontSize: '1.3rem', fontWeight: '700', marginBottom: '10px', color: '#fefef9' }}>
-                הצעת מכירה / סינון לידים
-              </h4>
-              <p style={{ color: '#cbd5e1', lineHeight: '1.6' }}>
-                הבוט יבצע שיחות מכירה מקצועיות ויסנן לידים באיכות גבוהה עבורכם
-              </p>
-            </div>
-
-            <div style={{ textAlign: 'center', padding: '10px' }}>
-              <div className="service-icon-hover" style={{
-                width: '80px', height: '80px', background: '#dbeafe', color: '#2563eb',
-                borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px'
-              }}>
-                <Phone size={40} />
-              </div>
-              <h4 style={{ fontSize: '1.3rem', fontWeight: '700', marginBottom: '10px', color: '#fefef9' }}>
-                מזכירה קולית
-              </h4>
-              <p style={{ color: '#cbd5e1', lineHeight: '1.6' }}>
-                קביעת פגישות, העברת הודעות וטיפול בפניות בסיסיות של לקוחות
-              </p>
-            </div>
-
-            <div style={{ textAlign: 'center', padding: '10px' }}>
-              <div className="service-icon-hover" style={{
-                width: '80px', height: '80px', background: '#dcfce7', color: '#16a34a',
-                borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px'
-              }}>
-                <MessageSquare size={40} />
-              </div>
-              <h4 style={{ fontSize: '1.3rem', fontWeight: '700', marginBottom: '10px', color: '#fefef9' }}>
-                טיפול בהזמנות
-              </h4>
-              <p style={{ color: '#cbd5e1', lineHeight: '1.6' }}>
-                קבלת הזמנות מלקוחות, רישום פרטים והעברה למערכות הרלוונטיות
-              </p>
-            </div>
-
-            <div style={{ textAlign: 'center', padding: '10px' }}>
-              <div className="service-icon-hover" style={{
-                width: '80px', height: '80px', background: '#f3e8ff', color: '#9333ea',
-                borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px'
-              }}>
-                <Database size={40} />
-              </div>
-              <h4 style={{ fontSize: '1.3rem', fontWeight: '700', marginBottom: '10px', color: '#fefef9' }}>
-                איסוף דאטה
-              </h4>
-              <p style={{ color: '#cbd5e1', lineHeight: '1.6' }}>
-                איסוף נתונים מלקוחות לפי הצרכים שלכם - מבסיסי ועד מפורט
-              </p>
-            </div>
-
-            <div>
-              <a href='#contact' >
-                <img src={leaveDetailes} alt="השאר פרטים" className="leave-details-img" loading="lazy" decoding="async" />
-              </a>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Integrations Section */}
       <section className="section">
-        <h2 className="section-title scroll-reveal" style={{ fontSize: '2.5rem' }}>
-          מתממשק לכלים שאתם אוהבים
+        <h2 className="section-title scroll-reveal" style={{ fontSize: '2.3rem' }}>
+          מתממשק למערכות הארגון שלכם
         </h2>
-        <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '1.15rem', maxWidth: '750px', margin: '14px auto 0 auto' }} className="scroll-reveal">
-          סנכרון מלא וחיבור בזמן אמת לכל מערכות ה-CRM, מסדי הנתונים וכלי האוטומציה המובילים
+        <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '1.1rem', maxWidth: '750px', margin: '12px auto 0 auto' }} className="scroll-reveal">
+          סנכרון מלא וחיבור בזמן אמת לכל מערכות ה-CRM, ERP, מרכזיות וכלי האוטומציה המובילים
         </p>
 
         <div className="crm-section-container">
@@ -4876,31 +4665,88 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Floating Infinite Marquee Ticker */}
-          {/* Floating Infinite Marquee Ticker */}
-          <div className="crm-marquee-wrapper scroll-reveal">
-            <div className="crm-marquee-track">
-              {crmLogos.map((item, idx) => (
-                <div key={`${item.id}-primary-${idx}`} className="crm-marquee-badge">
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, flexShrink: 0 }}>
-                    <img src={item.logo} alt={item.name} className="crm-marquee-badge-img" loading="lazy" decoding="async" />
-                  </div>
-                  <span className="crm-marquee-badge-text">{item.name}</span>
-                </div>
-              ))}
-              {crmLogos.map((item, idx) => (
-                <div key={`${item.id}-dup-${idx}`} className="crm-marquee-badge" aria-hidden="true">
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, flexShrink: 0 }}>
-                    <img src={item.logo} alt="" className="crm-marquee-badge-img" loading="lazy" decoding="async" />
-                  </div>
-                  <span className="crm-marquee-badge-text">{item.name}</span>
-                </div>
-              ))}
-            </div>
+      {/* Recordings Section (4 flagship visible by default, 10 more expandable) */}
+      <section id="recordings" className="section">
+        <h2 className="section-title scroll-reveal">שמעו את הבוט שלנו בפעולה</h2>
+        <div style={{ textAlign: 'center', marginBottom: '26px' }}>
+          <img src={record_image} alt="דוגמאות הקלטות" className="logo-image" style={{ maxHeight: '84px' }} loading="lazy" decoding="async" />
+        </div>
+        <p style={{ textAlign: 'center', fontSize: '1.12rem', color: '#cbd5e1', margin: '0 auto 36px', maxWidth: '760px' }}>
+          הקלטות אמיתיות של הדור החדש ושכפול קול בלעדי — שימו לב למהירות, לאינטונציה ולטבעיות.
+        </p>
+
+        <div className="recordings-grid" style={{ marginBottom: '28px' }}>
+          <AudioPlayer
+            key="flagship-clone"
+            title={recordings[0].title}
+            description={recordings[0].description}
+            audioSrc={recordings[0].audioSrc}
+            badge={recordings[0].badge}
+            isFeatured={recordings[0].isFeatured}
+            tags={recordings[0].tags}
+            onTrackPlay={handleTrackPlay}
+          />
+          {nextGenRecordings.map((recording, index) => (
+            <AudioPlayer
+              key={`nextgen-${index}`}
+              title={recording.title}
+              description={recording.description}
+              audioSrc={recording.audioSrc}
+              badge={recording.badge}
+              tags={recording.tags}
+              style={{ animationDelay: `${index * 0.08 + 0.15}s` }}
+              onTrackPlay={handleTrackPlay}
+            />
+          ))}
+        </div>
+
+        <div className="recordings-expand-wrap">
+          <button
+            type="button"
+            className="recordings-expand-btn"
+            onClick={() => setShowAllRecordings((prev) => !prev)}
+            aria-expanded={showAllRecordings}
+          >
+            {showAllRecordings ? 'הסתר הקלטות נוספות ▴' : `הצג עוד ${recordings.length - 1} הקלטות במגוון תחומים ▾`}
+          </button>
+        </div>
+
+        {showAllRecordings && (
+          <div className="recordings-grid" style={{ marginTop: '28px' }}>
+            {recordings.slice(1).map((recording, index) => (
+              <AudioPlayer
+                key={`extra-${index}`}
+                title={recording.title}
+                description={recording.description}
+                audioSrc={recording.audioSrc}
+                badge={recording.badge}
+                tags={recording.tags}
+                onTrackPlay={handleTrackPlay}
+              />
+            ))}
+          </div>
+        )}
+
+        <div id="demo-video" className="demo-video-compact">
+          <h3 style={{ textAlign: 'center', fontSize: '1.5rem', fontWeight: 800, color: '#fefef9', margin: '0 0 18px' }}>
+            סרטון הדגמה בלייב
+          </h3>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <LiteYouTubeEmbed videoId="6nNhLIcDXA0" title="שיחה בלייב עם הסוכן הקולי של Bot 10 בשכפול קול אישי" />
           </div>
         </div>
       </section>
+
+      <PricingSection onSelectPlan={handleSelectPlan} />
+
+      {/* Industry Solutions (SEO Internal Links + replaces SMB Services & Who-is-it-for) */}
+      <div id="services" style={{ position: 'relative', scrollMarginTop: '90px' }}>
+        <span id="solutions" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }} />
+        <IndustrySolutions />
+      </div>
 
       {/* Testimonials Section */}
       <section className="section">
@@ -4917,100 +4763,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <PricingSection onSelectPlan={handleSelectPlan} />
-
-      {/* Recordings Section */}
-      <section id="recordings" className="section">
-        <h2 className="section-title scroll-reveal">שמעו את הבוט שלנו בפעולה</h2>
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={record_image} alt="דוגמאות הקלטות" className="logo-image" style={{ maxHeight: '100px' }} loading="lazy" decoding="async" />
-        </div>
-        <p style={{ textAlign: 'center', fontSize: '1.2rem', color: '#cbd5e1', marginBottom: '50px', maxWidth: '800px', margin: '0 auto 50px' }}>
-          הקלטות אמיתיות במגוון קולות שהבוט שלנו מבצע. שימו לב לטבעיות ולמקצועיות.
-        </p>
-
-        {/* Next Generation Recordings Sub-section */}
-        <div style={{
-          maxWidth: '900px',
-          margin: '0 auto 28px',
-          padding: '18px 24px',
-          borderRadius: '16px',
-          background: 'linear-gradient(135deg, rgba(10, 118, 240, 0.14), rgba(249, 187, 43, 0.08))',
-          border: '1px solid rgba(249, 187, 43, 0.35)',
-          textAlign: 'center'
-        }}>
-          <div style={{
-            display: 'inline-block',
-            padding: '4px 14px',
-            borderRadius: '999px',
-            background: 'rgba(249, 187, 43, 0.18)',
-            color: '#f9bb2b',
-            fontWeight: 700,
-            fontSize: '0.88rem',
-            marginBottom: '8px'
-          }}>
-            ⚡ הדור החדש של הסוכנים הקוליים
-          </div>
-          <h3 style={{
-            margin: '0 0 6px',
-            fontSize: '1.65rem',
-            fontWeight: 800,
-            color: '#fefef9'
-          }}>
-            הקלטות מהדור החדש
-          </h3>
-          <p style={{ margin: 0, color: '#cbd5e1', fontSize: '1rem' }}>
-            שיחות מלאות ואמיתיות באיכות קול מתקדמת, אינטונציה טבעית והבנת הקשר בזמן אמת
-          </p>
-        </div>
-
-        <div className="recordings-grid" style={{ marginBottom: '56px' }}>
-          {nextGenRecordings.map((recording, index) => (
-            <AudioPlayer
-              key={`nextgen-${index}`}
-              title={recording.title}
-              description={recording.description}
-              audioSrc={recording.audioSrc}
-              badge={recording.badge}
-              tags={recording.tags}
-              style={{ animationDelay: `${index * 0.1 + 0.2}s` }}
-              onTrackPlay={handleTrackPlay}
-            />
-          ))}
-        </div>
-
-        <h3 style={{
-          textAlign: 'center',
-          fontSize: '1.35rem',
-          fontWeight: 700,
-          color: '#e2e8f0',
-          margin: '0 0 28px'
-        }}>
-          הקלטות נוספות במגוון תחומים
-        </h3>
-
-        <div className="recordings-grid">
-          {recordings.map((recording, index) => (
-            <AudioPlayer
-              key={index}
-              title={recording.title}
-              description={recording.description}
-              audioSrc={recording.audioSrc}
-              badge={recording.badge}
-              isFeatured={recording.isFeatured}
-              tags={recording.tags}
-              style={{ animationDelay: `${index * 0.1 + 0.3}s` }}
-              onTrackPlay={handleTrackPlay}
-            />
-          ))}
-        </div>
-      </section>
-
       {/* FAQ Section */}
       <section id="faq" className="section faq-section">
         <h2 className="section-title scroll-reveal"> שאלות ותשובות </h2>
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={qa_logo} alt="שאלות נפוצות" className="logo-image" style={{ maxHeight: '80px' }} loading="lazy" decoding="async" />
+        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+          <img src={qa_logo} alt="שאלות נפוצות" className="logo-image" style={{ maxHeight: '72px' }} loading="lazy" decoding="async" />
         </div>
         <div className="faq-container" style={{ maxWidth: '800px', margin: '0 auto' }}>
           {faqData.map((item, index) => (
@@ -5019,7 +4776,7 @@ export default function LandingPage() {
               style={{ background: '#1e293b', color: '#fefef9', marginBottom: '10px', borderRadius: '10px', border: '1px solid #334155', padding: '14px 20px' }}
             >
               <summary
-                style={{ fontFamily: 'IBM Plex Sans Hebrew', fontWeight: 'bold', fontSize: '1.15rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
+                style={{ fontFamily: 'IBM Plex Sans Hebrew', fontWeight: 'bold', fontSize: '1.1rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
               >
                 <span>{item.question}</span>
                 <ChevronDown size={20} style={{ color: '#f9bb2b', flexShrink: 0 }} />
@@ -5031,9 +4788,6 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
-
-      {/* Keywords Section */}
-      <IndustrySolutions />
       </main>
 
       <div className='footer'>
@@ -5090,8 +4844,7 @@ export default function LandingPage() {
         />
       </section>
 
-      {/* Floating Sticky CTA */}
-      {/* Floating Sticky CTA with Logo */}
+      {/* Floating Sticky CTAs (Bottom-Left Dock) */}
       <div className="floating-talk-wrapper" style={{
         position: 'fixed',
         bottom: '20px',
@@ -5099,27 +4852,18 @@ export default function LandingPage() {
         zIndex: 1000,
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center',
-        gap: '5px'
+        alignItems: 'stretch',
+        gap: '10px'
       }}>
-        {/* Dial Logo */}
-        {/* <div style={{
-          width: '70px',
-          height: '70px',
-          borderRadius: '50%',
-          overflow: 'hidden',
-          border: '2px solid #f9bb2b',
-          boxShadow: '0 4px 15px rgba(0,0,0,0.3)',
-          marginTop: '-40px',
-          marginBottom: '5px',
-          zIndex: 1001
-        }}>
-          <img
-            src={diallogo}
-            alt="Bot 10"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        </div> */}
+        <a
+          href="#try-bot-live"
+          className="floating-bot-cta"
+          aria-label="דברו עם הבוט עכשיו"
+        >
+          <span className="floating-bot-dot" aria-hidden="true" />
+          <Phone size={20} />
+          <span>דברו עם הבוט</span>
+        </a>
 
         <a
           href="tel:+972526134734"
@@ -5127,20 +4871,21 @@ export default function LandingPage() {
           style={{
             background: '#f9bb2b',
             color: '#080c16',
-            padding: '12px 25px',
+            padding: '12px 24px',
             borderRadius: '50px',
-            boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
+            boxShadow: '0 6px 20px rgba(0,0,0,0.32)',
             display: 'flex',
             alignItems: 'center',
+            justifyContent: 'center',
             gap: '10px',
             textDecoration: 'none',
-            fontWeight: '700',
-            transition: 'transform 0.3s',
+            fontWeight: '800',
+            transition: 'transform 0.25s',
           }}
           onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
           onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
         >
-          <Phone size={24} />
+          <Phone size={22} />
           <span>דברו איתנו</span>
         </a>
       </div>
