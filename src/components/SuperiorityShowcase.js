@@ -1,5 +1,14 @@
 import React from 'react';
-import { Zap, Heart, ArrowLeft, Award, CheckCircle2 } from 'lucide-react';
+import {
+  Zap,
+  Heart,
+  ArrowLeft,
+  Award,
+  CheckCircle2,
+  ShieldCheck,
+  Cpu,
+  TrendingUp
+} from 'lucide-react';
 
 const EMOTION_CHIPS = [
   '😄 צחוקים וחיוך בקול',
@@ -10,20 +19,75 @@ const EMOTION_CHIPS = [
   '🎙️ אינטונציה חיה בעברית מושלמת'
 ];
 
-export default function SuperiorityShowcase() {
+const ENTERPRISE_PILLARS = [
+  {
+    icon: ShieldCheck,
+    accent: 'security',
+    badge: 'ביטחון וציות',
+    title: 'אבטחה, פרטיות ורגולציה ברמת ארגון',
+    description:
+      'מנהלי מוקדים וביטוח לא יכולים להסתכן בבוט פרוץ. אצלנו כל שיחה מאובטחת, מתועדת ועוברת בקרת ציות אוטומטית מלאה.',
+    bullets: [
+      'אימות זהות לקוח מאובטח בשיחה (ת״ז + תאריך לידה)',
+      'ביקורת QA אוטומטית על 100% מהשיחות מול צ׳קליסט רגולטורי',
+      'הקלטות מוגנות בענן מבודד (S3) וגיבוי מסודר למנהלים',
+      'חוקיות קשיחה לשעות עסקים, שבתות וחגים ללא חריגות'
+    ]
+  },
+  {
+    icon: Cpu,
+    accent: 'engineering',
+    badge: 'מותאם לתהליכי הליבה',
+    title: 'הנדסה מותאמת אישית — לא מוצר מדף',
+    description:
+      'לא עוד תבנית גנרית שמנסה למכור לכולם אותו דבר. צוות המייסדים ההנדסי (מפתח Full-Stack ומומחה NLP עם ניסיון בחברות Fortune-500 + מהנדס תעשייה וניהול) תופר פתרון בדיוק לתהליכים שלכם.',
+    bullets: [
+      'הצהרות בריאות, אימותי עסקאות ושליפה מקטלוגים חיים בזמן אמת',
+      'חיבור דו-כיווני מלא ל-ERP, CRM (Monday, Priority, Salesforce) ומרכזיות',
+      'תמיכה מלאה בשיחות נכנסות, שיחות יוצאות ו-Follow-Up חכם',
+      'שילוב API פנימי ומסכי בקרה מותאמים לארגון'
+    ]
+  },
+  {
+    icon: TrendingUp,
+    accent: 'results',
+    badge: 'מדידה בכסף וב-SLA',
+    title: 'הבנה עסקית ותוצאות בכסף',
+    description:
+      'אנחנו מדברים בשפה של מנכ״לים וסמנכ״לי תפעול: KPIs ברורים, הורדת עומס אמיתית מהמוקד וחיסכון ישיר בתקציב כוח האדם ומיקור החוץ.',
+    bullets: [
+      'הורדת אלפי שיחות עומס ומענה מיידי ל-45% השיחות מחוץ לשעות המוקד',
+      'חיסכון ישיר של עשרות עד מאות אלפי שקלים במיקור חוץ וגיוס נציגים',
+      'יעילות תפעולית של 1:10 מול נציג אנושי בשיחות סינון ושירות',
+      'דשבורד ניהול מתקדם עם ציון AI אוטומטי לכל שיחה וייצוא לאקסל'
+    ]
+  }
+];
+
+export default function SuperiorityShowcase({ onOpenLeadModal }) {
   return (
     <section id="why-number-one" className="superiority-section" dir="rtl">
       <div className="superiority-inner">
         <div className="superiority-header scroll-reveal">
           <div className="superiority-badge">
             <Award size={16} />
-            <span>הסטנדרט הגבוה בישראל לסוכני AI קוליים</span>
+            <span>ב-2027 מהירות ואנושיות זה הבייסיק</span>
           </div>
           <h2 className="section-title">
-            למה Bot 10 מוביל את השוק בפער — ואיך מרגישים את זה כבר במשפט הראשון
+            לא עוד &quot;בוט מכירות&quot; או &quot;בוט שירות&quot; — תשתית ארגונית שפותרת בעיות עסקיות אמיתיות
           </h2>
           <p className="superiority-subtitle">
-            רוב הבוטים בשוק גורמים ללקוח להבין אחרי שנייה שהוא מדבר עם מכונה. אצלנו שילוב של מהירות תגובה קיצונית ואנושיות עמוקה מייצר שיחה שאי אפשר להבדיל בינה לבין הנציג הכי טוב שלכם.
+            כל המתחרים עדיין נלחמים על מי מדבר הכי מהר או הכי זול. אצלנו מהירות תגובה של פחות משנייה ורגש אנושי הם רק שכבת הבסיס. היתרון של Bot 10 הוא באבטחה, בהנדסה מותאמת אישית ובתוצאות שנמדדות בכסף.
+          </p>
+        </div>
+
+        {/* Layer 1: Baseline Standard in 2027 */}
+        <div className="superiority-layer-header scroll-reveal">
+          <span className="superiority-layer-pill baseline">
+            שכבה 1 — סטנדרט הבסיס שלנו ב-2027
+          </span>
+          <p className="superiority-layer-note">
+            הדברים שאצלנו מובנים מאליהם מהיום הראשון — ואיפה שרוב השוק עדיין תקוע
           </p>
         </div>
 
@@ -131,11 +195,61 @@ export default function SuperiorityShowcase() {
           </div>
         </div>
 
-        <div className="superiority-cta-wrap scroll-reveal">
+        {/* Layer 2: Enterprise Differentiators */}
+        <div className="superiority-layer-header enterprise-layer scroll-reveal">
+          <span className="superiority-layer-pill enterprise">
+            שכבה 2 — מה שבאמת קובע לארגונים גדולים ומנהלי מוקדים
+          </span>
+          <p className="superiority-layer-note">
+            הסיבה שארגונים, חברות ביטוח ומוקדים עתירי שיחות בוחרים בנו על פני מוצרי מדף
+          </p>
+        </div>
+
+        <div className="superiority-enterprise-grid">
+          {ENTERPRISE_PILLARS.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={idx}
+                className={`superiority-enterprise-card accent-${pillar.accent} scroll-reveal-scale`}
+                data-delay={`${idx * 0.1}`}
+              >
+                <div className="sup-ent-top">
+                  <div className={`sup-ent-icon accent-${pillar.accent}`}>
+                    <Icon size={24} />
+                  </div>
+                  <span className={`sup-ent-badge accent-${pillar.accent}`}>
+                    {pillar.badge}
+                  </span>
+                </div>
+                <h3 className="sup-ent-title">{pillar.title}</h3>
+                <p className="sup-ent-desc">{pillar.description}</p>
+                <ul className="superiority-bullets">
+                  {pillar.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx}>
+                      <CheckCircle2 size={16} className={`sup-check ent-${pillar.accent}`} />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="superiority-cta-row scroll-reveal">
           <a href="#try-bot-live" className="cta-button btn-shimmer superiority-cta-btn">
-            <span>בדקו את המהירות והאנושיות בטלפון שלכם עכשיו</span>
+            <span>בדקו את סטנדרט הבסיס שלנו בשיחה חיה עכשיו</span>
             <ArrowLeft size={19} />
           </a>
+          <button
+            type="button"
+            className="cta-button-secondary superiority-secondary-btn"
+            onClick={() => onOpenLeadModal && onOpenLeadModal('superiority_enterprise_cta')}
+          >
+            <span>תאמו פגישת אפיון הנדסי לארגון</span>
+            <ArrowLeft size={18} />
+          </button>
         </div>
       </div>
     </section>

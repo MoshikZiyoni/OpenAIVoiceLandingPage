@@ -5,13 +5,13 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
   const [activeTab, setActiveTab] = useState('revenue_growth'); // 'revenue_growth' or 'cost_savings'
 
   // Tab 1: Revenue Growth State
-  const [monthlyInquiries, setMonthlyInquiries] = useState(250);
+  const [monthlyInquiries, setMonthlyInquiries] = useState(500);
   const [missedRate, setMissedRate] = useState(25); // conservative 25% after-hours / busy
   const [avgDealValue, setAvgDealValue] = useState(1500);
 
   // Tab 2: Operational Cost Savings State
-  const [leadsForSavings, setLeadsForSavings] = useState(350);
-  const [hourlyWage, setHourlyWage] = useState(50);
+  const [leadsForSavings, setLeadsForSavings] = useState(750);
+  const [hourlyWage, setHourlyWage] = useState(70);
 
   // Tab 1 Calculations
   const missedCalls = Math.round(monthlyInquiries * (missedRate / 100));
@@ -113,8 +113,8 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                 </div>
                 <input
                   type="range"
-                  min="50"
-                  max="3000"
+                  min="100"
+                  max="5000"
                   step="50"
                   value={monthlyInquiries}
                   onChange={(e) => setMonthlyInquiries(parseInt(e.target.value, 10))}
@@ -122,7 +122,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   aria-label="פניות ושיחות בחודש"
                 />
                 <div className="roi-presets-row">
-                  {[100, 250, 500, 1000, 2000].map((val) => (
+                  {[250, 500, 1000, 2500, 5000].map((val) => (
                     <button
                       key={val}
                       type="button"
@@ -304,7 +304,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   aria-label="כמות פניות חודשית לחישוב חיסכון"
                 />
                 <div className="roi-presets-row">
-                  {[150, 350, 750, 1500, 3000].map((val) => (
+                  {[250, 750, 1500, 3000, 5000].map((val) => (
                     <button
                       key={val}
                       type="button"
@@ -322,13 +322,13 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                 <div className="roi-panel-head">
                   <div className="roi-panel-title">
                     <Clock size={18} color="#10b981" />
-                    <span>עלות שעת עבודה ממוצעת של נציג</span>
+                    <span>עלות שעת מעביד ממוצעת של נציג (כולל סוציאליות)</span>
                   </div>
                   <span className="roi-chip-val green-chip">₪{hourlyWage} לשעה</span>
                 </div>
                 <input
                   type="range"
-                  min="35"
+                  min="45"
                   max="150"
                   step="5"
                   value={hourlyWage}
@@ -337,7 +337,7 @@ export default function UpgradedRoiCalculator({ onCtaClick }) {
                   aria-label="עלות שעת עבודה ממוצעת של נציג"
                 />
                 <div className="roi-presets-row">
-                  {[40, 50, 65, 80, 110].map((val) => (
+                  {[50, 70, 85, 100, 120].map((val) => (
                     <button
                       key={val}
                       type="button"

@@ -10,7 +10,8 @@ import PricingSection from './components/PricingSection';
 import IndustrySolutions from './components/IndustrySolutions';
 import LiveBotCallWidget from './components/LiveBotCallWidget';
 import SuperiorityShowcase from './components/SuperiorityShowcase';
-import { Phone, Database, Play, Pause, Mail, MessageSquare, Star, Zap, Users, BarChart3, Clock, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, Linkedin } from 'lucide-react';
+import EnterpriseImpactSection from './components/EnterpriseImpactSection';
+import { Phone, Database, Play, Pause, Mail, MessageSquare, Star, Users, BarChart3, Clock, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, Linkedin, ShieldCheck, Cpu, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Import audio files
@@ -3725,39 +3726,39 @@ export default function LandingPage() {
 
   // Set document title for SEO
   useEffect(() => {
-    document.title = 'Bot 10 - סוכן AI קולי לשיחות מכירה ושירות 24/7';
+    document.title = 'Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף';
   }, []);
 
   const features = [
     {
       icon: Clock,
-      title: "מהירות תגובה של פחות משנייה וזמינות 24/7",
-      description: "הבוט עונה במהלך השיחה תוך פחות משנייה — ואף מהר יותר — בלי שתיקות מביכות ובלי זמני המתנה כלל, 24/7"
+      title: "מהירות < 1 שניה ואנושיות — כסטנדרט בסיס",
+      description: "תגובה בזמן אמת (0.5–0.8 שנ׳), רגשות, צחוקים, נשימות וטיפול בקטיעות (Barge-In). מבחינתנו ב-2027 זה הבייסיק — ומשם מתחיל היתרון הארגוני."
     },
     {
-      icon: Users,
-      title: "סינון לידים אוטומטי וחסכון",
-      description: "המערכת תסנן עבורכם לידים נכנסים באופן אוטומטי, ובכך תחסכו זמן יקר לנציגים אנושיים ותצמצמו עלויות"
+      icon: ShieldCheck,
+      title: "אבטחת מידע, אימות זהות ו-100% בקרת איכות (QA)",
+      description: "אימות ת״ז ותאריך לידה בשיחה, ביקורת QA אוטומטית על 100% מהשיחות מול צ׳קליסט רגולטורי, הקלטות מוגנות ב-S3 וחוקיות קשיחה לשבתות וחגים."
     },
     {
-      icon: Zap,
-      title: "השעיר לעזאזל ללידים קרים",
-      description: "העוזר הקולי עושה בשבילכם את העבודה הקשה – מתקשר ללידים קרים וסופג ניתוקים. אתם מקבלים רק את הלידים החמים."
+      icon: RefreshCw,
+      title: "שיחות נכנסות, יוצאות ומערך Follow-Up חכם",
+      description: "ניהול מלא של כל ערוצי השיחה — מענה מיידי לנכנסות, חיוג יוצא אוטומטי ו-Follow-Up שמכבד שעות עסקים עד שהלקוח עונה."
     },
     {
-      icon: MessageSquare,
-      title: "רגשות, צחוקים וניואנסים אנושיים — כמו בן אדם",
-      description: "תמיכה ברגשות, צחוקים, נשימות טבעיות, היסוסים ואינטונציה חיה. הבוט מתמודד עם קטיעות ושאלות לא צפויות ומתנהג ממש כמו נציג אנושי מוביל"
+      icon: Cpu,
+      title: "הנדסה מותאמת לתהליכי הליבה (ERP / CRM / מרכזייה)",
+      description: "לא מוצר מדף גנרי. צוות המייסדים ההנדסי תופר חיבורים דו-כיווניים ל-Priority, Salesforce, Monday, Fireberry, קטלוגים חיים ו-API פנימי."
     },
     {
-      icon: Star,
-      title: "יכולות שירות ומכירה ברמה גבוהה",
-      description: "הבוט מסוגל לנהל שיחות שירות ומכירה מתקדמות ביעילות של 1:10 לעומת נציג אנושי, תוך עמידה מלאה ברגולציה ואימות זהות לקוח מאובטח. הוא לא מתעייף וזמן הטיפול מתקצר!"
+      icon: TrendingUp,
+      title: "יעילות 1:10 וכיסוי מלא של 45% השיחות מחוץ לשעות",
+      description: "הורדת עומסים משעות שיא, מענה מיידי ל-45.3% מהפניות שמגיעות בערבים ובסופ״ש, וחיסכון ישיר של מאות אלפי שקלים בעלויות מוקד ומיקור חוץ."
     },
     {
       icon: BarChart3,
-      title: "דוחות ואנליטיקה",
-      description: "קבלו דוחות מפורטים כולל סיכומים על ביצועי הבוט, רמת ההצלחה בשיחות ותובנות חשובות לשיפור המכירות"
+      title: "דשבורד ניהול, ציוני AI לכל שיחה ודוחות אקסל",
+      description: "שליטה מלאה למנכ״לים ומנהלי מוקדים: ציון איכות אוטומטי (0–100) וסנטימנט לכל שיחה, האזנה בלחיצה, התראות חריגה וייצוא מלא לאקסל."
     }
   ];
 
@@ -3911,6 +3912,14 @@ export default function LandingPage() {
 
   const faqData = [
     {
+      question: "איך Bot 10 מטפל באבטחת מידע, פרטיות ורגולציה בארגונים גדולים?",
+      answer: "המערכת נבנית מראש לסטנדרט ארגוני: אימות זהות לקוח מאובטח בשיחה (תעודת זהות + תאריך לידה), ביקורת QA רגולטורית אוטומטית על 100% מהשיחות מול צ׳קליסט מוגדר (כמו הצהרות בריאות ואישורי עסקה), גיבוי הקלטות מאובטח בענן מבודד (S3) וחוקיות קשיחה לשעות פעילות, שבתות וחגים."
+    },
+    {
+      question: "במה Bot 10 שונה מבוטים זולים או מוצרי מדף אחרים בשוק?",
+      answer: "בוטי מדף מתחרים רק על מהירות או מחיר נמוך לעסקים קטנים. אצלנו מהירות תגובה של פחות משנייה ורגש אנושי הם רק הבסיס של 2027. ההבדל האמיתי הוא בהנדסה מותאמת אישית על ידי המייסדים (ניסיון Fortune-500 ו-NLP), חיבור עמוק ל-ERP/CRM/מרכזייה ו-API פנימי, בקרת איכות של 100% ותוצאות עסקיות מאומתות ביותר מ-11,400 שיחות ייצור."
+    },
+    {
       question: "כמה מהר הבוט עונה בשיחה? האם יש דיליי כמו בבוטים אחרים?",
       answer: "אין שום דיליי מביך! המנוע של Bot 10 עובד בזמן אמת ומגיב תוך פחות משנייה (0.5–0.8 שניות, ואף פחות מכך בתסריטים ממוקדים) — עם תמיכה טבעית בקטיעות (Barge-In), בזמן שרוב הבוטים המתחרים בשוק משהים כל תשובה ב-2.5 עד 4.5 שניות."
     },
@@ -3957,12 +3966,12 @@ export default function LandingPage() {
   ];
 
   const comparisonData = [
-    { feature: "מהירות תגובה בשיחה", human: "~0.5–1 שניה", competitor: "2.5–4.5 שניות (דיליי)", bot: "< 1 שניה ואף 0.5 שנ׳" },
-    { feature: "רגשות, צחוקים ואנושיות", human: "גבוה (תלוי עייפות)", competitor: "קול רובוטי ומונוטוני", bot: "רגשות, צחוקים, נשימות והיסוסים טבעיים" },
-    { feature: "זמינות", human: "9:00–17:00 (8 שעות)", competitor: "24/7", bot: "24/7/365 ללא הפסקה" },
-    { feature: "שיחות במקביל", human: "1 בכל פעם", competitor: "מוגבל", bot: "ללא הגבלה" },
-    { feature: "שכפול קול וטיפול בקטיעות", human: "נציג בודד", competitor: "קול גנרי / נתקע בקטיעות", bot: "שכפול קול 100% + Barge-In טבעי" },
-    { feature: "עלות חודשית", human: "₪8,000+", competitor: "תשלום גבוה / מוצר מדף", bot: "החל מ-₪1,000 (תפור לעסק)" },
+    { feature: "עלות חודשית אמיתית", human: "₪12,000–₪14,000 (עלות מעביד למשרה)", competitor: "מוצר מדף ללא התאמה ארגונית", bot: "חלקיק מהעלות — חיסכון ₪120K+ בשנה" },
+    { feature: "אבטחה, רגולציה ובקרת איכות (QA)", human: "דגימה ידנית של 1%–2% מהשיחות", competitor: "ללא ביקורת רגולציה / אימות בסיסי", bot: "100% ביקורת QA לכל שיחה + אימות ת״ז" },
+    { feature: "התאמה הנדסית ואינטגרציות", human: "הקלדה ידנית למערכות (טעויות אנוש)", competitor: "תבנית גנרית עם חיבורים מוגבלים", bot: "תפור ל-ERP/CRM/מרכזייה ו-API פנימי" },
+    { feature: "מהירות תגובה ואיכות אנושית", human: "~0.5–1 שניה (תלוי עייפות ושחיקה)", competitor: "2.5–4.5 שניות דיליי + קול רובוטי", bot: "< 1 שניה + רגשות ו-Barge-In (בייסיק אצלנו)" },
+    { feature: "זמינות ושיחות במקביל", human: "9:00–17:00 · שיחה אחת בלבד בכל רגע", competitor: "24/7 · מוגבל בתסריטים מורכבים", bot: "24/7/365 · שיחות מקביליות ללא תור" },
+    { feature: "שיחות יוצאות ו-Follow-Up", human: "נשחק ומפסיק לעקוב אחרי ניסיון 1–2", competitor: "חיוג בסיסי ללא חוקיות עסקית", bot: "Follow-Up חכם + חוקיות שבתות וחגים" },
   ];
 
   const testimonials = [
@@ -3976,9 +3985,9 @@ export default function LandingPage() {
   return (
     <div style={{ fontFamily: "'IBM Plex Sans Hebrew', sans-serif", direction: 'rtl', position: 'relative' }}>
       <Helmet>
-        <title>Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</title>
-        <meta name="description" content="בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי בעברית עם תגובה תוך פחות משנייה (0.5–0.8 שנ׳), רגשות, צחוקים וניואנסים אנושיים — שמתקשר ללידים, מסנן פניות וקובע פגישות 24/7." />
-        <meta name="keywords" content="סוכן קולי AI, בוט קולי לעסקים, מענה טלפוני אוטומטי, שכפול קול אישי, Voice Cloning בעברית, סינון לידים טלפוני, מענה 24/7 לעסקים, בוט שיחות יוצאות, מזכירה וירטואלית AI, סוכן AI למכירות, תיאום פגישות אוטומטי, סנכרון CRM" />
+        <title>Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף</title>
+        <meta name="description" content="לא רק הכי מהיר (&lt; 1 שניה) והכי אנושי — תשתית AI קולית לארגונים ומוקדים בישראל. מעל 11,400 שיחות ייצור מאומתות, 100% בקרת רגולציה (QA), חיבור מלא ל-CRM/ERP וחיסכון של מאות אלפי שקלים בעלויות מוקד." />
+        <meta name="keywords" content="תשתית AI קולית לארגונים, סוכן קולי AI למוקדים, בוט קולי לעסקים וארגונים, מענה טלפוני אוטומטי, בקרת איכות QA אוטומטית, אימות זהות לקוח, שכפול קול אישי, Voice Cloning בעברית, סינון לידים טלפוני, בוט שיחות יוצאות, Follow-Up אוטומטי, סנכרון CRM ERP" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <link rel="canonical" href="https://bot-10.com/" />
@@ -3986,18 +3995,18 @@ export default function LandingPage() {
         <link rel="alternate" hrefLang="en" href="https://bot-10.com/en" />
         <link rel="alternate" hrefLang="es" href="https://bot-10.com/es" />
         <link rel="alternate" hrefLang="x-default" href="https://bot-10.com/" />
-        <meta property="og:title" content="Bot 10: הנציג הקולי שמדבר בקול שלך וסוגר לך פגישות 24/7" />
-        <meta property="og:description" content="סוכן AI קולי בעברית עם תגובה תוך פחות משנייה, רגשות, צחוקים וניואנסים אנושיים, שכפול קול אותנטי וסנכרון מלא ל-CRM." />
+        <meta property="og:title" content="Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף" />
+        <meta property="og:description" content="מעל 11,400 שיחות ייצור מאומתות, 100% בקרת רגולציה (QA), חיבור מלא ל-CRM/ERP, מהירות מתחת לשנייה ורגש אנושי כסטנדרט בסיס של 2027." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://bot-10.com/" />
         <meta property="og:image" content="https://bot-10.com/logo-og.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="he_IL" />
-        <meta property="og:site_name" content="Bot 10 - סוכני AI קוליים לעסקים" />
+        <meta property="og:site_name" content="Bot 10 - תשתיות AI קוליות לארגונים ומוקדים" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Bot 10: הנציג הקולי שמדבר בקול שלך וסוגר לך פגישות 24/7" />
-        <meta name="twitter:description" content="סוכן AI קולי בעברית עם תגובה תוך פחות משנייה, רגשות, צחוקים וניואנסים אנושיים." />
+        <meta name="twitter:title" content="Bot 10 | תשתית AI קולית לארגונים ומוקדים — אבטחה, התאמה הנדסית ותוצאות בכסף" />
+        <meta name="twitter:description" content="מעל 11,400 שיחות ייצור מאומתות, 100% בקרת רגולציה (QA) וחיבור מלא ל-CRM/ERP — מהירות ואנושיות זה רק הבסיס של 2027." />
         <meta name="twitter:image" content="https://bot-10.com/logo-og.jpg" />
       </Helmet>
 
@@ -4073,7 +4082,7 @@ export default function LandingPage() {
         <nav>
           <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
             <li><a href="#try-bot-live" className="nav-live-bot-pill" onClick={() => setIsMenuOpen(false)}>📞 דברו עם הבוט</a></li>
-            <li><a href="#features" onClick={() => setIsMenuOpen(false)}>הבוט שלנו</a></li>
+            <li><a href="#enterprise-impact" onClick={() => setIsMenuOpen(false)}>תוצאות ומספרים</a></li>
             <li className="nav-dropdown">
               <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 פתרונות לפי ענף ▾
@@ -4086,7 +4095,7 @@ export default function LandingPage() {
                 <li><Link to="/outbound-sales">מוקד מכירות ושיחות יוצאות</Link></li>
               </ul>
             </li>
-            <li><a href="#who-is-it-for" onClick={() => setIsMenuOpen(false)}>מי הקהל?</a></li>
+            <li><a href="#why-number-one" onClick={() => setIsMenuOpen(false)}>יתרון ארגוני</a></li>
             <li><a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>איך זה עובד?</a></li>
             <li><a href="#recordings" onClick={() => setIsMenuOpen(false)}>דוגמאות קוליות</a></li>
             <li><Link to="/roi-calculator" onClick={() => setIsMenuOpen(false)}>מחשבון ROI</Link></li>
@@ -4152,25 +4161,25 @@ export default function LandingPage() {
 
             <div className="hero-authority-badge">
               <span className="badge-pulse-indicator"></span>
-              <span>⚡ תגובה תוך פחות משנייה • 🎭 רגשות וניואנסים אנושיים • 🎙️ שכפול קול אישי בעברית • 24/7</span>
+              <span>🛡️ תשתית AI קולית לארגונים ומוקדים • מהירות &lt; 1 שנ׳ ואנושיות מלאה כסטנדרט בסיס • התאמה הנדסית מלאה</span>
             </div>
-            <img src={updatedLogo} alt="Bot 10 - סוכן קולי AI חכם בעברית למכירות ושירות 24/7 בוט קולי AI (Voice Agent) לעסקים: הנציג שלא מפספס אף ליד" className="logo-image" width={400} height={566} style={{ width: 'auto', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} fetchPriority="high" />
-            <h1 className="main-title">Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</h1>
+            <img src={updatedLogo} alt="Bot 10 - תשתית AI קולית לארגונים ומוקדים בעברית 24/7" className="logo-image" width={400} height={566} style={{ width: 'auto', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} fetchPriority="high" />
+            <h1 className="main-title">לא רק הכי מהיר והכי אנושי — תשתית AI קולית שתפורה לתהליכים, לאבטחה ולתוצאות של הארגון שלך</h1>
             <p className="subtitle">
-              בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי וטקסטואלי שמאומן על העסק שלך, מסנן לידים קרים, קובע פגישות ביומן ומסתנכרן אוטומטית ל-CRM שלך.
+              מהירות תגובה של פחות משנייה וקול אנושי עם רגשות? מבחינתנו ב-2027 זה הבייסיק. היתרון של Bot 10 הוא בהבנה עסקית, הנדסה מותאמת לתהליכי הליבה שלכם (CRM, ERP ומרכזיות), אבטחת מידע ו-100% בקרת איכות — וחיסכון מדיד של מאות אלפי שקלים בעלויות המוקד.
             </p>
             <div className="hero-speed-strip" aria-label="יתרונות מרכזיים של Bot 10">
               <div className="hero-speed-pill">
-                <span className="hero-speed-pill-val">⚡ &lt; 1 שניה</span>
-                <span className="hero-speed-pill-lbl">מהירות תגובה בשיחה (ואף פחות)</span>
+                <span className="hero-speed-pill-val">⚡ &lt; 1 שניה + 🎭 אנושי</span>
+                <span className="hero-speed-pill-lbl">סטנדרט בסיס ב-2027 — ללא דיליי</span>
               </div>
               <div className="hero-speed-pill">
-                <span className="hero-speed-pill-val">🎭 100% אנושי</span>
-                <span className="hero-speed-pill-lbl">רגשות, צחוקים, נשימות והיסוסים</span>
+                <span className="hero-speed-pill-val">📊 11,400+ שיחות ייצור</span>
+                <span className="hero-speed-pill-lbl">99.6% השלמה · 45% מחוץ לשעות המוקד</span>
               </div>
               <div className="hero-speed-pill">
-                <span className="hero-speed-pill-val">🚀 5 שניות</span>
-                <span className="hero-speed-pill-lbl">חיוג אוטומטי לכל ליד חדש</span>
+                <span className="hero-speed-pill-val">🛡️ אבטחה + 100% QA</span>
+                <span className="hero-speed-pill-lbl">אימות זהות, רגולציה וחיבור CRM/ERP</span>
               </div>
             </div>
             <div className="hero-buttons-container">
@@ -4184,11 +4193,11 @@ export default function LandingPage() {
                 onClick={() => handleOpenLeadModal('hero_demo_cta')}
               >
                 <Sparkles size={18} />
-                תיאום הדגמה לעסק שלי
+                תיאום פגישת אפיון לארגון
               </button>
-              <a href="#hero-flagship-player" className="cta-button-secondary">
-                שמעו הדגמה חיה (30 שניות)
-                <Play size={18} />
+              <a href="#enterprise-impact" className="cta-button-secondary">
+                תוצאות ומספרים ממוקדים
+                <BarChart3 size={18} />
               </a>
             </div>
 
@@ -4204,9 +4213,9 @@ export default function LandingPage() {
                 selectedPlan={selectedPlan}
                 calculatorData={calculatorData}
                 listenedRecordings={listenedRecordings}
-                title="רוצים לשמוע איך הבוט יישמע עם הקול והתסריט של העסק שלכם?"
-                subtitle="השאירו שם וטלפון – אנחנו נכין תסריט ראשוני מותאם לעסק שלכם ונעלה מולכם לשיחת הדגמה קצרה."
-                submitButtonText="תכינו לי הדגמה לעסק ודברו איתי ←"
+                title="רוצים לבדוק איך Bot 10 יפתור עומסים ויחסוך עלויות בארגון שלכם?"
+                subtitle="השאירו פרטים לשיחת אפיון קצרה עם המייסדים — נבנה תסריט ראשוני ומודל חיסכון מותאם למוקד ולמערכות שלכם."
+                submitButtonText="תאמו לי שיחת אפיון והדגמה לארגון ←"
                 compact={true}
               />
             </div>
@@ -4237,11 +4246,82 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Clients/Partners Trust Strip (moved directly below Hero) */}
+      <section id="clients" className="clients-section clients-hero-strip">
+        <h2 className="section-title scroll-reveal">שותפים לדרך ולקוחות מובילים</h2>
+        <p className="clients-hero-subtitle">
+          ארגונים, חברות ביטוח ומוקדים מובילים שכבר עובדים עם הטכנולוגיה שלנו
+        </p>
+        <div className="logo-slider-container">
+          {/* First Track */}
+          <div className="logo-slider-track">
+            {sliderLogos.map((logo, index) => (
+              <div key={`track1-${logo.id}-${index}`} className="logo-item" style={{ gap: '10px' }}>
+                <div style={{
+                  width: '200px',
+                  height: '110px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '5px'
+                }}>
+                  {logo.src && (
+                    <img
+                      src={logo.src}
+                      alt={logo.name}
+                      style={{
+                        maxWidth: '100%',
+                        objectFit: 'contain',
+                        width: 'auto',
+                        height: 'auto'
+                      }}
+                    />
+                  )}
+                </div>
+                <span className="logo-item-text" style={{ fontSize: '1rem', color: '#fefef9', fontWeight: '600' }}>{logo.name}</span>
+              </div>
+            ))}
+          </div>
+          {/* Second Track (Duplicate for CSS Marquee with aria-hidden) */}
+          <div className="logo-slider-track" aria-hidden="true">
+            {sliderLogos.map((logo, index) => (
+              <div key={`track2-${logo.id}-${index}`} className="logo-item" style={{ gap: '10px' }}>
+                <div style={{
+                  width: '200px',
+                  height: '110px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '5px'
+                }}>
+                  {logo.src && (
+                    <img
+                      src={logo.src}
+                      alt={logo.name}
+                      style={{
+                        maxWidth: '100%',
+                        objectFit: 'contain',
+                        width: 'auto',
+                        height: 'auto'
+                      }}
+                    />
+                  )}
+                </div>
+                <span className="logo-item-text" style={{ fontSize: '1rem', color: '#fefef9', fontWeight: '600' }}>{logo.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enterprise Impact & Real Production Metrics */}
+      <EnterpriseImpactSection onOpenLeadModal={handleOpenLeadModal} />
+
+      {/* Two-Layer Superiority Showcase (2027 Baseline + Enterprise Security & Engineering) */}
+      <SuperiorityShowcase onOpenLeadModal={handleOpenLeadModal} />
+
       {/* Live Bot Outbound Call Widget (Telnyx Verify SMS OTP) */}
       <LiveBotCallWidget onOpenLeadModal={(source) => handleOpenLeadModal(source)} />
-
-      {/* Sub-second Speed & Human Emotion Superiority Showcase */}
-      <SuperiorityShowcase />
 
       {/* Features Section - Glassmorphism */}
       <section id="features" className="section">
@@ -4430,9 +4510,9 @@ export default function LandingPage() {
             <thead>
               <tr>
                 <th style={{ color: '#fefef9' }}>פרמטר</th>
-                <th style={{ background: 'rgba(255,255,255,0.08)', color: '#cbd5e1' }}>נציג אנושי</th>
-                <th style={{ background: 'rgba(239, 68, 68, 0.14)', color: '#fca5a5' }}>בוטים מתחרים</th>
-                <th style={{ background: 'rgba(249, 187, 43, 0.2)', color: '#f9bb2b', border: '1px solid #f9bb2b' }}>Bot 10 🏆</th>
+                <th style={{ background: 'rgba(255,255,255,0.08)', color: '#cbd5e1' }}>נציג מוקד אנושי</th>
+                <th style={{ background: 'rgba(239, 68, 68, 0.14)', color: '#fca5a5' }}>בוטים מתחרים (מוצר מדף)</th>
+                <th style={{ background: 'rgba(249, 187, 43, 0.2)', color: '#f9bb2b', border: '1px solid #f9bb2b' }}>Bot 10 🏆 (תשתית ארגונית)</th>
               </tr>
             </thead>
             <tbody>
@@ -4483,11 +4563,8 @@ export default function LandingPage() {
           <h2 className="section-title scroll-reveal" style={{ marginBottom: '30px' }}>למי זה מתאים?</h2>
           <Users size={80} className="section-icon" />
           <p className="description">
-            הפתרון שלנו מתאים לכל עסק המקבל <span className="highlight">פניות רבות</span>,
-            מעסקים קטנים כמו משרדי נדל"ן ו<span className="highlight">נותני שירות </span> מקצועי
-            ועד לחברות ענק עם <span className="highlight">אלפי לידים</span>.
-            הוא מייעל את תהליכי המכירה והשירות,
-            <span className="highlight"> חוסך משאבים</span> ומבטיח שאף<span className="highlight"> לקוח פוטנציאלי </span>לא ילך לאיבוד.
+            הפתרון שלנו בנוי בראש ובראשונה עבור <span className="highlight">ארגונים גדולים, חברות ביטוח ופיננסים, רשתות תיירות ומוקדי שירות ומכירות</span> המטפלים במאות עד אלפי שיחות בחודש ודורשים <span className="highlight">אבטחה, התאמה הנדסית מלאה</span> וחיסכון אמיתי בעלויות המוקד.
+            בנוסף, אנו מלווים גם <span className="highlight">עסקים צומחים עתירי פניות</span> שרוצים לוודא שאף <span className="highlight">לקוח פוטנציאלי</span> לא נשאר ללא מענה.
           </p>
         </div>
       </section>
@@ -4665,73 +4742,6 @@ export default function LandingPage() {
               <p className="how-it-works-description">{step.description}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Clients/Partners Section */}
-      <section id="clients" className="clients-section">
-        <h2 className="section-title scroll-reveal">שותפים לדרך ולקוחות מובילים</h2>
-        <div className="logo-slider-container">
-          {/* First Track */}
-          <div className="logo-slider-track">
-            {sliderLogos.map((logo, index) => (
-              <div key={`track1-${logo.id}-${index}`} className="logo-item" style={{ gap: '10px' }}>
-                <div style={{
-                  width: '200px',
-                  height: '110px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '5px'
-                }}>
-                  {logo.src && (
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      style={{
-                        maxWidth: '100%',
-                        // maxHeight: '100%',
-                        objectFit: 'contain',
-                        width: 'auto',
-                        height: 'auto'
-                      }}
-                    />
-                  )}
-                </div>
-                <span className="logo-item-text" style={{ fontSize: '1rem', color: '#fefef9', fontWeight: '600' }}>{logo.name}</span>
-              </div>
-            ))}
-          </div>
-          {/* Second Track (Duplicate for CSS Marquee with aria-hidden) */}
-          <div className="logo-slider-track" aria-hidden="true">
-            {sliderLogos.map((logo, index) => (
-              <div key={`track2-${logo.id}-${index}`} className="logo-item" style={{ gap: '10px' }}>
-                <div style={{
-                  width: '200px',
-                  height: '110px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '5px'
-                }}>
-                  {logo.src && (
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      style={{
-                        maxWidth: '100%',
-                        // maxHeight: '100%',
-                        objectFit: 'contain',
-                        width: 'auto',
-                        height: 'auto'
-                      }}
-                    />
-                  )}
-                </div>
-                <span className="logo-item-text" style={{ fontSize: '1rem', color: '#fefef9', fontWeight: '600' }}>{logo.name}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

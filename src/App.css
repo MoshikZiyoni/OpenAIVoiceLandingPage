@@ -2857,3 +2857,621 @@ body {
     min-width: 115px;
   }
 }
+
+/* ==========================================================================
+   ENTERPRISE REPOSITIONING: CLIENTS STRIP, IMPACT SECTION & 2-LAYER SHOWCASE
+   ========================================================================== */
+
+/* Compact Clients Trust Strip directly under Hero */
+.clients-hero-strip {
+  padding: 36px 20px 28px !important;
+  position: relative;
+  z-index: 2;
+}
+
+.clients-hero-strip .section-title {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  margin-bottom: 8px;
+}
+
+.clients-hero-subtitle {
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 1rem;
+  max-width: 680px;
+  margin: 0 auto 22px;
+  line-height: 1.5;
+}
+
+/* Enterprise Impact & Verified Production Proof Section */
+.enterprise-impact-section {
+  padding: 72px 20px 64px;
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  scroll-margin-top: 90px;
+}
+
+.enterprise-impact-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.enterprise-impact-header {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.enterprise-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #38bdf8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.enterprise-subtitle {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin: 12px auto 0;
+  max-width: 780px;
+}
+
+/* 4 Executive KPI Tiles */
+.enterprise-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.enterprise-kpi-card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(8, 12, 24, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  padding: 26px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.enterprise-kpi-card:hover {
+  transform: translateY(-4px);
+}
+
+.enterprise-kpi-card.accent-gold { border-top: 3px solid #f9bb2b; }
+.enterprise-kpi-card.accent-teal { border-top: 3px solid #38bdf8; }
+.enterprise-kpi-card.accent-green { border-top: 3px solid #10b981; }
+.enterprise-kpi-card.accent-amber { border-top: 3px solid #f59e0b; }
+
+.enterprise-kpi-value {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.enterprise-kpi-value.accent-gold { color: #f9bb2b; }
+.enterprise-kpi-value.accent-teal { color: #38bdf8; }
+.enterprise-kpi-value.accent-green { color: #34d399; }
+.enterprise-kpi-value.accent-amber { color: #fbbf24; }
+
+.enterprise-kpi-label {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fefef9;
+}
+
+.enterprise-kpi-sub {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+/* Real Israeli Rep Cost Comparison Box */
+.enterprise-cost-box {
+  background: linear-gradient(155deg, rgba(12, 20, 42, 0.92), rgba(7, 12, 26, 0.96));
+  border: 1.5px solid rgba(249, 187, 43, 0.3);
+  border-radius: 26px;
+  padding: 34px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.enterprise-cost-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.enterprise-cost-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: rgba(249, 187, 43, 0.14);
+  border: 1px solid rgba(249, 187, 43, 0.38);
+  color: #f9bb2b;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.enterprise-cost-title {
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  color: #fefef9;
+  margin: 0;
+}
+
+.enterprise-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.enterprise-cost-col {
+  border-radius: 20px;
+  padding: 24px 22px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.enterprise-cost-col.human {
+  background: rgba(239, 68, 68, 0.07);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+
+.enterprise-cost-col.bot10 {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+}
+
+.enterprise-cost-col-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fefef9;
+}
+
+.cost-icon-warn { color: #f87171; flex-shrink: 0; }
+.cost-icon-good { color: #34d399; flex-shrink: 0; }
+
+.enterprise-cost-price {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.enterprise-cost-price small {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.enterprise-cost-price.warn { color: #fca5a5; }
+.enterprise-cost-price.good { color: #6ee7b7; }
+
+.enterprise-cost-yearly {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fecaca;
+}
+
+.enterprise-cost-yearly.good {
+  color: #a7f3d0;
+}
+
+.enterprise-cost-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enterprise-cost-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.cost-bullet-warn { color: #f87171; flex-shrink: 0; margin-top: 3px; }
+.cost-bullet-good { color: #34d399; flex-shrink: 0; margin-top: 3px; }
+
+/* 3 Verified Case Study Cards */
+.enterprise-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.enterprise-case-card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.88), rgba(8, 12, 24, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 26px 22px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.enterprise-case-card:hover {
+  transform: translateY(-5px);
+}
+
+.enterprise-case-card.accent-teal:hover { border-color: rgba(56, 189, 248, 0.5); }
+.enterprise-case-card.accent-green:hover { border-color: rgba(16, 185, 129, 0.5); }
+.enterprise-case-card.accent-gold:hover { border-color: rgba(249, 187, 43, 0.5); }
+
+.enterprise-case-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enterprise-case-company-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.case-icon.accent-teal { color: #38bdf8; }
+.case-icon.accent-green { color: #34d399; }
+.case-icon.accent-gold { color: #f9bb2b; }
+
+.enterprise-case-company {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #fefef9;
+  margin: 0;
+}
+
+.enterprise-case-sector {
+  font-size: 0.83rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.enterprise-case-metric {
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.enterprise-case-metric.accent-teal {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.enterprise-case-metric.accent-green {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.enterprise-case-metric.accent-gold {
+  background: rgba(249, 187, 43, 0.1);
+  border: 1px solid rgba(249, 187, 43, 0.34);
+}
+
+.enterprise-case-num {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.enterprise-case-metric.accent-teal .enterprise-case-num { color: #38bdf8; }
+.enterprise-case-metric.accent-green .enterprise-case-num { color: #34d399; }
+.enterprise-case-metric.accent-gold .enterprise-case-num { color: #f9bb2b; }
+
+.enterprise-case-metric-lbl {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.enterprise-case-desc {
+  font-size: 0.93rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.enterprise-case-list {
+  list-style: none;
+  padding: 0;
+  margin: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enterprise-case-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.87rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.case-check { flex-shrink: 0; margin-top: 2px; }
+.case-check.accent-teal { color: #38bdf8; }
+.case-check.accent-green { color: #34d399; }
+.case-check.accent-gold { color: #f9bb2b; }
+
+.enterprise-footnote {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin: -16px auto 0;
+  max-width: 820px;
+  line-height: 1.5;
+}
+
+.enterprise-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.enterprise-primary-cta,
+.enterprise-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 26px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Two-Layer Superiority Showcase */
+.superiority-layer-header {
+  text-align: center;
+  margin: 8px auto 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.superiority-layer-header.enterprise-layer {
+  margin-top: 48px;
+}
+
+.superiority-layer-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 20px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.superiority-layer-pill.baseline {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+}
+
+.superiority-layer-pill.enterprise {
+  background: rgba(249, 187, 43, 0.16);
+  border: 1px solid rgba(249, 187, 43, 0.5);
+  color: #f9bb2b;
+}
+
+.superiority-layer-note {
+  font-size: 0.96rem;
+  color: #94a3b8;
+  margin: 0;
+  max-width: 680px;
+}
+
+.superiority-enterprise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.superiority-enterprise-card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(7, 11, 24, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.superiority-enterprise-card:hover {
+  transform: translateY(-5px);
+}
+
+.superiority-enterprise-card.accent-security { border-top: 3px solid #10b981; }
+.superiority-enterprise-card.accent-engineering { border-top: 3px solid #38bdf8; }
+.superiority-enterprise-card.accent-results { border-top: 3px solid #f9bb2b; }
+
+.superiority-enterprise-card.accent-security:hover { border-color: rgba(16, 185, 129, 0.55); }
+.superiority-enterprise-card.accent-engineering:hover { border-color: rgba(56, 189, 248, 0.55); }
+.superiority-enterprise-card.accent-results:hover { border-color: rgba(249, 187, 43, 0.55); }
+
+.sup-ent-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sup-ent-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sup-ent-icon.accent-security {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.sup-ent-icon.accent-engineering {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.sup-ent-icon.accent-results {
+  background: rgba(249, 187, 43, 0.18);
+  color: #f9bb2b;
+}
+
+.sup-ent-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.sup-ent-badge.accent-security {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.sup-ent-badge.accent-engineering {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+.sup-ent-badge.accent-results {
+  background: rgba(249, 187, 43, 0.12);
+  border: 1px solid rgba(249, 187, 43, 0.35);
+  color: #fcd34d;
+}
+
+.sup-ent-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #fefef9;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.sup-ent-desc {
+  font-size: 0.94rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sup-check.ent-security { color: #34d399; }
+.sup-check.ent-engineering { color: #38bdf8; }
+.sup-check.ent-results { color: #f9bb2b; }
+
+.superiority-cta-row {
+  margin-top: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.superiority-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 26px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Enterprise Pricing Card Executive Accent */
+.pricing-card-v2.enterprise-card {
+  border: 1.5px solid rgba(16, 185, 129, 0.55);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5), 0 0 32px rgba(16, 185, 129, 0.14);
+}
+
+.pricing-card-v2.enterprise-card .pricing-card-badge {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #032216;
+}
+
+@media (max-width: 960px) {
+  .enterprise-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .enterprise-cases-grid,
+  .superiority-enterprise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enterprise-cost-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .enterprise-impact-section {
+    padding: 48px 14px 44px;
+  }
+
+  .enterprise-kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .enterprise-cost-box {
+    padding: 24px 16px;
+  }
+
+  .enterprise-cost-col {
+    padding: 20px 16px;
+  }
+
+  .enterprise-primary-cta,
+  .enterprise-secondary-cta,
+  .superiority-cta-btn,
+  .superiority-secondary-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

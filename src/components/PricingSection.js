@@ -40,17 +40,18 @@ const PRICING_PLANS = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    badge: 'לארגונים ומוקדים',
+    badge: 'מומלץ לארגונים ומוקדים 🛡️',
     target: 'לארגונים, חברות ביטוח ומוקדים עתירי שיחות',
     priceDisplay: 'פתרון ארגוני מותאם',
-    priceSub: '(התאמה מלאה למערכות ליבה)',
+    priceSub: '(חיסכון ריאלי של ₪120K–₪220K+ בשנה מול מוקד/מיקור חוץ)',
     ctaText: 'לתיאום פגישת מומחה',
     featured: false,
+    isEnterprise: true,
     bullets: [
-      'תמיכה במעל 5,000 דקות ומספר עוזרים קוליים במקביל',
-      'אימות זהות לקוח מאובטח ועמידה ברגולציה',
-      'התממשקות API/ERP מותאמת אישית למערכות הארגון',
-      'ליווי הנדסי צמוד, בקרת איכות ו-SLA מובטח'
+      'תמיכה באלפי דקות ושיחות נכנסות, יוצאות ו-Follow-Up במקביל',
+      '100% בקרת איכות ורגולציה (QA) לכל שיחה + אימות זהות לקוח',
+      'התממשקות API / ERP / CRM / מרכזייה מותאמת אישית',
+      'אבטחת מידע, גיבוי הקלטות מבודד, ליווי הנדסי צמוד ו-SLA מובטח'
     ]
   }
 ];
@@ -73,11 +74,11 @@ export default function PricingSection({ onSelectPlan }) {
         <div className="pricing-header-center scroll-reveal">
           <div className="pricing-badge-top">
             <Shield size={16} />
-            <span>תמחור הוגן מבוסס ערך ותוצאות</span>
+            <span>תמחור מבוסס ROI וחיסכון אמיתי מול עלות מוקד</span>
           </div>
           <h2 className="section-title">החבילות של Bot 10</h2>
           <p className="pricing-section-desc">
-            בלי תשלום כפול, בלי התחייבויות דרקוניות. כל חבילה כוללת אפיון הנדסי מלא, חיבור ישיר למערכות העסק שלכם וליווי אישי של המייסדים.
+            מול עלות מעביד של ₪12,000–₪14,000 בחודש לנציג מוקד בודד — כל מסלול ב-Bot 10 כולל אפיון הנדסי מלא, התממשקות ישירה למערכות הארגון וליווי צמוד של המייסדים.
           </p>
           <div style={{ textAlign: 'center', marginBottom: '35px', marginTop: '10px' }}>
             <img src={prices_logo} alt="חבילות מחיר לבוט קולי Bot 10" className="logo-image" style={{ maxHeight: '70px' }} loading="lazy" decoding="async" />
@@ -88,7 +89,7 @@ export default function PricingSection({ onSelectPlan }) {
           {PRICING_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`pricing-card-v2 scroll-reveal ${plan.featured ? 'featured-card' : ''}`}
+              className={`pricing-card-v2 scroll-reveal ${plan.featured ? 'featured-card' : ''} ${plan.isEnterprise ? 'enterprise-card' : ''}`}
             >
               {plan.badge && (
                 <div className="pricing-card-badge">
@@ -121,7 +122,7 @@ export default function PricingSection({ onSelectPlan }) {
 
               <button
                 type="button"
-                className={`cta-button ${plan.featured ? 'btn-shimmer' : 'btn-outline-gold'} pricing-plan-btn`}
+                className={`cta-button ${plan.featured || plan.isEnterprise ? 'btn-shimmer' : 'btn-outline-gold'} pricing-plan-btn`}
                 onClick={() => handlePlanClick(plan.name)}
               >
                 <span>{plan.ctaText}</span>

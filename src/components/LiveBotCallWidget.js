@@ -140,14 +140,14 @@ export default function LiveBotCallWidget({ onOpenLeadModal }) {
 
         <div className="live-bot-status-bar">
           <span className="live-bot-online-dot" aria-hidden="true" />
-          <span>הבוט של Bot 10 אונליין עכשיו • תגובה &lt; 1 שניה</span>
+          <span>המנוע של Bot 10 אונליין עכשיו • תגובה &lt; 1 שניה • סטנדרט הבסיס של 2027</span>
         </div>
 
         <h2 className="live-bot-title">
-          אל תאמינו לנו — דברו עם הבוט של Bot 10 בעצמכם עכשיו
+          אל תאמינו למצגות — תבחנו את סטנדרט הבסיס שלנו בטלפון שלכם עכשיו
         </h2>
         <p className="live-bot-subtitle">
-          הזינו את מספר הנייד שלכם, אמתו בקוד SMS קצר דרך Telnyx, ותוך שניות הבוט שלנו יתקשר אליכם לשיחה חיה — עם תגובה של פחות משנייה ורגש אנושי אמיתי.
+          לפני שמדברים על אינטגרציות, אבטחה וחיסכון למוקד — הזינו מספר נייד, אמתו בקוד SMS קצר דרך Telnyx, ותוך שניות הבוט יתקשר אליכם לשיחה חיה עם תגובה מתחת לשנייה ורגש אנושי אמיתי.
         </p>
 
         {/* 3-Step Progress Bar */}
@@ -383,7 +383,7 @@ export default function LiveBotCallWidget({ onOpenLeadModal }) {
                 onClick={handleLeadFallback}
               >
                 <Sparkles size={18} />
-                <span>אהבתם? תאמו בניית בוט כזה לעסק שלכם</span>
+                <span>אהבתם את הבסיס? תאמו אפיון למערכת של הארגון שלכם</span>
                 <ArrowLeft size={18} />
               </button>
 
