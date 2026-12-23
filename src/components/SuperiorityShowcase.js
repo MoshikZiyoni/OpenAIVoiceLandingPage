@@ -82,117 +82,70 @@ export default function SuperiorityShowcase({ onOpenLeadModal }) {
           </p>
         </div>
 
-        {/* Layer 1: Baseline Standard in 2027 */}
-        <div className="superiority-layer-header scroll-reveal">
-          <span className="superiority-layer-pill baseline">
-            שכבה 1 — סטנדרט הבסיס שלנו ב-2027
-          </span>
-          <p className="superiority-layer-note">
-            הדברים שאצלנו מובנים מאליהם מהיום הראשון — ואיפה שרוב השוק עדיין תקוע
-          </p>
-        </div>
-
-        <div className="superiority-grid">
-          {/* Pillar 1: Sub-second Latency */}
-          <div className="superiority-card scroll-reveal-scale" data-delay="0">
-            <div className="superiority-card-top">
-              <div className="superiority-icon-wrap speed">
-                <Zap size={28} />
-              </div>
-              <div className="superiority-metric-pill speed">
-                <span>&lt; 1 שניה</span>
-                <small>0.5–0.8 שנ׳ לתחילת תשובה</small>
-              </div>
-            </div>
-
-            <h3 className="superiority-card-title">
-              מהירות תגובה של פחות משנייה (ואפשר גם פחות מזה)
-            </h3>
-            <p className="superiority-card-desc">
-              בזמן שאצל המתחרים יש שתיקה מביכה של 3–4 שניות אחרי כל משפט, המנוע שלנו מתחיל לענות כמעט מיד — בקצב של שיחה אנושית טבעית.
-            </p>
-
-            <div className="latency-compare-box">
-              <div className="latency-row">
-                <div className="latency-row-head">
-                  <span className="latency-label bot10">Bot 10 (מנוע זמן-אמת)</span>
-                  <span className="latency-value bot10">~0.5–0.8 שנ׳</span>
-                </div>
-                <div className="latency-bar-track">
-                  <div className="latency-bar-fill-bot10" />
-                </div>
-                <div className="latency-caption bot10">תגובה מיידית, אפס שתיקות מביכות</div>
-              </div>
-
-              <div className="latency-row">
-                <div className="latency-row-head">
-                  <span className="latency-label comp">בוטים מתחרים בשוק</span>
-                  <span className="latency-value comp">2.5–4.5 שנ׳</span>
-                </div>
-                <div className="latency-bar-track">
-                  <div className="latency-bar-fill-comp" />
-                </div>
-                <div className="latency-caption comp">השהיה שמסגירה שזה בוט וגורמת לניתוקים</div>
-              </div>
-            </div>
-
-            <ul className="superiority-bullets">
-              <li>
-                <CheckCircle2 size={17} className="sup-check" />
-                <span>תגובה זורמת בזמן אמת — ואף מתחת לחצי שנייה בתסריטים ממוקדים</span>
-              </li>
-              <li>
-                <CheckCircle2 size={17} className="sup-check" />
-                <span>טיפול טבעי בקטיעות (Barge-In): עוצר מיד כשהלקוח נכנס לדבריו</span>
-              </li>
-              <li>
-                <CheckCircle2 size={17} className="sup-check" />
-                <span>אפס המתנות והשהיות בין משפט למשפט לאורך כל השיחה</span>
-              </li>
-            </ul>
+        {/* Layer 1: Compact Baseline Standard in 2027 */}
+        <div className="baseline-2027-box scroll-reveal">
+          <div className="baseline-2027-head">
+            <span className="superiority-layer-pill baseline">
+              שכבה 1 — סטנדרט הבסיס שלנו ב-2027
+            </span>
+            <span className="superiority-layer-note">
+              מה שאצלנו מובן מאליו מהיום הראשון — ואיפה שרוב השוק עדיין תקוע
+            </span>
           </div>
 
-          {/* Pillar 2: Human Emotions & Nuances */}
-          <div className="superiority-card scroll-reveal-scale" data-delay="0.12">
-            <div className="superiority-card-top">
-              <div className="superiority-icon-wrap emotion">
-                <Heart size={28} />
+          <div className="baseline-2027-grid">
+            <div className="baseline-col">
+              <div className="baseline-col-head">
+                <div className="baseline-icon speed">
+                  <Zap size={20} />
+                </div>
+                <div>
+                  <h3 className="baseline-col-title">&lt; 1 שניה לתגובה (0.5–0.8 שנ׳)</h3>
+                  <p className="baseline-col-sub">טיפול טבעי בקטיעות (Barge-In) ואפס שתיקות מביכות</p>
+                </div>
               </div>
-              <div className="superiority-metric-pill emotion">
-                <span>100% נוכחות אנושית</span>
-                <small>רגש, טון וחיוך בקול</small>
+
+              <div className="latency-compare-box compact">
+                <div className="latency-row">
+                  <div className="latency-row-head">
+                    <span className="latency-label bot10">Bot 10 (זמן-אמת)</span>
+                    <span className="latency-value bot10">~0.5–0.8 שנ׳</span>
+                  </div>
+                  <div className="latency-bar-track">
+                    <div className="latency-bar-fill-bot10" />
+                  </div>
+                </div>
+                <div className="latency-row">
+                  <div className="latency-row-head">
+                    <span className="latency-label comp">בוטים מתחרים בשוק</span>
+                    <span className="latency-value comp">2.5–4.5 שנ׳</span>
+                  </div>
+                  <div className="latency-bar-track">
+                    <div className="latency-bar-fill-comp" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            <h3 className="superiority-card-title">
-              רגשות, צחוקים וניואנסים אנושיים — ממש כמו בן אדם
-            </h3>
-            <p className="superiority-card-desc">
-              הבוט שלנו לא מקריא טקסט מונוטוני. הוא קורא את המצב של הלקוח, מתאים את הקצב והרגש בזמן אמת, ומגיב עם צחוקים קלים, נשימות והיסוסים טבעיים — ממש כמו נציג אנושי מוביל.
-            </p>
+            <div className="baseline-col">
+              <div className="baseline-col-head">
+                <div className="baseline-icon emotion">
+                  <Heart size={20} />
+                </div>
+                <div>
+                  <h3 className="baseline-col-title">100% נוכחות אנושית ורגשות</h3>
+                  <p className="baseline-col-sub">אינטונציה טבעית בעברית מדוברת + שכפול קול אישי (Voice Cloning)</p>
+                </div>
+              </div>
 
-            <div className="emotion-chips-grid">
-              {EMOTION_CHIPS.map((chip, idx) => (
-                <span key={idx} className="emotion-chip">
-                  {chip}
-                </span>
-              ))}
+              <div className="emotion-chips-grid compact">
+                {EMOTION_CHIPS.map((chip, idx) => (
+                  <span key={idx} className="emotion-chip compact">
+                    {chip}
+                  </span>
+                ))}
+              </div>
             </div>
-
-            <ul className="superiority-bullets">
-              <li>
-                <CheckCircle2 size={17} className="sup-check emotion" />
-                <span>מזהה התנגדויות, היסוס או חוסר סבלנות ומשנה גישה בהתאם</span>
-              </li>
-              <li>
-                <CheckCircle2 size={17} className="sup-check emotion" />
-                <span>אינטונציה חמה וטבעית בעברית מדוברת — לא עברית מתורגמת או נוקשה</span>
-              </li>
-              <li>
-                <CheckCircle2 size={17} className="sup-check emotion" />
-                <span>שילוב מושלם עם שכפול קול אישי (Voice Cloning) של בעל העסק</span>
-              </li>
-            </ul>
           </div>
         </div>
 

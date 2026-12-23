@@ -1,11 +1,9 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import HeroAudioPlayer from './components/HeroAudioPlayer';
 import LeadCaptureForm from './components/LeadCaptureForm';
 import LeadModal from './components/LeadModal';
 import LiteYouTubeEmbed from './components/LiteYouTubeEmbed';
 import StickyMobileBar from './components/StickyMobileBar';
-import UpgradedRoiCalculator from './components/UpgradedRoiCalculator';
 import PricingSection from './components/PricingSection';
 import IndustrySolutions from './components/IndustrySolutions';
 import LiveBotCallWidget from './components/LiveBotCallWidget';
@@ -31,10 +29,7 @@ import nextgenTravel from './nextgen_travel_cruise.mp3?url';
 import nextgenInsurance from './nextgen_insurance_verification.mp3?url';
 //Import Images
 import updatedLogo from './new_logo_white.webp?url';
-import how_it from './how_it.webp'
-import record_image from './recored_image.webp'
 import other_logo from './other_logo.webp'
-import qa_logo from './qa.webp'
 import bshvilLogo from './bshvilLogo.webp'
 import dashboardPreview from './dashboardPreview.webp'
 import combinedDashboard from './combined_dashboard.webp'
@@ -3617,9 +3612,10 @@ export default function LandingPage() {
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [leadModalSource, setLeadModalSource] = useState('homepage_modal');
   const [selectedPlan, setSelectedPlan] = useState(null);
-  const [calculatorData, setCalculatorData] = useState(null);
   const [listenedRecordings, setListenedRecordings] = useState([]);
   const [showAllRecordings, setShowAllRecordings] = useState(false);
+  const [activeShowcaseTab, setActiveShowcaseTab] = useState('recordings');
+  const [showDemoVideo, setShowDemoVideo] = useState(false);
 
   const handleTrackPlay = (title) => {
     setListenedRecordings(prev => prev.includes(title) ? prev : [...prev, title]);
@@ -3628,12 +3624,6 @@ export default function LandingPage() {
   const handleSelectPlan = (planName) => {
     setSelectedPlan(planName);
     setLeadModalSource('pricing_plan');
-    setIsLeadModalOpen(true);
-  };
-
-  const handleCalculatorCta = (data) => {
-    setCalculatorData(data);
-    setLeadModalSource('roi_calculator');
     setIsLeadModalOpen(true);
   };
 
@@ -3908,10 +3898,6 @@ export default function LandingPage() {
     {
       question: "האם אתם מתחברים ל-CRM, ERP ולמרכזייה הקיימת בארגון?",
       answer: "כן. Bot 10 מתממשק דו-כיוונית למרכזיות טלפוניה, בסיסי נתונים, מערכות CRM ו-ERP מובילות (Priority, Salesforce, Monday, HubSpot, Fireberry) ו-API פנימי מותאם."
-    },
-    {
-      question: "תוך כמה זמן אפשר להפעיל את העוזר הקולי?",
-      answer: "תהליך ההטמעה משתנה בהתאם למורכבות התהליכים ולבדיקות האיכות והציות. ברוב המקרים, תוך כשבועיים של אפיון, חיבורים וטסטים — המערכת עולה לאוויר בצורה מדויקת ומבוקרת."
     }
   ];
 
@@ -3922,12 +3908,6 @@ export default function LandingPage() {
     { feature: "מהירות תגובה ואיכות אנושית", human: "~0.5–1 שניה (תלוי עייפות ושחיקה)", competitor: "2.5–4.5 שניות דיליי + קול רובוטי", bot: "< 1 שניה + רגשות ו-Barge-In (בייסיק אצלנו)" },
     { feature: "זמינות ושיחות במקביל", human: "9:00–17:00 · שיחה אחת בלבד בכל רגע", competitor: "24/7 · מוגבל בתסריטים מורכבים", bot: "24/7/365 · שיחות מקביליות ללא תור" },
     { feature: "שיחות יוצאות ו-Follow-Up", human: "נשחק ומפסיק לעקוב אחרי ניסיון 1–2", competitor: "חיוג בסיסי ללא חוקיות עסקית", bot: "Follow-Up חכם + חוקיות שבתות וחגים" },
-  ];
-
-  const testimonials = [
-    { name: "דורון מאירי", role: "מנכ״ל סוכנות ביטוח", text: "הבוט חסך לנו שעתיים ביום של סינון לידים. פשוט תענוג." },
-    { name: "ענת שקד", role: "בעלת משרד תיווך", text: "הלקוחות לא מאמינים שהם דיברו עם בוט. זה סגר לי עסקאות שהייתי מפספסת בגלל עומס." },
-    { name: "ירון פלד", role: "מנהל מכירות", text: "השירות הכי טוב שעשיתי לעסק. הלידים מגיעים חמים ומוכנים לסגירה." }
   ];
 
 
@@ -4045,7 +4025,7 @@ export default function LandingPage() {
               </ul>
             </li>
             <li><a href="#why-number-one" onClick={() => setIsMenuOpen(false)}>יתרונות</a></li>
-            <li><a href="#recordings" onClick={() => setIsMenuOpen(false)}>הקלטות</a></li>
+            <li><a href="#recordings" onClick={() => { setActiveShowcaseTab('recordings'); setIsMenuOpen(false); }}>הקלטות</a></li>
             <li><Link to="/roi-calculator" onClick={() => setIsMenuOpen(false)}>מחשבון ROI</Link></li>
             <li><a href="#pricing" onClick={() => setIsMenuOpen(false)}>חבילות</a></li>
             <li><Link to="/blog" onClick={() => setIsMenuOpen(false)}>בלוג AI</Link></li>
@@ -4142,15 +4122,6 @@ export default function LandingPage() {
                 <Sparkles size={18} />
                 תיאום פגישת אפיון לארגון
               </button>
-              <a href="#enterprise-impact" className="cta-button-secondary">
-                תוצאות ומספרים ממוקדים
-                <BarChart3 size={18} />
-              </a>
-            </div>
-
-            {/* Above-the-fold Hero Audio Player */}
-            <div id="hero-flagship-player" style={{ width: '100%' }}>
-              <HeroAudioPlayer audioSrc={cloneVoice} onPlayTrack={handleTrackPlay} />
             </div>
           </div>
 
@@ -4256,8 +4227,8 @@ export default function LandingPage() {
       {/* Two-Layer Superiority Showcase (2027 Baseline + Enterprise Security & Engineering) */}
       <SuperiorityShowcase onOpenLeadModal={handleOpenLeadModal} />
 
-      {/* Comparison Section */}
-      <section className="section comparison-section">
+      {/* Comparison Section + Compact ROI Calculator Banner */}
+      <section id="comparison" className="section comparison-section">
         <h2 className="section-title scroll-reveal">השוואה שקופה: Bot 10 מול נציג אנושי ומתחרים</h2>
         <div className="comparison-table-container">
           <table className="comparison-table">
@@ -4281,462 +4252,365 @@ export default function LandingPage() {
             </tbody>
           </table>
         </div>
-        <div style={{ textAlign: 'center', margin: '28px 0 0', width: '100%', display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span>רוצים לבדוק לפי הנתונים שלכם?</span>
-          <Link
-            to="/cost-calculator"
-            style={{
-              fontSize: '1rem',
-              fontWeight: '700',
-              color: '#f9bb2b',
-              textDecoration: 'none',
-              borderBottom: '2px solid #f9bb2b'
-            }}
-          >
-            חישוב ROI - כמה תחסכו בחודש?
+
+        <div className="roi-cta-banner scroll-reveal">
+          <div className="roi-cta-banner-text">
+            <h3>רוצים לחשב במדויק כמה המוקד שלכם יחסוך בשנה?</h3>
+            <p>הזינו את כמות השיחות החודשית ועלות שעת המעביד במחשבון ה-ROI האינטראקטיבי שלנו.</p>
+          </div>
+          <Link to="/roi-calculator" className="cta-button btn-shimmer roi-cta-banner-btn">
+            <span>פתח את מחשבון ה-ROI המלא ←</span>
           </Link>
         </div>
-      </section >
+      </section>
 
-      {/* Interactive Savings / ROI Calculator Widget */}
-      <UpgradedRoiCalculator onCtaClick={handleCalculatorCta} />
+      {/* Unified 4-Tab System Showcase (Replaces Dashboard, Diagrams, Workflow, CRM, Recordings & Video) */}
+      <section id="system-showcase" className="section system-showcase-section" style={{ position: 'relative' }}>
+        <span id="recordings" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }} />
+        <span id="how-it-works" style={{ position: 'absolute', top: '-90px', visibility: 'hidden' }} />
 
-      {/* Dashboard & Control Section */}
-      <section className="section" style={{ color: '#fff' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className="section-title scroll-reveal" style={{ textAlign: 'center', marginBottom: '10px' }}>שליטה מלאה ומעקב חכם בידיים שלכם</h2>
-          <p className="scroll-reveal" style={{ maxWidth: '750px', margin: '0 auto 50px', fontSize: '1.15rem', color: '#cbd5e1', textAlign: 'center', lineHeight: '1.7' }}>
-            דשבורד הניהול של Bot 10 מעניק לכם שליטה מוחלטת על פעילות הסוכן הקולי, החל ממעקב אנליטי מקיף ועד להגדרות תזמון מותאמות אישית.
+        <div className="showcase-header scroll-reveal">
+          <div className="enterprise-badge">
+            <Sparkles size={15} />
+            <span>הצצה למערכת ולביצועים בפועל</span>
+          </div>
+          <h2 className="section-title">
+            הקלטות אמיתיות, דשבורד שליטה, אינטגרציות ותהליך הקמה
+          </h2>
+          <p className="enterprise-subtitle">
+            במקום לגלול 6 מסכים נפרדים — עברו בין הטאבים ובחנו בדיוק מה שחשוב לכם.
           </p>
-
-          <div className="dashboard-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-            gap: '30px'
-          }}>
-            {/* Dashboard Card 1 - Analytics */}
-            <div className="dashboard-showcase-card glass-card scroll-reveal-scale" style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              padding: '24px',
-              borderRadius: '24px',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-glass)'
-            }}>
-              <div style={{ marginBottom: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'flex-end', marginBottom: '12px' }}>
-                  <h3 style={{ fontSize: '1.35rem', fontWeight: '700', color: '#f9bb2b', margin: 0 }}>אנליטיקות וניהול שיחות בזמן אמת</h3>
-                  <BarChart3 size={24} style={{ color: '#f9bb2b' }} />
-                </div>
-                <p style={{ fontSize: '0.95rem', color: '#cbd5e1', lineHeight: '1.6', textAlign: 'right', margin: 0 }}>
-                  עקבו אחר סטטיסטיקות השיחות שלכם בכל רגע נתון. קבלו דוחות מפורטים על איכות המענה, זמני שיחה, סינון לידים חכם ואחוזי סגירת פגישות בעסק.
-                </p>
-              </div>
-              <div style={{
-                borderRadius: '16px',
-                overflow: 'hidden',
-                boxShadow: '0 15px 35px rgba(0,0,0,0.4)',
-                border: '1px solid rgba(255,255,255,0.08)'
-              }}>
-                <img src={dashboardPreview} alt="דשבורד אנליטיקות Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
-              </div>
-            </div>
-
-            {/* Dashboard Card 2 - Follow Up System */}
-            <div className="dashboard-showcase-card glass-card scroll-reveal-scale" style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              padding: '24px',
-              borderRadius: '24px',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-glass)'
-            }}>
-              <div style={{ marginBottom: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'flex-end', marginBottom: '12px' }}>
-                  <h3 style={{ fontSize: '1.35rem', fontWeight: '700', color: '#f9bb2b', margin: 0 }}>מערך Follow-up וחוקיות חכמה</h3>
-                  <RefreshCw size={24} style={{ color: '#f9bb2b' }} />
-                </div>
-                <p style={{ fontSize: '0.95rem', color: '#cbd5e1', lineHeight: '1.6', textAlign: 'right', margin: 0 }}>
-                  מערכת חוקיות Follow-up מתקדמת עם שליטה מוחלטת על שעות וימי הפעילות (תזמונים מותאמים), הגדרת מרווחי ניסיונות חיוג מחדש, והשבתה אוטומטית מלאה בחגים ובשבתות.
-                </p>
-              </div>
-              <div style={{
-                borderRadius: '16px',
-                overflow: 'hidden',
-                boxShadow: '0 15px 35px rgba(0,0,0,0.4)',
-                border: '1px solid rgba(255,255,255,0.08)'
-              }}>
-                <img src={combinedDashboard} alt="מערך Follow up מקיף Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </div>
-
-          {/* AI Call & Customer Scoring + What We Specialize In */}
-          <div style={{
-            marginTop: '48px',
-            background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.85), rgba(8, 12, 24, 0.92))',
-            border: '1px solid rgba(249, 187, 43, 0.28)',
-            borderRadius: '22px',
-            padding: '32px 24px',
-            direction: 'rtl'
-          }}>
-            <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 28px' }}>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                background: 'rgba(249, 187, 43, 0.14)',
-                border: '1px solid rgba(249, 187, 43, 0.35)',
-                color: '#f9bb2b',
-                fontSize: '0.86rem',
-                fontWeight: 700,
-                marginBottom: '12px'
-              }}>
-                <span>AI Insights &amp; Lead Scoring 0–100</span>
-              </div>
-              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', fontWeight: 800, color: '#fff', margin: '0 0 12px' }}>
-                ציון AI אוטומטי לכל שיחה ולקוח — ומומחיות שמייצרת מכירות
-              </h3>
-              <p style={{ fontSize: '1.05rem', color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
-                כל שיחה מוקלטת, מתומללת ומקבלת ציון איכות אוטומטי (0–100 + סנטימנט חיובי/ניטרלי/שלילי) כדי שצוות המכירות שלכם יתמקד רק בלידים החמים ביותר.
-              </p>
-            </div>
-
-            <div style={{
-              borderRadius: '16px',
-              overflow: 'hidden',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-              marginBottom: '28px'
-            }}>
-              <img
-                src={aiCallInsightsImg}
-                alt="דשבורד ציוני שיחות ולקוחות AI - Bot 10"
-                style={{ width: '100%', display: 'block' }}
-              />
-            </div>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-              gap: '16px',
-              textAlign: 'right'
-            }}>
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
-                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ חיבור מלא לכל המערכות</h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
-                  התממשקות דו-כיוונית לכל CRM, ERP, יומני פגישות, וואטסאפ, Zapier, Make ו-API מותאם — בלי עבודה ידנית.
-                </p>
-              </div>
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
-                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ הבוט שנשמע הכי אנושי שיש</h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
-                  תגובה תוך פחות משנייה (&lt; 1 שניה), צחוקים, רגשות, היסוסים, נשימות טבעיות, אינטונציה חמה, טיפול בקטיעות והתנגדויות בזמן אמת ושכפול קול אישי — אפס תחושה רובוטית.
-                </p>
-              </div>
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
-                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ עבודה ישירה עם מומחים</h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
-                  אתם לא לבד מול מערכת — אנחנו מאפיינים, כותבים תסריטי מכירה שיודעים לקרוא את השוק ומשפרים המרות באופן שוטף.
-                </p>
-              </div>
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
-                <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ ציון שיחה וייצוא לאקסל</h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
-                  דירוג AI מיידי לכל שיחה ולקוח, האזנה בלחיצה, חיפוש לפי מספר טלפון וייצוא מלא לאקסל בלחיצת כפתור.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section >
-
-      {/* Scenario Flow Diagram Section */}
-      <section className="section scroll-reveal" style={{ padding: '56px 20px' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
-          <h2 className="section-title">איך זה עובד בפועל? תרשים זרימה</h2>
-          <p style={{ maxWidth: '700px', margin: '0 auto 30px', fontSize: '1.2rem', color: '#cbd5e1' }}>
-            הנה תיאור גרפי של תהליך ניהול השיחה והאינטגרציה של Bot 10 עם המערכות שלכם:
-          </p>
-
-          {/* Interactive tabs to choose scenario */}
-          <div style={{
-            display: 'inline-flex',
-            background: 'rgba(15, 22, 42, 0.6)',
-            padding: '6px',
-            borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            marginBottom: '35px',
-            gap: '8px',
-            flexWrap: 'wrap',
-            justifyContent: 'center'
-          }}>
-            <button
-              className="diagram-tab-btn"
-              onClick={() => handleDiagramChange('scenario1')}
-              style={{
-                padding: '12px 24px',
-                borderRadius: '12px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: activeDiagram === 'scenario1' ? '800' : '500',
-                fontSize: '1rem',
-                fontFamily: 'inherit',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                background: activeDiagram === 'scenario1' ? '#1c7895' : 'transparent',
-                color: activeDiagram === 'scenario1' ? '#fefef9' : '#94a3b8',
-                boxShadow: activeDiagram === 'scenario1' ? '0 4px 15px rgba(28, 120, 149, 0.4)' : 'none',
-              }}
-            >
-              תרחיש 1: שיחה נכנסת וטיפול בלידים
-            </button>
-            <button
-              className="diagram-tab-btn"
-              onClick={() => handleDiagramChange('scenario2')}
-              style={{
-                padding: '12px 24px',
-                borderRadius: '12px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: activeDiagram === 'scenario2' ? '800' : '500',
-                fontSize: '1rem',
-                fontFamily: 'inherit',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                background: activeDiagram === 'scenario2' ? '#1c7895' : 'transparent',
-                color: activeDiagram === 'scenario2' ? '#fefef9' : '#94a3b8',
-                boxShadow: activeDiagram === 'scenario2' ? '0 4px 15px rgba(28, 120, 149, 0.4)' : 'none',
-              }}
-            >
-              תרחיש 2: מעקב ושיחות יוצאות (Follow-up)
-            </button>
-            <button
-              className="diagram-tab-btn"
-              onClick={() => handleDiagramChange('scenario3')}
-              style={{
-                padding: '12px 24px',
-                borderRadius: '12px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: activeDiagram === 'scenario3' ? '800' : '500',
-                fontSize: '1rem',
-                fontFamily: 'inherit',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                background: activeDiagram === 'scenario3' ? '#1c7895' : 'transparent',
-                color: activeDiagram === 'scenario3' ? '#fefef9' : '#94a3b8',
-                boxShadow: activeDiagram === 'scenario3' ? '0 4px 15px rgba(28, 120, 149, 0.4)' : 'none',
-              }}
-            >
-              תרחיש 3: תיאום פגישות אוטומטי מ-CRM
-            </button>
-            <button
-              className="diagram-tab-btn"
-              onClick={() => handleDiagramChange('scenario4')}
-              style={{
-                padding: '12px 24px',
-                borderRadius: '12px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: activeDiagram === 'scenario4' ? '800' : '500',
-                fontSize: '1rem',
-                fontFamily: 'inherit',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                background: activeDiagram === 'scenario4' ? '#1c7895' : 'transparent',
-                color: activeDiagram === 'scenario4' ? '#fefef9' : '#94a3b8',
-                boxShadow: activeDiagram === 'scenario4' ? '0 4px 15px rgba(28, 120, 149, 0.4)' : 'none',
-              }}
-            >
-              תרחיש 4: ניתוב ומענה במרכזייה (IVR)
-            </button>
-          </div>
-
-          {/* Diagram Slider Container with Right/Left Navigation Chevrons */}
-          <div style={{ position: 'relative', width: '100%', maxWidth: '1000px', margin: '0 auto', display: 'flex', alignItems: 'center' }}>
-            <button
-              className="diagram-arrow prev"
-              onClick={handlePrevDiagram}
-              aria-label="התרחיש הקודם"
-            >
-              <ChevronRight size={24} />
-            </button>
-
-            <div
-              className="diagram-container-3d"
-              style={{
-                flex: 1,
-                borderRadius: '24px',
-                overflow: 'hidden',
-                boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                background: 'rgba(15, 22, 42, 0.4)',
-                padding: '20px'
-              }}
-            >
-              <img
-                src={
-                  activeDiagram === 'scenario1' ? scenarioDiagram :
-                    activeDiagram === 'scenario2' ? scenarioDiagram2 :
-                      activeDiagram === 'scenario3' ? scenarioDiagram3 :
-                        scenarioDiagram4
-                }
-                alt={
-                  activeDiagram === 'scenario1' ? "תרשים זרימת שיחה של Bot 10 - שיחה נכנסת וטיפול בלידים" :
-                    activeDiagram === 'scenario2' ? "תרשים זרימת שיחה של Bot 10 - מעקב ושיחות יוצאות (Follow-up)" :
-                      activeDiagram === 'scenario3' ? "תרשים זרימת שיחה של Bot 10 - תיאום פגישות אוטומטי מלידים" :
-                        "תרשים זרימת שיחה של Bot 10 - ניתוב שיחות ומענה במרכזייה"
-                }
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                  borderRadius: '14px',
-                  transition: 'opacity 0.25s ease-in-out, transform 0.25s ease-in-out',
-                  opacity: isTransitioning ? 0 : 1,
-                  transform: isTransitioning ? 'scale(0.98)' : 'scale(1)'
-                }}
-              />
-            </div>
-
-            <button
-              className="diagram-arrow next"
-              onClick={handleNextDiagram}
-              aria-label="התרחיש הבא"
-            >
-              <ChevronLeft size={24} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works Section */}
-      <section id="how-it-works" className="section how-it-works-section">
-        <h2 className="section-title scroll-reveal">איך זה עובד? שותפות להצלחה</h2>
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <img src={how_it} alt="תהליך העבודה" className="logo-image" style={{ maxHeight: '100px' }} loading="lazy" decoding="async" />
-        </div>
-        <div className="how-it-works-grid">
-          {howItWorksSteps.map((step, index) => (
-            <div className="how-it-works-card scroll-reveal" key={index} data-delay={`${index * 0.12}`}>
-              <div className="how-it-works-icon-wrapper">
-                <step.icon size={30} className="how-it-works-icon" />
-                <span className="how-it-works-step-number">{index + 1}</span>
-              </div>
-              <h3 className="how-it-works-title">{step.title}</h3>
-              <p className="how-it-works-description">{step.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Integrations Section */}
-      <section className="section">
-        <h2 className="section-title scroll-reveal" style={{ fontSize: '2.3rem' }}>
-          מתממשק למערכות הארגון שלכם
-        </h2>
-        <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '1.1rem', maxWidth: '750px', margin: '12px auto 0 auto' }} className="scroll-reveal">
-          סנכרון מלא וחיבור בזמן אמת לכל מערכות ה-CRM, ERP, מרכזיות וכלי האוטומציה המובילים
-        </p>
-
-        <div className="crm-section-container">
-          <div className="crm-ambient-glow" />
-
-          <div className="crm-floating-grid">
-            {crmLogos.map((item, index) => (
-              <div
-                key={item.id}
-                className="crm-card-wrapper scroll-reveal"
-                data-delay={`${index * 0.1}`}
-              >
-                <div
-                  className="crm-floating-card"
-                  style={{
-                    animation: item.floatAnim,
-                  }}
-                >
-                  <div className="crm-logo-img-wrapper">
-                    <img src={item.logo} alt={item.name} className="crm-logo-img" loading="lazy" decoding="async" />
-                  </div>
-                  <div className="crm-logo-title">{item.name}</div>
-                  <div className="crm-logo-desc">{item.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recordings Section (4 flagship visible by default, 10 more expandable) */}
-      <section id="recordings" className="section">
-        <h2 className="section-title scroll-reveal">שמעו את הבוט שלנו בפעולה</h2>
-        <div style={{ textAlign: 'center', marginBottom: '26px' }}>
-          <img src={record_image} alt="דוגמאות הקלטות" className="logo-image" style={{ maxHeight: '84px' }} loading="lazy" decoding="async" />
-        </div>
-        <p style={{ textAlign: 'center', fontSize: '1.12rem', color: '#cbd5e1', margin: '0 auto 36px', maxWidth: '760px' }}>
-          הקלטות אמיתיות של הדור החדש ושכפול קול בלעדי — שימו לב למהירות, לאינטונציה ולטבעיות.
-        </p>
-
-        <div className="recordings-grid" style={{ marginBottom: '28px' }}>
-          <AudioPlayer
-            key="flagship-clone"
-            title={recordings[0].title}
-            description={recordings[0].description}
-            audioSrc={recordings[0].audioSrc}
-            badge={recordings[0].badge}
-            isFeatured={recordings[0].isFeatured}
-            tags={recordings[0].tags}
-            onTrackPlay={handleTrackPlay}
-          />
-          {nextGenRecordings.map((recording, index) => (
-            <AudioPlayer
-              key={`nextgen-${index}`}
-              title={recording.title}
-              description={recording.description}
-              audioSrc={recording.audioSrc}
-              badge={recording.badge}
-              tags={recording.tags}
-              style={{ animationDelay: `${index * 0.08 + 0.15}s` }}
-              onTrackPlay={handleTrackPlay}
-            />
-          ))}
         </div>
 
-        <div className="recordings-expand-wrap">
+        <div className="showcase-tabs-bar" role="tablist" aria-label="הצצה למערכת Bot 10">
           <button
             type="button"
-            className="recordings-expand-btn"
-            onClick={() => setShowAllRecordings((prev) => !prev)}
-            aria-expanded={showAllRecordings}
+            role="tab"
+            aria-selected={activeShowcaseTab === 'recordings'}
+            className={`showcase-tab-btn ${activeShowcaseTab === 'recordings' ? 'active' : ''}`}
+            onClick={() => setActiveShowcaseTab('recordings')}
           >
-            {showAllRecordings ? 'הסתר הקלטות נוספות ▴' : `הצג עוד ${recordings.length - 1} הקלטות במגוון תחומים ▾`}
+            🎙️ הקלטות והדגמה
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeShowcaseTab === 'dashboard'}
+            className={`showcase-tab-btn ${activeShowcaseTab === 'dashboard' ? 'active' : ''}`}
+            onClick={() => setActiveShowcaseTab('dashboard')}
+          >
+            📊 דשבורד ו-AI QA
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeShowcaseTab === 'integrations'}
+            className={`showcase-tab-btn ${activeShowcaseTab === 'integrations' ? 'active' : ''}`}
+            onClick={() => setActiveShowcaseTab('integrations')}
+          >
+            🔌 אינטגרציות CRM/ERP
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeShowcaseTab === 'workflow'}
+            className={`showcase-tab-btn ${activeShowcaseTab === 'workflow' ? 'active' : ''}`}
+            onClick={() => setActiveShowcaseTab('workflow')}
+          >
+            ⚙️ איך זה עובד?
           </button>
         </div>
 
-        {showAllRecordings && (
-          <div className="recordings-grid" style={{ marginTop: '28px' }}>
-            {recordings.slice(1).map((recording, index) => (
-              <AudioPlayer
-                key={`extra-${index}`}
-                title={recording.title}
-                description={recording.description}
-                audioSrc={recording.audioSrc}
-                badge={recording.badge}
-                tags={recording.tags}
-                onTrackPlay={handleTrackPlay}
-              />
-            ))}
-          </div>
-        )}
+        <div className="showcase-panel" role="tabpanel">
+          {activeShowcaseTab === 'recordings' && (
+            <div>
+              <div className="recordings-grid">
+                <AudioPlayer
+                  key="flagship-clone"
+                  title={recordings[0].title}
+                  description={recordings[0].description}
+                  audioSrc={recordings[0].audioSrc}
+                  badge={recordings[0].badge}
+                  isFeatured={recordings[0].isFeatured}
+                  tags={recordings[0].tags}
+                  onTrackPlay={handleTrackPlay}
+                />
+                <AudioPlayer
+                  key="flagship-insurance"
+                  title={nextGenRecordings[2].title}
+                  description={nextGenRecordings[2].description}
+                  audioSrc={nextGenRecordings[2].audioSrc}
+                  badge={nextGenRecordings[2].badge}
+                  tags={nextGenRecordings[2].tags}
+                  onTrackPlay={handleTrackPlay}
+                />
+                <AudioPlayer
+                  key="flagship-travel"
+                  title={nextGenRecordings[1].title}
+                  description={nextGenRecordings[1].description}
+                  audioSrc={nextGenRecordings[1].audioSrc}
+                  badge={nextGenRecordings[1].badge}
+                  tags={nextGenRecordings[1].tags}
+                  onTrackPlay={handleTrackPlay}
+                />
+              </div>
 
-        <div id="demo-video" className="demo-video-compact">
-          <h3 style={{ textAlign: 'center', fontSize: '1.5rem', fontWeight: 800, color: '#fefef9', margin: '0 0 18px' }}>
-            סרטון הדגמה בלייב
-          </h3>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <LiteYouTubeEmbed videoId="6nNhLIcDXA0" title="שיחה בלייב עם הסוכן הקולי של Bot 10 בשכפול קול אישי" />
-          </div>
+              <div className="recordings-expand-wrap" style={{ marginTop: '24px', gap: '12px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="recordings-expand-btn"
+                  onClick={() => setShowAllRecordings((prev) => !prev)}
+                  aria-expanded={showAllRecordings}
+                >
+                  {showAllRecordings ? 'הסתר הקלטות נוספות ▴' : `הצג עוד ${recordings.length} הקלטות במגוון תחומים ▾`}
+                </button>
+                <button
+                  type="button"
+                  className="recordings-expand-btn"
+                  onClick={() => setShowDemoVideo((prev) => !prev)}
+                  aria-expanded={showDemoVideo}
+                >
+                  {showDemoVideo ? 'הסתר סרטון הדגמה ▴' : 'צפה בסרטון הדגמה בלייב ▾'}
+                </button>
+              </div>
+
+              {showAllRecordings && (
+                <div className="recordings-grid" style={{ marginTop: '24px' }}>
+                  {[nextGenRecordings[0], ...recordings.slice(1)].map((recording, index) => (
+                    <AudioPlayer
+                      key={`extra-${index}`}
+                      title={recording.title}
+                      description={recording.description}
+                      audioSrc={recording.audioSrc}
+                      badge={recording.badge}
+                      tags={recording.tags}
+                      onTrackPlay={handleTrackPlay}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {showDemoVideo && (
+                <div id="demo-video" className="demo-video-compact">
+                  <div style={{ display: 'flex', justifyContent: 'center' }}>
+                    <LiteYouTubeEmbed videoId="6nNhLIcDXA0" title="שיחה בלייב עם הסוכן הקולי של Bot 10 בשכפול קול אישי" />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeShowcaseTab === 'dashboard' && (
+            <div>
+              <div className="dashboard-grid" style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+                gap: '24px'
+              }}>
+                <div className="dashboard-showcase-card glass-card" style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  padding: '22px',
+                  borderRadius: '22px',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                  border: '1px solid var(--border-glass)'
+                }}>
+                  <div style={{ marginBottom: '16px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'flex-end', marginBottom: '10px' }}>
+                      <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#f9bb2b', margin: 0 }}>אנליטיקות וניהול שיחות בזמן אמת</h3>
+                      <BarChart3 size={22} style={{ color: '#f9bb2b' }} />
+                    </div>
+                    <p style={{ fontSize: '0.94rem', color: '#cbd5e1', lineHeight: '1.6', textAlign: 'right', margin: 0 }}>
+                      דוחות בזמן אמת על איכות המענה, זמני שיחה, סינון לידים ואחוזי סגירת פגישות בארגון.
+                    </p>
+                  </div>
+                  <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
+                    <img src={dashboardPreview} alt="דשבורד אנליטיקות Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div className="dashboard-showcase-card glass-card" style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  padding: '22px',
+                  borderRadius: '22px',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                  border: '1px solid var(--border-glass)'
+                }}>
+                  <div style={{ marginBottom: '16px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'flex-end', marginBottom: '10px' }}>
+                      <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#f9bb2b', margin: 0 }}>מערך Follow-up וחוקיות חכמה</h3>
+                      <RefreshCw size={22} style={{ color: '#f9bb2b' }} />
+                    </div>
+                    <p style={{ fontSize: '0.94rem', color: '#cbd5e1', lineHeight: '1.6', textAlign: 'right', margin: 0 }}>
+                      שליטה מלאה על שעות וימי פעילות, מרווחי חיוג מחדש, והשבתה אוטומטית מלאה בשבתות ובחגים.
+                    </p>
+                  </div>
+                  <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
+                    <img src={combinedDashboard} alt="מערך Follow up מקיף Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </div>
+
+              <div style={{
+                marginTop: '24px',
+                background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.85), rgba(8, 12, 24, 0.92))',
+                border: '1px solid rgba(249, 187, 43, 0.28)',
+                borderRadius: '20px',
+                padding: '24px',
+                direction: 'rtl'
+              }}>
+                <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 18px' }}>
+                  <h3 style={{ fontSize: 'clamp(1.3rem, 2.4vw, 1.7rem)', fontWeight: 800, color: '#fff', margin: '0 0 8px' }}>
+                    ציון AI אוטומטי לכל שיחה (0–100 + סנטימנט) וייצוא לאקסל
+                  </h3>
+                  <p style={{ fontSize: '0.98rem', color: '#cbd5e1', margin: 0, lineHeight: 1.55 }}>
+                    כל שיחה מוקלטת, מתומללת ומדורגת אוטומטית כדי שמנהלי המוקד יראו הכל במבט אחד.
+                  </p>
+                </div>
+                <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(56, 189, 248, 0.25)' }}>
+                  <img src={aiCallInsightsImg} alt="דשבורד ציוני שיחות ולקוחות AI - Bot 10" style={{ width: '100%', display: 'block' }} loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeShowcaseTab === 'integrations' && (
+            <div className="crm-section-container" style={{ padding: '10px 0 0' }}>
+              <div className="crm-floating-grid" style={{ marginTop: '0' }}>
+                {crmLogos.map((item) => (
+                  <div key={item.id} className="crm-card-wrapper">
+                    <div className="crm-floating-card" style={{ animation: item.floatAnim }}>
+                      <div className="crm-logo-img-wrapper">
+                        <img src={item.logo} alt={item.name} className="crm-logo-img" loading="lazy" decoding="async" />
+                      </div>
+                      <div className="crm-logo-title">{item.name}</div>
+                      <div className="crm-logo-desc">{item.desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeShowcaseTab === 'workflow' && (
+            <div>
+              <div className="how-it-works-grid" style={{ marginBottom: '36px' }}>
+                {howItWorksSteps.map((step, index) => (
+                  <div className="how-it-works-card" key={index}>
+                    <div className="how-it-works-icon-wrapper">
+                      <step.icon size={28} className="how-it-works-icon" />
+                      <span className="how-it-works-step-number">{index + 1}</span>
+                    </div>
+                    <h3 className="how-it-works-title">{step.title}</h3>
+                    <p className="how-it-works-description">{step.description}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ maxWidth: '960px', margin: '0 auto', textAlign: 'center' }}>
+                <div style={{
+                  display: 'inline-flex',
+                  background: 'rgba(15, 22, 42, 0.6)',
+                  padding: '6px',
+                  borderRadius: '14px',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  marginBottom: '22px',
+                  gap: '6px',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center'
+                }}>
+                  <button
+                    type="button"
+                    className="diagram-tab-btn"
+                    onClick={() => handleDiagramChange('scenario1')}
+                    style={{
+                      padding: '10px 18px', borderRadius: '10px', border: 'none', cursor: 'pointer',
+                      fontWeight: activeDiagram === 'scenario1' ? '800' : '500', fontSize: '0.92rem', fontFamily: 'inherit',
+                      background: activeDiagram === 'scenario1' ? '#1c7895' : 'transparent',
+                      color: activeDiagram === 'scenario1' ? '#fefef9' : '#94a3b8'
+                    }}
+                  >
+                    תרחיש 1: שיחה נכנסת
+                  </button>
+                  <button
+                    type="button"
+                    className="diagram-tab-btn"
+                    onClick={() => handleDiagramChange('scenario2')}
+                    style={{
+                      padding: '10px 18px', borderRadius: '10px', border: 'none', cursor: 'pointer',
+                      fontWeight: activeDiagram === 'scenario2' ? '800' : '500', fontSize: '0.92rem', fontFamily: 'inherit',
+                      background: activeDiagram === 'scenario2' ? '#1c7895' : 'transparent',
+                      color: activeDiagram === 'scenario2' ? '#fefef9' : '#94a3b8'
+                    }}
+                  >
+                    תרחיש 2: Follow-up ויוצאות
+                  </button>
+                  <button
+                    type="button"
+                    className="diagram-tab-btn"
+                    onClick={() => handleDiagramChange('scenario3')}
+                    style={{
+                      padding: '10px 18px', borderRadius: '10px', border: 'none', cursor: 'pointer',
+                      fontWeight: activeDiagram === 'scenario3' ? '800' : '500', fontSize: '0.92rem', fontFamily: 'inherit',
+                      background: activeDiagram === 'scenario3' ? '#1c7895' : 'transparent',
+                      color: activeDiagram === 'scenario3' ? '#fefef9' : '#94a3b8'
+                    }}
+                  >
+                    תרחיש 3: תיאום מ-CRM
+                  </button>
+                  <button
+                    type="button"
+                    className="diagram-tab-btn"
+                    onClick={() => handleDiagramChange('scenario4')}
+                    style={{
+                      padding: '10px 18px', borderRadius: '10px', border: 'none', cursor: 'pointer',
+                      fontWeight: activeDiagram === 'scenario4' ? '800' : '500', fontSize: '0.92rem', fontFamily: 'inherit',
+                      background: activeDiagram === 'scenario4' ? '#1c7895' : 'transparent',
+                      color: activeDiagram === 'scenario4' ? '#fefef9' : '#94a3b8'
+                    }}
+                  >
+                    תרחיש 4: מרכזייה (IVR)
+                  </button>
+                </div>
+
+                <div style={{ position: 'relative', width: '100%', display: 'flex', alignItems: 'center' }}>
+                  <button type="button" className="diagram-arrow prev" onClick={handlePrevDiagram} aria-label="התרחיש הקודם">
+                    <ChevronRight size={24} />
+                  </button>
+                  <div className="diagram-container-3d" style={{
+                    flex: 1, borderRadius: '20px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.45)',
+                    border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(15, 22, 42, 0.4)', padding: '14px'
+                  }}>
+                    <img
+                      src={
+                        activeDiagram === 'scenario1' ? scenarioDiagram :
+                          activeDiagram === 'scenario2' ? scenarioDiagram2 :
+                            activeDiagram === 'scenario3' ? scenarioDiagram3 :
+                              scenarioDiagram4
+                      }
+                      alt={
+                        activeDiagram === 'scenario1' ? "תרשים זרימת שיחה של Bot 10 - שיחה נכנסת וטיפול בלידים" :
+                          activeDiagram === 'scenario2' ? "תרשים זרימת שיחה של Bot 10 - מעקב ושיחות יוצאות (Follow-up)" :
+                            activeDiagram === 'scenario3' ? "תרשים זרימת שיחה של Bot 10 - תיאום פגישות אוטומטי מלידים" :
+                              "תרשים זרימת שיחה של Bot 10 - ניתוב שיחות ומענה במרכזייה"
+                      }
+                      style={{
+                        width: '100%', height: 'auto', display: 'block', borderRadius: '12px',
+                        transition: 'opacity 0.25s ease-in-out, transform 0.25s ease-in-out',
+                        opacity: isTransitioning ? 0 : 1, transform: isTransitioning ? 'scale(0.98)' : 'scale(1)'
+                      }}
+                    />
+                  </div>
+                  <button type="button" className="diagram-arrow next" onClick={handleNextDiagram} aria-label="התרחיש הבא">
+                    <ChevronLeft size={24} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -4748,35 +4622,17 @@ export default function LandingPage() {
         <IndustrySolutions />
       </div>
 
-      {/* Testimonials Section */}
-      <section className="section">
-        <h2 className="section-title scroll-reveal">מה הלקוחות אומרים?</h2>
-        <div className="testimonials-grid">
-          {testimonials.map((t, i) => (
-            <div key={i} className="testimonial-card">
-              <div style={{ color: '#f9bb2b', fontSize: '2rem', marginBottom: '10px' }}>★★★★★</div>
-              <p className="testimonial-text">"{t.text}"</p>
-              <div className="testimonial-author">{t.name}</div>
-              <div className="testimonial-role">{t.role}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ Section */}
+      {/* FAQ Section (6 focused Enterprise + SEO questions) */}
       <section id="faq" className="section faq-section">
-        <h2 className="section-title scroll-reveal"> שאלות ותשובות </h2>
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <img src={qa_logo} alt="שאלות נפוצות" className="logo-image" style={{ maxHeight: '72px' }} loading="lazy" decoding="async" />
-        </div>
-        <div className="faq-container" style={{ maxWidth: '800px', margin: '0 auto' }}>
+        <h2 className="section-title scroll-reveal">שאלות ותשובות</h2>
+        <div className="faq-container" style={{ maxWidth: '820px', margin: '0 auto' }}>
           {faqData.map((item, index) => (
             <details
               key={index}
               style={{ background: '#1e293b', color: '#fefef9', marginBottom: '10px', borderRadius: '10px', border: '1px solid #334155', padding: '14px 20px' }}
             >
               <summary
-                style={{ fontFamily: 'IBM Plex Sans Hebrew', fontWeight: 'bold', fontSize: '1.1rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
+                style={{ fontFamily: 'IBM Plex Sans Hebrew', fontWeight: 'bold', fontSize: '1.08rem', cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
               >
                 <span>{item.question}</span>
                 <ChevronDown size={20} style={{ color: '#f9bb2b', flexShrink: 0 }} />
@@ -4790,57 +4646,38 @@ export default function LandingPage() {
       </section>
       </main>
 
-      <div className='footer'>
-        <div id="about" className="about-content">
-          <h2 className="section-title scroll-reveal">הסיפור שלנו</h2>
-
-          <div className="about-story">
-            <p>
-              אנחנו ערן ומושיק, שני חברים שהכירו לגמרי במקרה בטיול אחרי צבא, התחברנו בזכות האהבה לחדשנות ורצון אחד פשוט - לעזור לבעלי עסקים להצליח!
+      {/* Compact Founders Strip */}
+      <section id="about" className="section about-compact-section">
+        <h2 className="section-title scroll-reveal">מי עומד מאחורי Bot 10?</h2>
+        <p className="about-compact-subtitle">
+          שילוב של הנדסת תעשייה וניהול עם מומחיות תוכנה ו-NLP לחברות Fortune-500 — כדי לבנות לארגון שלכם מערכת שעובדת בשטח.
+        </p>
+        <div className="founders-section">
+          <div className="founder-card">
+            <h3 className="founder-name">ערן ציפל</h3>
+            <p className="founder-description">
+              מהנדס תעשייה וניהול עם ניסיון חוצה ארגונים בשיפור תהליכים והובלת פרויקטים, ומנהל חברת שיווק דיגיטלי.
             </p>
           </div>
-
-          <div className="founders-section">
-            <div className="founder-card">
-              <h3 className="founder-name">ערן ציפל</h3>
-              <p className="founder-description">
-                מהנדס תעשייה וניהול עם ניסיון חוצה ארגונים בשיפור תהליכים והובלת פרויקטים, מנהל חברת שיווק שמלווה וחושפת עסקים בדיגיטל.
-              </p>
-            </div>
-
-            <div className="founder-card">
-              <h3 className="founder-name">מושיק ציוני</h3>
-              <p className="founder-description">
-                מפתח תוכנה ומומחה לאוטומציות. מפתח Full-Stack ומומחה NLP שבנה מערכות AI לחברות Fortune-500.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-story">
-            <p>
-              במהלך הליווי השיווקי לעסקים הבנו את הכאב שחוזר שוב ושוב - לידים נופלים בין הכיסאות, לקוחות מאוכזבים לא זוכים למענה, זמן שווה כסף - והכול מתבזבז על משאבים לא יעילים.
-              <strong> ככה נולד BOT10.</strong>
+          <div className="founder-card">
+            <h3 className="founder-name">מושיק ציוני</h3>
+            <p className="founder-description">
+              מפתח תוכנה Full-Stack ומומחה NLP ואוטומציות שבנה מערכות AI לחברות Fortune-500.
             </p>
-          </div>
-
-          <div className="mission-text">
-            אנחנו מאמינים שהעתיד שייך למי שמאמין בשינוי ומוכן לאמץ אותו.
-            <br />
-            <strong>בואו נדבר, ונראה איך גם העסק שלכם יכול לגדול עם העוזר הקולי החכם שלנו</strong>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Contact Section */}
-      <section id="contact" className="section" style={{ padding: '80px 20px' }}>
+      <section id="contact" className="section" style={{ padding: '56px 20px' }}>
         <LeadCaptureForm
           sourceSection="bottom_form"
           selectedPlan={selectedPlan}
-          calculatorData={calculatorData}
+          calculatorData={null}
           listenedRecordings={listenedRecordings}
-          title="רוצים לשמוע איך Bot 10 יישמע בעסק שלכם? השאירו טלפון לשיחת אפיון והדגמה אישית"
-          subtitle="אנחנו נכין תסריט ראשוני מותאם לעסק שלכם ונעלה מולכם לשיחת הדגמה קצרה ללא התחייבות."
-          submitButtonText="תכינו לי הדגמה לעסק ודברו איתי ←"
+          title="רוצים לשמוע איך Bot 10 יישמע בארגון שלכם? השאירו טלפון לשיחת אפיון והדגמה אישית"
+          subtitle="אנחנו נכין תסריט ראשוני מותאם לתהליכים שלכם ונעלה מולכם לשיחת הדגמה קצרה ללא התחייבות."
+          submitButtonText="תכינו לי הדגמה ותאמו שיחת אפיון ←"
         />
       </section>
 
@@ -5031,7 +4868,7 @@ export default function LandingPage() {
         onClose={() => setIsLeadModalOpen(false)}
         sourceSection={leadModalSource}
         selectedPlan={selectedPlan}
-        calculatorData={calculatorData}
+        calculatorData={null}
         listenedRecordings={listenedRecordings}
       />    </div >
   );
