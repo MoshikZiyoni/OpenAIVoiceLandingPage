@@ -11,9 +11,7 @@ import {
   Zap
 } from 'lucide-react';
 
-const VOICE_API_BASE = (
-  process.env.REACT_APP_VOICE_API_BASE || 'https://web-production-7204.up.railway.app'
-).replace(/\/$/, '');
+const VOICE_API_BASE = (process.env.REACT_APP_VOICE_API_BASE || '').replace(/\/$/, '');
 
 const validateIsraeliMobile = (val) => {
   const clean = val.replace(/[-\s]/g, '');
@@ -51,7 +49,7 @@ export default function LiveBotCallWidget({ onOpenLeadModal }) {
     setError('');
 
     try {
-      const response = await fetch(`${VOICE_API_BASE}/api/demo-call/send-otp/`, {
+      const response = await fetch(`${VOICE_API_BASE}/api/demo-call/send-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone_number: cleanPhone })
@@ -95,7 +93,7 @@ export default function LiveBotCallWidget({ onOpenLeadModal }) {
     setError('');
 
     try {
-      const response = await fetch(`${VOICE_API_BASE}/api/demo-call/verify-and-call/`, {
+      const response = await fetch(`${VOICE_API_BASE}/api/demo-call/verify-and-call`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
