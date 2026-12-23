@@ -8,6 +8,8 @@ import StickyMobileBar from './components/StickyMobileBar';
 import UpgradedRoiCalculator from './components/UpgradedRoiCalculator';
 import PricingSection from './components/PricingSection';
 import IndustrySolutions from './components/IndustrySolutions';
+import LiveBotCallWidget from './components/LiveBotCallWidget';
+import SuperiorityShowcase from './components/SuperiorityShowcase';
 import { Phone, Database, Play, Pause, Mail, MessageSquare, Star, Zap, Users, BarChart3, Clock, Menu, X, ClipboardCheck, DraftingCompass, FlaskConical, Rocket, Sparkles, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -3606,6 +3608,7 @@ export default function LandingPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
+  const [leadModalSource, setLeadModalSource] = useState('homepage_modal');
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [calculatorData, setCalculatorData] = useState(null);
   const [listenedRecordings, setListenedRecordings] = useState([]);
@@ -3616,11 +3619,21 @@ export default function LandingPage() {
 
   const handleSelectPlan = (planName) => {
     setSelectedPlan(planName);
+    setLeadModalSource('pricing_plan');
     setIsLeadModalOpen(true);
   };
 
   const handleCalculatorCta = (data) => {
     setCalculatorData(data);
+    setLeadModalSource('roi_calculator');
+    setIsLeadModalOpen(true);
+  };
+
+  const handleOpenLeadModal = (source = 'homepage_modal') => {
+    if (source !== 'pricing_plan') {
+      setSelectedPlan(null);
+    }
+    setLeadModalSource(source);
     setIsLeadModalOpen(true);
   };
 
@@ -3718,8 +3731,8 @@ export default function LandingPage() {
   const features = [
     {
       icon: Clock,
-      title: "זמינות 24/7 ומענה מיידי",
-      description: "הלקוחות שלכם יקבלו שירות בכל שעה, ללא זמני המתנה כלל, באמצעות מענה קולי אנושי וזורם"
+      title: "מהירות תגובה של פחות משנייה וזמינות 24/7",
+      description: "הבוט עונה במהלך השיחה תוך פחות משנייה — ואף מהר יותר — בלי שתיקות מביכות ובלי זמני המתנה כלל, 24/7"
     },
     {
       icon: Users,
@@ -3733,8 +3746,8 @@ export default function LandingPage() {
     },
     {
       icon: MessageSquare,
-      title: "בוט AI חכם שמתמודד עם כל אתגר",
-      description: "הבוט מתמודד ביעילות עם שאלות לא צפויות, מתנסח בחופשיות, פונה לשני המינים בכל טון וגוון קול נדרש"
+      title: "רגשות, צחוקים וניואנסים אנושיים — כמו בן אדם",
+      description: "תמיכה ברגשות, צחוקים, נשימות טבעיות, היסוסים ואינטונציה חיה. הבוט מתמודד עם קטיעות ושאלות לא צפויות ומתנהג ממש כמו נציג אנושי מוביל"
     },
     {
       icon: Star,
@@ -3898,6 +3911,14 @@ export default function LandingPage() {
 
   const faqData = [
     {
+      question: "כמה מהר הבוט עונה בשיחה? האם יש דיליי כמו בבוטים אחרים?",
+      answer: "אין שום דיליי מביך! המנוע של Bot 10 עובד בזמן אמת ומגיב תוך פחות משנייה (0.5–0.8 שניות, ואף פחות מכך בתסריטים ממוקדים) — עם תמיכה טבעית בקטיעות (Barge-In), בזמן שרוב הבוטים המתחרים בשוק משהים כל תשובה ב-2.5 עד 4.5 שניות."
+    },
+    {
+      question: "האם הבוט באמת מביע רגשות ונשמע כמו בן אדם?",
+      answer: "כן! הבוט שלנו תומך ברגשות, צחוקים, נשימות טבעיות, היסוסים ספונטניים ואינטונציה חיה בעברית מדוברת. הוא לא מקריא טקסט מונוטוני, אלא מתאים את הטון והקצב ללקוח ומתנהג ממש כמו נציג אנושי מוביל. אפשר לנסות את זה בעצמכם למעלה בכפתור 'דברו עם הבוט'."
+    },
+    {
       question: "האם ניתן להשתמש בקול שלי או של נציג מהעסק (שכפול קול)?",
       answer: "בהחלט! אנו מתמחים בטכנולוגיית שכפול קול (Voice Cloning) מתקדמת ביותר ברמה בינלאומית. נוכל לדגום את הקול שלכם או של נציג מטעמכם, ולהטמיע אותו בבוט כך שהלקוחות שלכם ישמעו אתכם ישירות – בטבעיות, חום ורהיטות מושלמת (שמעו את הדוגמה הראשית שלנו בהקלטות למעלה!)."
     },
@@ -3936,11 +3957,12 @@ export default function LandingPage() {
   ];
 
   const comparisonData = [
-    { feature: "זמינות", human: "9:00 - 17:00 (8 שעות)", bot: "24/7 (24 שעות)" },
-    { feature: "ימי מחלה/חופש", human: "כן", bot: "לעולם לא" },
-    { feature: "שיחות במקביל", human: "1 כל פעם", bot: "ללא הגבלה" },
-    { feature: "עלות חודשית", human: "₪8,000+", bot: "משלמים לפי שימוש" },
-    { feature: "זמן תגובה לליד", human: "דקות עד שעות", bot: "מיידי (שניות)" },
+    { feature: "מהירות תגובה בשיחה", human: "~0.5–1 שניה", competitor: "2.5–4.5 שניות (דיליי)", bot: "< 1 שניה ואף 0.5 שנ׳" },
+    { feature: "רגשות, צחוקים ואנושיות", human: "גבוה (תלוי עייפות)", competitor: "קול רובוטי ומונוטוני", bot: "רגשות, צחוקים, נשימות והיסוסים טבעיים" },
+    { feature: "זמינות", human: "9:00–17:00 (8 שעות)", competitor: "24/7", bot: "24/7/365 ללא הפסקה" },
+    { feature: "שיחות במקביל", human: "1 בכל פעם", competitor: "מוגבל", bot: "ללא הגבלה" },
+    { feature: "שכפול קול וטיפול בקטיעות", human: "נציג בודד", competitor: "קול גנרי / נתקע בקטיעות", bot: "שכפול קול 100% + Barge-In טבעי" },
+    { feature: "עלות חודשית", human: "₪8,000+", competitor: "תשלום גבוה / מוצר מדף", bot: "החל מ-₪1,000 (תפור לעסק)" },
   ];
 
   const testimonials = [
@@ -3955,7 +3977,7 @@ export default function LandingPage() {
     <div style={{ fontFamily: "'IBM Plex Sans Hebrew', sans-serif", direction: 'rtl', position: 'relative' }}>
       <Helmet>
         <title>Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</title>
-        <meta name="description" content="בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי וטקסטואלי שמאומן על העסק שלך, מסנן לידים קרים, קובע פגישות ביומן ומסתנכרן אוטומטית ל-CRM שלך." />
+        <meta name="description" content="בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי בעברית עם תגובה תוך פחות משנייה (0.5–0.8 שנ׳), רגשות, צחוקים וניואנסים אנושיים — שמתקשר ללידים, מסנן פניות וקובע פגישות 24/7." />
         <meta name="keywords" content="סוכן קולי AI, בוט קולי לעסקים, מענה טלפוני אוטומטי, שכפול קול אישי, Voice Cloning בעברית, סינון לידים טלפוני, מענה 24/7 לעסקים, בוט שיחות יוצאות, מזכירה וירטואלית AI, סוכן AI למכירות, תיאום פגישות אוטומטי, סנכרון CRM" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -3965,7 +3987,7 @@ export default function LandingPage() {
         <link rel="alternate" hrefLang="es" href="https://bot-10.com/es" />
         <link rel="alternate" hrefLang="x-default" href="https://bot-10.com/" />
         <meta property="og:title" content="Bot 10: הנציג הקולי שמדבר בקול שלך וסוגר לך פגישות 24/7" />
-        <meta property="og:description" content="סוכן AI קולי וטקסטואלי לעסקים בישראל עם שכפול קול אותנטי (Voice Cloning) וסנכרון מלא ל-CRM." />
+        <meta property="og:description" content="סוכן AI קולי בעברית עם תגובה תוך פחות משנייה, רגשות, צחוקים וניואנסים אנושיים, שכפול קול אותנטי וסנכרון מלא ל-CRM." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://bot-10.com/" />
         <meta property="og:image" content="https://bot-10.com/logo-og.jpg" />
@@ -3975,7 +3997,7 @@ export default function LandingPage() {
         <meta property="og:site_name" content="Bot 10 - סוכני AI קוליים לעסקים" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Bot 10: הנציג הקולי שמדבר בקול שלך וסוגר לך פגישות 24/7" />
-        <meta name="twitter:description" content="סוכן AI קולי וטקסטואלי לעסקים בישראל עם שכפול קול אותנטי וסנכרון מלא ל-CRM." />
+        <meta name="twitter:description" content="סוכן AI קולי בעברית עם תגובה תוך פחות משנייה, רגשות, צחוקים וניואנסים אנושיים." />
         <meta name="twitter:image" content="https://bot-10.com/logo-og.jpg" />
       </Helmet>
 
@@ -4050,6 +4072,7 @@ export default function LandingPage() {
         </div>
         <nav>
           <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
+            <li><a href="#try-bot-live" className="nav-live-bot-pill" onClick={() => setIsMenuOpen(false)}>📞 דברו עם הבוט</a></li>
             <li><a href="#features" onClick={() => setIsMenuOpen(false)}>הבוט שלנו</a></li>
             <li className="nav-dropdown">
               <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -4129,21 +4152,39 @@ export default function LandingPage() {
 
             <div className="hero-authority-badge">
               <span className="badge-pulse-indicator"></span>
-              <span>🎙️ סוכני AI קוליים מתקדמים לעסקים | שכפול קול אישי 100% בעברית | מענה וסינון לידים 24/7</span>
+              <span>⚡ תגובה תוך פחות משנייה • 🎭 רגשות וניואנסים אנושיים • 🎙️ שכפול קול אישי בעברית • 24/7</span>
             </div>
             <img src={updatedLogo} alt="Bot 10 - סוכן קולי AI חכם בעברית למכירות ושירות 24/7 בוט קולי AI (Voice Agent) לעסקים: הנציג שלא מפספס אף ליד" className="logo-image" width={400} height={566} style={{ width: 'auto', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} fetchPriority="high" />
             <h1 className="main-title">Bot 10: הנציג הקולי שמדבר בקול שלך, מתקשר ללידים תוך 5 שניות וסוגר לך פגישות 24/7</h1>
             <p className="subtitle">
               בלי תפריטי הקשות ובלי קול רובוטי. סוכן AI קולי וטקסטואלי שמאומן על העסק שלך, מסנן לידים קרים, קובע פגישות ביומן ומסתנכרן אוטומטית ל-CRM שלך.
             </p>
+            <div className="hero-speed-strip" aria-label="יתרונות מרכזיים של Bot 10">
+              <div className="hero-speed-pill">
+                <span className="hero-speed-pill-val">⚡ &lt; 1 שניה</span>
+                <span className="hero-speed-pill-lbl">מהירות תגובה בשיחה (ואף פחות)</span>
+              </div>
+              <div className="hero-speed-pill">
+                <span className="hero-speed-pill-val">🎭 100% אנושי</span>
+                <span className="hero-speed-pill-lbl">רגשות, צחוקים, נשימות והיסוסים</span>
+              </div>
+              <div className="hero-speed-pill">
+                <span className="hero-speed-pill-val">🚀 5 שניות</span>
+                <span className="hero-speed-pill-lbl">חיוג אוטומטי לכל ליד חדש</span>
+              </div>
+            </div>
             <div className="hero-buttons-container">
+              <a href="#try-bot-live" className="cta-button btn-shimmer">
+                <Phone size={20} />
+                דברו עם הבוט עכשיו (בלייב)
+              </a>
               <button
                 type="button"
-                className="cta-button btn-shimmer"
-                onClick={() => setIsLeadModalOpen(true)}
+                className="cta-button-secondary"
+                onClick={() => handleOpenLeadModal('hero_demo_cta')}
               >
-                <Sparkles size={20} />
-                דברו איתנו עכשיו
+                <Sparkles size={18} />
+                תיאום הדגמה לעסק שלי
               </button>
               <a href="#hero-flagship-player" className="cta-button-secondary">
                 שמעו הדגמה חיה (30 שניות)
@@ -4196,7 +4237,11 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Live Bot Outbound Call Widget (Telnyx Verify SMS OTP) */}
+      <LiveBotCallWidget onOpenLeadModal={(source) => handleOpenLeadModal(source)} />
 
+      {/* Sub-second Speed & Human Emotion Superiority Showcase */}
+      <SuperiorityShowcase />
 
       {/* Features Section - Glassmorphism */}
       <section id="features" className="section">
@@ -4356,7 +4401,7 @@ export default function LandingPage() {
               <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
                 <h4 style={{ color: '#f9bb2b', fontSize: '1.05rem', fontWeight: 700, margin: '0 0 6px' }}>✓ הבוט שנשמע הכי אנושי שיש</h4>
                 <p style={{ color: '#cbd5e1', fontSize: '0.93rem', margin: 0, lineHeight: 1.55 }}>
-                  נשימות טבעיות, אינטונציה חמה, טיפול בקטיעות והתנגדויות בזמן אמת ושכפול קול אישי — אפס תחושה רובוטית.
+                  תגובה תוך פחות משנייה (&lt; 1 שניה), צחוקים, רגשות, היסוסים, נשימות טבעיות, אינטונציה חמה, טיפול בקטיעות והתנגדויות בזמן אמת ושכפול קול אישי — אפס תחושה רובוטית.
                 </p>
               </div>
               <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '18px' }}>
@@ -4379,23 +4424,24 @@ export default function LandingPage() {
       {/* Comparison Section */}
       {/* Comparison Section */}
       <section className="section comparison-section">
-        <h2 className="section-title scroll-reveal">למה לעבור ל-Bot 10?</h2>
+        <h2 className="section-title scroll-reveal">השוואה שקופה: Bot 10 מול נציג אנושי ומתחרים</h2>
         <div className="comparison-table-container">
           <table className="comparison-table">
             <thead>
               <tr>
-
                 <th style={{ color: '#fefef9' }}>פרמטר</th>
-                <th style={{ background: 'rgba(255,255,255,0.1)', color: '#cbd5e1' }}>נציג אנושי</th>
+                <th style={{ background: 'rgba(255,255,255,0.08)', color: '#cbd5e1' }}>נציג אנושי</th>
+                <th style={{ background: 'rgba(239, 68, 68, 0.14)', color: '#fca5a5' }}>בוטים מתחרים</th>
                 <th style={{ background: 'rgba(249, 187, 43, 0.2)', color: '#f9bb2b', border: '1px solid #f9bb2b' }}>Bot 10 🏆</th>
               </tr>
             </thead>
             <tbody>
               {comparisonData.map((row, index) => (
                 <tr key={index}>
-                  <td style={{ color: '#fefef9' }}>{row.feature}</td>
-                  <td className="human-cell" style={{ color: '#cbd5e1', background: 'rgba(255,255,255,0.05)' }}>{row.human}</td>
-                  <td className="bot-cell" style={{ color: '#fefef9', background: 'rgba(255,255,255,0.1)' }}>{row.bot}</td>
+                  <td style={{ color: '#fefef9', fontWeight: 700 }}>{row.feature}</td>
+                  <td className="human-cell" style={{ color: '#cbd5e1', background: 'rgba(255,255,255,0.04)' }}>{row.human}</td>
+                  <td className="competitor-cell" style={{ color: '#fca5a5', background: 'rgba(239, 68, 68, 0.06)' }}>{row.competitor}</td>
+                  <td className="bot-cell" style={{ color: '#fefef9', background: 'rgba(249, 187, 43, 0.08)', fontWeight: 700 }}>{row.bot}</td>
                 </tr>
               ))}
             </tbody>
@@ -5222,13 +5268,13 @@ export default function LandingPage() {
       </footer>
 
       {/* Sticky Mobile CTA Bar */}
-      <StickyMobileBar onOpenModal={() => setIsLeadModalOpen(true)} />
+      <StickyMobileBar onOpenModal={() => handleOpenLeadModal('sticky_mobile_bar')} />
 
       {/* Conversion Lead Modal */}
       <LeadModal
         isOpen={isLeadModalOpen}
         onClose={() => setIsLeadModalOpen(false)}
-        sourceSection="homepage_modal"
+        sourceSection={leadModalSource}
         selectedPlan={selectedPlan}
         calculatorData={calculatorData}
         listenedRecordings={listenedRecordings}
