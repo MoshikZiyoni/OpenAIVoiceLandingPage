@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-12T09:48:50.809Z",
+  "mode": "live",
+  "dateRange": {
+    "startDate": "2026-11-13",
+    "genAiStartDate": "2026-11-13",
+    "endDate": "2026-12-10"
+  },
+  "properties": [
+    {
+      "siteUrl": "https://bot-10.com/",
+      "type": "website",
+      "platformProperty": null,
+      "label": "https://bot-10.com/",
+      "permissionLevel": "siteRestrictedUser",
+      "overallWeb": {
+        "clicks": 284,
+        "impressions": 12444,
+        "ctr": 0.022822243651558983
+      },
+      "generativeAi": {
+        "web": {
+          "summary": {
+            "clicks": 16,
+            "impressions": 1130,
+            "ctr": 0.01415929203539823
+          },
+          "topPages": [
+            {
+              "page": "https://bot-10.com/",
+              "clicks": 15,
+              "impressions": 1072,
+              "ctr": 0.013992537313432836
+            },
+            {
+              "page": "https://bot-10.com/en",
+              "clicks": 1,
+              "impressions": 13,
+              "ctr": 0.07692307692307693
+            },
+            {
+              "page": "https://bot-10.com/blog/ai-sales-bot-outbound-leads",
+              "clicks": 0,
+              "impressions": 1,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/blog/ai-voice-agent-cost-israel",
+              "clicks": 0,
+              "impressions": 9,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/blog/insurance-finance-voice-ai",
+              "clicks": 0,
+              "impressions": 2,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/blog/virtual-secretary-ai-guide",
+              "clicks": 0,
+              "impressions": 5,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/contactform",
+              "clicks": 0,
+              "impressions": 2,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/es",
+              "clicks": 0,
+              "impressions": 5,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/insurance-finance",
+              "clicks": 0,
+              "impressions": 3,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/outbound-sales",
+              "clicks": 0,
+              "impressions": 1,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/real-estate",
+              "clicks": 0,
+              "impressions": 5,
+              "ctr": 0
+            },
+            {
+              "page": "https://bot-10.com/virtual-secretary",
+              "clicks": 0,
+              "impressions": 12,
+              "ctr": 0
+            }
+          ]
+        },
+        "webMultimodal": {
+          "summary": {
+            "clicks": 0,
+            "impressions": 5,
+            "ctr": 0
+          },
+          "topPages": [
+            {
+              "page": "https://bot-10.com/",
+              "clicks": 0,
+              "impressions": 5,
+              "ctr": 0
+            }
+          ]
+        },
+        "discover": {
+          "summary": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctr": 0
+          },
+          "topPages": []
+        }
+      }
+    }
+  ]
+}

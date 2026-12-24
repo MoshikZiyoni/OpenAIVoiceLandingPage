@@ -3657,3 +3657,119 @@ body {
     font-size: 0.86rem;
   }
 }
+
+/* ==========================================================================
+   FEATURED CLIENT TESTIMONIAL SPOTLIGHT (NEWCOM)
+   ========================================================================== */
+
+.client-testimonial-spotlight {
+  position: relative;
+  margin: 4px auto 0;
+  width: 100%;
+  max-width: 980px;
+  padding: 34px 38px 30px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(10, 17, 34, 0.96));
+  border: 1px solid rgba(249, 187, 43, 0.3);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  overflow: hidden;
+  text-align: right;
+}
+
+.client-testimonial-accent-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(28, 120, 149, 0.85), #f9bb2b, rgba(28, 120, 149, 0.35));
+}
+
+.client-testimonial-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.client-testimonial-quote-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(249, 187, 43, 0.14);
+  border: 1px solid rgba(249, 187, 43, 0.38);
+  color: #f9bb2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.client-testimonial-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(249, 187, 43, 0.12);
+  border: 1px solid rgba(249, 187, 43, 0.3);
+  color: #f9bb2b;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.client-testimonial-logo {
+  margin-right: auto;
+  height: 38px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.client-testimonial-text {
+  margin: 0 0 22px;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #e2e8f0;
+  font-weight: 400;
+}
+
+.client-testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.client-testimonial-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #fefef9;
+}
+
+.client-testimonial-role {
+  font-size: 0.94rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .client-testimonial-spotlight {
+    padding: 24px 20px 22px;
+    border-radius: 20px;
+  }
+
+  .client-testimonial-logo {
+    height: 32px;
+    max-width: 120px;
+  }
+
+  .client-testimonial-text {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+}

@@ -27,6 +27,8 @@
     "build": "react-scripts build",
     "postbuild": "node scripts/prerender.js",
     "indexnow": "node scripts/ping-indexnow.js",
+    "gsc:report": "node scripts/gsc-ai-report.js",
+    "gsc:demo": "node scripts/gsc-ai-report.js --demo",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

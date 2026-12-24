@@ -4,8 +4,10 @@ import {
   CheckCircle2,
   ArrowLeft,
   PhoneCall,
-  Building2
+  Building2,
+  Quote
 } from 'lucide-react';
+import newcomLogo from '../newcom_logo.webp';
 
 const KPI_TILES = [
   {
@@ -146,8 +148,32 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
           ))}
         </div>
 
+        {/* Featured Client Testimonial (Newcom) */}
+        <figure className="client-testimonial-spotlight scroll-reveal-scale" aria-label="המלצת לקוח — ניוקום">
+          <div className="client-testimonial-accent-bar" aria-hidden="true" />
+          <div className="client-testimonial-top">
+            <div className="client-testimonial-quote-icon" aria-hidden="true">
+              <Quote size={22} />
+            </div>
+            <span className="client-testimonial-badge">המלצת לקוח ארגוני</span>
+            <img
+              src={newcomLogo}
+              alt="ניוקום"
+              className="client-testimonial-logo"
+              loading="lazy"
+            />
+          </div>
+          <blockquote className="client-testimonial-text">
+            ״במסגרת תהליכי החדשנות והאוטומציה בניוקום, עבדנו עם צוות BOT10 על פיתוח והטמעת סוכן קולי חכם לביצוע שיחות אימות עסקה בתחום הביטוח. המערכת אפשרה לנו להפוך תהליך תפעולי מורכב וידני לתהליך אוטומטי, מובנה ומבוקר, תוך ייעול עבודת המחלקה וצמצום התלות במשאבים אנושיים. לאורך הפרויקט זכינו לליווי מקצועי, לקשב לצרכים העסקיים שלנו ולנכונות לבצע התאמות ולדייק את הפתרון בהתאם לדרישותינו. אנו מעריכים את העבודה המשותפת ואת היכולת של בוט10 לתרגם צורך עסקי מורכב לפתרון טכנולוגי יישומי.״
+          </blockquote>
+          <figcaption className="client-testimonial-author">
+            <span className="client-testimonial-name">יסמין לייטאו</span>
+            <span className="client-testimonial-role">מנהלת מערכי שירות, תפעול ופרויקטי AI | ניוקום</span>
+          </figcaption>
+        </figure>
+
         <p className="enterprise-footnote">
-          * מטעמי סודיות עסקית (NDA), שמות לקוחות ונתונים מפורטים מוצגים בפגישת אפיון בלבד. נתוני הפעילות מבוססים על מערכות ייצור חיות של Bot 10.
+          * מטעמי סודיות עסקית (NDA), שמות לקוחות נוספים ונתונים מפורטים מוצגים בפגישת אפיון בלבד. נתוני הפעילות מבוססים על מערכות ייצור חיות של Bot 10.
         </p>
 
         {/* Bottom CTA Row */}

@@ -13,4 +13,20 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# AI Search & Generative AI Crawlers
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://bot-10.com/sitemap.xml

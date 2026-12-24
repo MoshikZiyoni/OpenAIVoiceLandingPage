@@ -22,3 +22,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Google Search Console service account keys
+gsc-key.json
+*.service-account.json
