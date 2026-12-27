@@ -542,6 +542,51 @@ body {
   }
 }
 
+.pricing-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1380px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.pricing-grid-4 .pricing-card-v2 {
+  padding: 32px 22px 24px;
+}
+
+.pricing-grid-4 .pricing-plan-name {
+  font-size: 1.42rem;
+}
+
+.pricing-grid-4 .pricing-card-main-price {
+  font-size: 1.5rem;
+}
+
+.pricing-grid-4 .pricing-plan-btn {
+  font-size: 0.98rem;
+  padding: 14px 10px;
+}
+
+@media (max-width: 1200px) {
+  .pricing-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 860px;
+    gap: 24px;
+  }
+
+  .pricing-grid-4 .pricing-card-v2.featured-card {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .pricing-grid-4 {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+}
+
 .pricing-card-v2 {
   background: rgba(15, 23, 42, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -3394,6 +3439,18 @@ body {
 .pricing-card-v2.enterprise-card .pricing-card-badge {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #032216;
+}
+
+/* Solo Pricing Card Freelancer Accent */
+.pricing-card-v2.solo-card {
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45), 0 0 28px rgba(56, 189, 248, 0.12);
+}
+
+.pricing-card-v2.solo-card .pricing-card-badge {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #041524;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
 }
 
 @media (max-width: 960px) {

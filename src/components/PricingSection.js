@@ -4,6 +4,24 @@ import prices_logo from '../prices.webp';
 
 const PRICING_PLANS = [
   {
+    id: 'solo',
+    name: 'Solo לעצמאים',
+    badge: 'לעצמאים בלבד ✨',
+    target: 'לעצמאים ובעלי מקצוע שרוצים מענה מיידי לכל שיחה שלא נענתה',
+    priceDisplay: '₪450 / חודש',
+    priceSub: 'חודש ראשון: ₪450 הקמה כולל 150 דקות · מהחודש השני: ריטיינר ₪450 ל-150 דקות (+ מע״מ)',
+    ctaText: 'לשיחת היכרות וסגירת הפרטים',
+    featured: false,
+    isSolo: true,
+    bullets: [
+      '150 דקות שיחה נכנסות בחודש (מענה 24/7 לשיחות שלא נענו)',
+      'מספר וירטואלי ייעודי + הפניית שיחות קלה מהנייד שלך',
+      'חיבור ליומן Google אחד לתיאום פגישות אוטומטי',
+      'סיכום שיחה מיידי ישירות לוואטסאפ שלך בסיום כל שיחה',
+      'התאמה אישית למקצוע שלך בשיחה ישירה מולי — ללא התחייבות'
+    ]
+  },
+  {
     id: 'start',
     name: 'Business Start',
     badge: null,
@@ -85,11 +103,11 @@ export default function PricingSection({ onSelectPlan }) {
           </div>
         </div>
 
-        <div className="pricing-grid-3">
+        <div className="pricing-grid-4">
           {PRICING_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`pricing-card-v2 scroll-reveal ${plan.featured ? 'featured-card' : ''} ${plan.isEnterprise ? 'enterprise-card' : ''}`}
+              className={`pricing-card-v2 scroll-reveal ${plan.featured ? 'featured-card' : ''} ${plan.isEnterprise ? 'enterprise-card' : ''} ${plan.isSolo ? 'solo-card' : ''}`}
             >
               {plan.badge && (
                 <div className="pricing-card-badge">
