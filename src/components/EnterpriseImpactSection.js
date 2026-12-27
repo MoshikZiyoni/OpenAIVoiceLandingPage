@@ -149,7 +149,7 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
         </div>
 
         {/* Featured Client Testimonial (Newcom) */}
-        <figure className="client-testimonial-spotlight scroll-reveal-scale" aria-label="המלצת לקוח — ניוקום">
+        <figure className="client-testimonial-spotlight scroll-reveal-scale" aria-label="המלצת לקוח — ניוקום סוכנות לביטוח">
           <div className="client-testimonial-accent-bar" aria-hidden="true" />
           <div className="client-testimonial-top">
             <div className="client-testimonial-quote-icon" aria-hidden="true">
@@ -158,7 +158,7 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
             <span className="client-testimonial-badge">המלצת לקוח ארגוני</span>
             <img
               src={newcomLogo}
-              alt="ניוקום"
+              alt="ניוקום סוכנות לביטוח"
               className="client-testimonial-logo"
               loading="lazy"
             />
@@ -168,7 +168,7 @@ export default function EnterpriseImpactSection({ onOpenLeadModal }) {
           </blockquote>
           <figcaption className="client-testimonial-author">
             <span className="client-testimonial-name">יסמין לייטאו</span>
-            <span className="client-testimonial-role">מנהלת מערכי שירות, תפעול ופרויקטי AI | ניוקום</span>
+            <span className="client-testimonial-role">מנהלת מערכי שירות, תפעול ופרויקטי AI | ניוקום סוכנות לביטוח</span>
           </figcaption>
         </figure>
 

@@ -194,7 +194,7 @@ export const articles = [
             העסקת מזכירה או נציג שירות במשרה מלאה בישראל עולה לעסק בין ₪7,000 ל-₪12,000 בחודש (כולל שכר, סוציאליות, ימי חופש והכשרות). מוקדי הודעות חיצוניים גובים לפי דקה ולרוב מספקים שירות שטחי ללא הבנה בתחום העסק.
           </p>
           <p>
-            ב-Bot 10, המסלול החודשי מתחיל מכ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית לעסק (החל מ-₪3,000, כוללת בניית תסריטים וחיבור למספר, ליומן ול-CRM), ללא התחייבות דרקונית. העסק מקבל מענה 24/7, אפס החמצת שיחות, וחיסכון כספי ישיר של עשרות אלפי שקלים בשנה.
+            ב-Bot 10 יש שני מסלולי כניסה שקופים: <span className="semibold">Solo לעצמאים</span> — חודש ראשון ₪450+מע״מ הקמה כולל 150 דקות שיחה, ומהחודש השני ריטיינר קבוע של ₪600+מע״מ לחודש (150 דקות), כולל קול מותאם אישית ורגשות אנושיים מהרגע הראשון וסיכום למייל או לטלגרם (וואטסאפ בתוספת תשלום), ללא התחייבות. לעסקים קטנים ובינוניים, מסלול <span className="semibold">Business Start</span> מתחיל מכ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית (החל מ-₪3,000, כוללת בניית תסריטים וחיבור למספר, ליומן ול-CRM). העסק מקבל מענה 24/7, אפס החמצת שיחות, וחיסכון כספי ישיר של עשרות אלפי שקלים בשנה.
           </p>
         </section>
       </>
@@ -403,7 +403,7 @@ export const articles = [
             ב-2026, עסקים בישראל שרוצים לעבור למענה קולי חכם בעברית בוחנים לרוב שני רכיבי עלות: <span className="semibold">עלות הקמה חד-פעמית</span> (אפיון תסריטים, חיבור למספר הטלפון, ליומן ול-CRM) ו<span className="semibold">ריטיינר חודשי</span> לפי בנק דקות ושימוש.
           </p>
           <p>
-            ב-<Link to="/virtual-secretary" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>Bot 10</Link>, התמחור בנוי בצורה שקופה: <span className="semibold">ריטיינר חודשי של כ-₪1,000 לחודש הכולל 600 דקות שיחה</span>, בתוספת <span className="semibold">אפיון והקמה הנדסית חד-פעמית בהתאמה אישית לעסק (החל מ-₪3,000)</span>, ללא התחייבות ארוכת טווח.
+            ב-<Link to="/virtual-secretary" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>Bot 10</Link>, התמחור בנוי בצורה שקופה: לעצמאים (<span className="semibold">Solo לעצמאים</span>) — <span className="semibold">חודש ראשון ₪450+מע״מ הקמה כולל 150 דקות, ומהחודש השני ריטיינר של ₪600+מע״מ לחודש ל-150 דקות</span> (כולל קול מותאם אישית ורגשות אנושיים מהרגע הראשון וסיכום למייל או לטלגרם; וואטסאפ בתוספת תשלום). לעסקים (<span className="semibold">Business Start</span>) — <span className="semibold">ריטיינר חודשי החל מ-₪1,000 לחודש הכולל 600 דקות שיחה</span>, בתוספת <span className="semibold">אפיון והקמה הנדסית חד-פעמית (החל מ-₪3,000)</span>, ללא התחייבות ארוכת טווח.
           </p>
         </section>
 
@@ -422,13 +422,13 @@ export const articles = [
               <tbody>
                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                   <td style={{ padding: '10px' }}>עלות חודשית שוטפת</td>
-                  <td style={{ padding: '10px' }}>כ-₪1,000/חודש (כולל 600 דקות)</td>
+                  <td style={{ padding: '10px' }}>Solo לעצמאים: ₪600/חודש (150 דק׳) · עסקים: החל מ-₪1,000/חודש (600 דק׳)</td>
                   <td style={{ padding: '10px' }}>₪1,500–₪4,500+ לפי דקות</td>
                   <td style={{ padding: '10px' }}>₪7,500–₪12,000 (כולל סוציאליות)</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                   <td style={{ padding: '10px' }}>אפיון והקמה חד-פעמית</td>
-                  <td style={{ padding: '10px' }}>התאמה אישית (החל מ-₪3,000, תוך 48 שעות)</td>
+                  <td style={{ padding: '10px' }}>Solo: ₪450 (כולל חודש ראשון) · עסקים: החל מ-₪3,000</td>
                   <td style={{ padding: '10px' }}>₪0–₪1,000</td>
                   <td style={{ padding: '10px' }}>עלות גיוס והכשרה</td>
                 </tr>
@@ -460,14 +460,14 @@ export const articles = [
           <ul>
             <li><span className="semibold">אפיון תסריטי שיחה בעברית:</span> התאמה מלאה לסלנג, לשאלות הנפוצות ולטיפול בהתנגדויות של העסק.</li>
             <li><span className="semibold">600 דקות שיחה חודשיות:</span> מספיקות לרוב העסקים הקטנים והבינוניים למענה מלא לשיחות נכנסות וסינון לידים.</li>
-            <li><span className="semibold">סנכרון מלא ליומן ול-CRM:</span> סיכום ותמלול שיחה ישירות לוואטסאפ, Google Calendar, Outlook, Monday, Fireberry ו-HubSpot.</li>
+            <li><span className="semibold">סנכרון מלא ליומן ול-CRM:</span> סיכום ותמלול שיחה ישירות למייל, לטלגרם, Google Calendar, Outlook, Monday, Fireberry ו-HubSpot (וואטסאפ בתוספת תשלום).</li>
             <li><span className="semibold">חישוב החזר השקעה (ROI):</span> בדקו ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון השיחות שלא נענו</Link> או ב<Link to="/cost-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון החיסכון בשכר</Link>, או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
           </ul>
         </section>
 
         <section style={{ borderColor: '#e0e7ff' }}>
           <h2 className="indigo">שאלות ותשובות נפוצות על מחיר סוכן קולי AI</h2>
-          <p><span className="semibold">מה כולל המסלול החודשי ואיך מתבצעת ההקמה?</span><br />המסלול החודשי הוא כ-₪1,000 לחודש וכולל 600 דקות שיחה, תחזוקה שוטפת, תמלול וסיכומי שיחות לוואטסאפ ללא התחייבות ארוכת טווח. בתחילת הדרך מתבצע אפיון והקמה הנדסית חד-פעמית בהתאמה אישית לעסק (החל מ-₪3,000) הכוללת בניית תסריטים, חיבור למספר הטלפון, ליומן ול-CRM.</p>
+          <p><span className="semibold">מה כולל המסלול החודשי ואיך מתבצעת ההקמה?</span><br />לעצמאים (Solo לעצמאים): חודש ראשון ₪450+מע״מ הקמה כולל 150 דקות שיחה, ומהחודש השני ריטיינר קבוע של ₪600+מע״מ לחודש (150 דקות), כולל קול מותאם אישית ורגשות אנושיים מהרגע הראשון, מספר וירטואלי, יומן Google וסיכום למייל או לטלגרם (וואטסאפ בתוספת תשלום), ללא התחייבות. לעסקים (Business Start): החל מ-₪1,000 לחודש כולל 600 דקות שיחה, תחזוקה שוטפת, תמלול וסיכומי שיחות למייל, לטלגרם או ל-Google Sheets (וואטסאפ בתוספת תשלום), בתוספת אפיון והקמה הנדסית חד-פעמית (החל מ-₪3,000).</p>
         </section>
       </>
     )
@@ -531,7 +531,7 @@ export const articles = [
                 </tr>
                 <tr>
                   <td style={{ padding: '10px' }}>עלות חודשית</td>
-                  <td style={{ padding: '10px' }}>כ-₪1,000/חודש (כולל 600 דקות) + אפיון והקמה בהתאמה אישית (החל מ-₪3,000)</td>
+                  <td style={{ padding: '10px' }}>Solo לעצמאים: ₪600/חודש (₪450 חודש ראשון כולל הקמה) · עסקים: החל מ-₪1,000/חודש (600 דק׳) + הקמה מ-₪3,000</td>
                   <td style={{ padding: '10px' }}>₪1,500–₪4,500+</td>
                   <td style={{ padding: '10px' }}>₪7,500–₪12,000</td>
                 </tr>
@@ -573,7 +573,7 @@ export const articles = [
             <li><span className="semibold">3. חיוג יוצא (Speed-to-Lead) תוך 5 שניות:</span> מעבר למענה נכנס, <Link to="/outbound-sales" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>בוט מכירות יוצא</Link> צריך לחייג ללידים חדשים תוך שניות מקבלת הפנייה.</li>
             <li><span className="semibold">4. אינטגרציה אמיתית ליומן ול-CRM:</span> סנכרון דו-כיווני ל-Google Calendar, Outlook, Monday, HubSpot ו-Fireberry, כולל סיכום לוואטסאפ.</li>
             <li><span className="semibold">5. התמחות בענף שלכם:</span> בדקו פתרונות מוכנים ל<Link to="/real-estate" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>נדל״ן ותיווך</Link>, <Link to="/insurance-finance" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>ביטוח ומשכנתאות</Link> ו<Link to="/clinics-lawyers" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>קליניקות ועורכי דין</Link>.</li>
-            <li><span className="semibold">6. תמחור שקוף וללא התחייבות דרקונית:</span> ב-Bot 10 המסלול החודשי מתחיל מכ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית (החל מ-₪3,000).</li>
+            <li><span className="semibold">6. תמחור שקוף וללא התחייבות דרקונית:</span> ב-Bot 10 יש מסלול Solo לעצמאים (₪450+מע״מ חודש ראשון כולל הקמה ו-150 דקות, ואז ₪600+מע״מ/חודש ל-150 דקות) ומסלול Business Start לעסקים (החל מ-₪1,000/חודש כולל 600 דקות + הקמה הנדסית החל מ-₪3,000).</li>
           </ul>
         </section>
 
@@ -610,8 +610,8 @@ export const articles = [
           <ul>
             <li><span className="semibold">טריגר חיוג תוך 5 שניות:</span> כל ליד חדש ב-Monday, Fireberry או HubSpot מפעיל שיחה יוצאת מיידית לפני שהלקוח מתקרר.</li>
             <li><span className="semibold">עדכון שדות וסטטוסים בזמן אמת:</span> תקציב, תחום עניין, מועד פגישה והערות נכתבים ישירות לעמודות הנכונות ב-CRM.</li>
-            <li><span className="semibold">התראה לוואטסאפ עם סיכום:</span> תוך שניות מסיום השיחה מתקבל סיכום מובנה + הקלטה.</li>
-            <li><span className="semibold">שקיפות במחיר:</span> המסלול החודשי ב-Bot 10 הוא כ-₪1,000 לחודש (כולל 600 דקות שיחה), בתוספת אפיון והקמה הנדסית חד-פעמית בהתאמה אישית לעסק (החל מ-₪3,000, תוך 48 שעות). לפרטים מלאים ראו את <Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
+            <li><span className="semibold">התראה למייל או לטלגרם עם סיכום:</span> תוך שניות מסיום השיחה מתקבל סיכום מובנה + הקלטה (וואטסאפ בתוספת תשלום).</li>
+            <li><span className="semibold">שקיפות במחיר:</span> לעסקים עם חיבורי CRM המסלול החודשי (Business Start) מתחיל מכ-₪1,000 לחודש (כולל 600 דקות שיחה) + הקמה הנדסית החל מ-₪3,000; ולעצמאים קיים מסלול Solo (₪450+מע״מ חודש ראשון כולל הקמה, ואז ₪600+מע״מ/חודש ל-150 דקות). לפרטים מלאים ראו את <Link to="/blog/ai-voice-agent-cost-israel" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מדריך המחירים</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
           </ul>
         </section>
 
@@ -649,7 +649,7 @@ export const articles = [
             <li><span className="semibold">תיאום, שינוי וביטול תורים 24/7:</span> גם בערב, בסופי שבוע ובזמן עומס בקבלה.</li>
             <li><span className="semibold">סינון ומיון לפי סוג טיפול:</span> הבחנה בין ייעוץ ראשוני, שיננית, טיפול דחוף או אסתטיקה רפואית.</li>
             <li><span className="semibold">הפחתת אי-הגעות (No-Shows):</span> שיחות אישור ותזכורת אוטומטיות יום לפני התור.</li>
-            <li><span className="semibold">עלות צפויה ומשתלמת:</span> מסלול חודשי מכ-₪1,000 לחודש (כולל 600 דקות שיחה) + אפיון והקמה הנדסית חד-פעמית בהתאמה אישית (החל מ-₪3,000). חשבו כמה שווה כל תור שלא פוספס ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון ה-ROI</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
+            <li><span className="semibold">עלות צפויה ומשתלמת:</span> לקליניקות ומטפלים עצמאיים: Solo לעצמאים (₪450+מע״מ חודש ראשון כולל הקמה ו-150 דקות, ואז ₪600+מע״מ/חודש). למרפאות עתירות שיחות: Business Start (החל מ-₪1,000/חודש כולל 600 דקות + הקמה הנדסית החל מ-₪3,000). חשבו כמה שווה כל תור שלא פוספס ב<Link to="/roi-calculator" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>מחשבון ה-ROI</Link> או <Link to="/contactform" style={{ color: '#f9bb2b', fontWeight: 'bold' }}>תאמו שיחת הדגמה</Link>.</li>
           </ul>
         </section>
 

@@ -4088,7 +4088,7 @@ export default function LandingPage() {
 
             <div className="hero-authority-badge">
               <span className="badge-pulse-indicator"></span>
-              <span>🛡️ תשתית AI קולית לארגונים ומוקדים • מהירות &lt; 1 שנ׳ ואנושיות מלאה כסטנדרט בסיס • התאמה הנדסית מלאה</span>
+              <span>🛡️ תשתית AI קולית לארגונים ומוקדים • מהירות מתחת לשנייה ואנושיות מלאה כסטנדרט בסיס • התאמה הנדסית מלאה</span>
             </div>
             <img src={updatedLogo} alt="Bot 10 - תשתית AI קולית לארגונים ומוקדים בעברית 24/7" className="logo-image" width={400} height={566} style={{ width: 'auto', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} fetchPriority="high" />
             <h1 className="main-title">סוכן קולי AI לארגונים ועסקים: לא רק הכי מהיר והכי אנושי — תשתית שתפורה לתהליכים, לאבטחה ולתוצאות שלך</h1>
@@ -4097,12 +4097,12 @@ export default function LandingPage() {
             </p>
             <div className="hero-speed-strip" aria-label="יתרונות מרכזיים של Bot 10">
               <div className="hero-speed-pill">
-                <span className="hero-speed-pill-val">⚡ &lt; 1 שניה + 🎭 אנושי</span>
+                <span className="hero-speed-pill-val">⚡ מתחת לשנייה · 🎭 קול אנושי</span>
                 <span className="hero-speed-pill-lbl">סטנדרט בסיס ב-2027 — ללא דיליי</span>
               </div>
               <div className="hero-speed-pill">
-                <span className="hero-speed-pill-val">📊 11,000+ שיחות ייצור</span>
-                <span className="hero-speed-pill-lbl">99%+ השלמה · 45%+ מחוץ לשעות המוקד</span>
+                <span className="hero-speed-pill-val">📊 מעל 11,000 שיחות ייצור</span>
+                <span className="hero-speed-pill-lbl">מעל 99% השלמה · מעל 45% מחוץ לשעות המוקד</span>
               </div>
               <div className="hero-speed-pill">
                 <span className="hero-speed-pill-val">🛡️ אבטחה + 100% QA</span>
