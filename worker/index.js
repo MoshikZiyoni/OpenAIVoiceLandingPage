@@ -1,9 +1,13 @@
+import { handleTrackVisit } from './visitor.js';
+
 const ALLOWED_ROUTES = {
   '/api/demo-call/send-otp': '/api/demo-call/send-otp/',
   '/api/demo-call/send-otp/': '/api/demo-call/send-otp/',
   '/api/demo-call/verify-and-call': '/api/demo-call/verify-and-call/',
   '/api/demo-call/verify-and-call/': '/api/demo-call/verify-and-call/',
 };
+
+const TRACK_VISIT_PATHS = new Set(['/api/track/visit', '/api/track/visit/']);
 
 function jsonResponse(payload, status) {
   return new Response(JSON.stringify(payload), {
@@ -18,6 +22,17 @@ function jsonResponse(payload, status) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (TRACK_VISIT_PATHS.has(url.pathname)) {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204 });
+      }
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method not allowed' }, 405);
+      }
+      return handleTrackVisit(request, env);
+    }
+
     const upstreamPath = ALLOWED_ROUTES[url.pathname];
 
     if (!upstreamPath) {

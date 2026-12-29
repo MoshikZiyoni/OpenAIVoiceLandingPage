@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 
 import VoiceBotLanding from './Main';
 import AccessibilityButton from './AccessibilityButton';
+import VisitorTracker from './components/VisitorTracker';
 
 // Code-split secondary routes and non-critical modals
 const Accessiblilty = lazy(() => import('./Accessibility'));
@@ -30,6 +31,7 @@ function App() {
     <HelmetProvider>
       <div className="App">
         <Router>
+          <VisitorTracker />
           <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={<VoiceBotLanding />} />
